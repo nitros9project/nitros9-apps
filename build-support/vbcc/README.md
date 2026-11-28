@@ -17,7 +17,7 @@ its compiler `vbcc.tar.gz` SHA-256 is
 Install the preview's native host tools and `targets/6809-os9` runtime.
 Toolchain sources retain their upstream licenses and are not vendored here.
 
-Three compiler fixes, an EOF wrapper fix, and a vlink fix are required by this
+Three compiler fixes, a constant-placement option, runtime fixes and a vlink fix are required by this
 build configuration. The helpers build private copies; they do not change
 the installed toolchain. With the preview and vlink 0.18a sources extracted:
 
@@ -49,6 +49,10 @@ returns zero bytes for OS-9 E$EOF. The vlink patch allows 16-bit PC-relative
 wraparound only for the OS-9/6809 output target, needed by larger UUCPbb
 commands. These are local proposed fixes, not claims of upstream acceptance.
 
+The OS-9 runtime bridge also replaces `setjmp`/`longjmp` to preserve the
+return PC in the existing eight-byte jump buffer and normalize a zero jump
+value to one. See the [runtime report](issues/nonlocal-jump/README.md).
+
 ## Selecting commands
 
 ```sh
@@ -68,8 +72,8 @@ commands only; disk packaging remains package-specific. UUCPbb's native
 
 Every linked command is checked for its exact OS-9 module name, header parity,
 module size and CRC,
-and initial code/data block allocation is limited to the eight process
-blocks. This does not prove sufficient heap space for every workload.
+and initial code/data block allocation is limited to seven application
+blocks. Level 2 reserves MMU slot 7 for the kernel. This does not prove sufficient heap space for every workload.
 Build metadata includes compiler/linker hashes and starts with
 `runtime_tested: false`; successful linking alone is not runtime validation.
 
@@ -86,10 +90,19 @@ The intentionally faulty compiler controls must run on separate scratch
 boots: their stores through address zero can corrupt the running process.
 
 SLED's `tests/interactive.py` and ViewGIF's `tests/runtime.py` and
-`tests/graphics.py` accept the VBCC module paths directly. Networking,
-mail/news delivery, authentication, serial transfers and all UUCPbb workflows
-require additional integration testing; build support does not establish
-that those workflows work.
+`tests/graphics.py` accept the VBCC module paths directly. The local UUCPbb and serial suites below extend this coverage. Networking,
+authentication, external delivery and physical modem operation remain unverified.
+
+`tests/uucp_workflows.py` accepts the same five native-test paths and tests
+startup/help, empty/count/read mailbox behavior, news persistence at the
+50-group limit and rejection of unknown peers. It creates isolated fixtures
+with no configured remote systems. `kermit/tests/serial.py` accepts those
+boot/firmware/emulator/os9 paths plus `--module`, `--peer`, and `--helpers`.
+Use the VBCC Kermit module, a C3 Kermit peer, and the common VBCC output directory.
+It cross-connects two emulator consoles and compares binary/text payloads in
+both directions, exercises asymmetric eighth-bit quoting and checksum type 2,
+and checks retry exhaustion plus terminal restoration. No physical serial
+hardware is involved.
 
 ## Module sizes
 
@@ -98,56 +111,69 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 
 | Command | Bytes |
 | --- | ---: |
-| adduser | 18572 |
+| adduser | 18690 |
 | cb | 10048 |
-| chown | 10971 |
-| cnvrtmail | 27874 |
+| chown | 11079 |
+| cnvrtmail | 27992 |
 | dgrep | 12996 |
-| dotilde | 18016 |
-| ed | 19107 |
-| expire | 21122 |
-| fileserv | 32331 |
-| fixtext | 8720 |
-| kermit | 28614 |
+| dotilde | 18134 |
+| ed | 19119 |
+| expire | 21309 |
+| fileserv | 32456 |
+| fixtext | 8730 |
+| kermit | 28691 |
 | lb | 10487 |
-| login | 23361 |
-| mailx | 48732 |
-| man | 12203 |
-| mroff | 18944 |
-| postnews | 33207 |
-| ppc | 8459 |
-| readnews | 39961 |
-| rmail | 34764 |
-| rnews | 30230 |
-| sled | 25140 |
-| sort | 19396 |
-| subscribe | 18101 |
-| umacs | 23867 |
-| umacsc | 23137 |
+| login | 23469 |
+| mailx | 48847 |
+| man | 12241 |
+| mroff | 18982 |
+| postnews | 33332 |
+| ppc | 8497 |
+| readnews | 36671 |
+| rmail | 34889 |
+| rnews | 30355 |
+| sled | 25152 |
+| sort | 19434 |
+| subscribe | 18219 |
+| umacs | 23905 |
+| umacsc | 23175 |
 | uniq | 9486 |
-| unsubscribe | 18122 |
-| uucico | 47562 |
-| uuclean | 29293 |
-| uucp | 21349 |
+| unsubscribe | 18240 |
+| uucico | 47664 |
+| uuclean | 29418 |
+| uucp | 21474 |
 | uudecode | 8573 |
 | uuencode | 7748 |
-| uulog | 16383 |
-| uuname | 8182 |
-| uuxqt | 22021 |
-| viewgif | 24304 |
-| viewvef | 5515 |
-| whoami | 9088 |
+| uulog | 16501 |
+| uuname | 8192 |
+| uuxqt | 22146 |
+| viewgif | 24342 |
+| viewvef | 5553 |
+| whoami | 9196 |
 
-Largest commands (including uucico, mailx and readnews) initially occupy all eight process blocks. Their stock preview heap allocator may be unable to grow the data area; substantial UUCP workloads remain unverified.
+The private `-rodata-pcrel` option places initialized private scalar/array
+constants in module code for uucico, mailx and readnews. Public constants,
+pointer tables, structures and explicitly attributed objects remain in data,
+preserving relocation and cross-object ABI behavior. This removes duplicated
+constant storage without reducing mailbox or newsgroup capacities. These three
+commands now fit seven application blocks; heap growth still depends on the
+remaining space in their allocated data blocks.
+
+| Command | Previous data bytes | Current data bytes | Application blocks |
+| --- | ---: | ---: | ---: |
+| uucico | 13317 | 5849 | 7 |
+| mailx | 12602 | 6373 | 7 |
+| readnews | 17050 | 12371 | 7 |
 
 The module-name section is explicitly protected from section garbage collection. ViewGIF uses the existing decimal parser and opens GIF input in binary mode to avoid text translation.
 
 ## Recorded validation
 
-The final build passed 77 native CLI/compiler/linker checks, four GIF decoder
+The final build passed 79 native CLI/compiler/linker checks, four GIF decoder
 fixtures, exact 320 × 192 VEF comparisons in static and flicker modes, live
 flicker alternation and ViewVEF playback, and SLED editing/save/reopen tests.
-The color bars shift at rows 64 and 128. SLED also builds with C3, CMOC and LLVM after the prompt-flush fix. See [validation.json](validation.json)
+The color bars shift at rows 64 and 128. Ten local UUCPbb workflows and five
+VBCC/C3 serial cases pass. SLED also builds with C3, CMOC and LLVM after the prompt-flush fix. See [validation.json](validation.json)
 for module sizes, hashes and the limits of this coverage.
 
 SLED flushes stdout and stderr before each raw keyboard read, so replacement

@@ -6,6 +6,8 @@ int cmoc_os9_get_user(int *uid) {return cmoc_os_getuid(uid);}
 int cmoc_os9_set_user(unsigned int uid) {return cmoc_os_asetuid(uid);}
 int cmoc_os9_read_line(int p,void *buf,int *count) {return cmoc_os_readln(p,buf,count);}
 typedef char check_regs[sizeof(registers_6809)==12 ? 1 : -1];
+#include <setjmp.h>
+typedef char check_jmp_buf[sizeof(jmp_buf)==8 ? 1 : -1];
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

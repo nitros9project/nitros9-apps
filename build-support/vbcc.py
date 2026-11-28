@@ -87,15 +87,21 @@ class Toolchain:
     def link(self,objects,name,out,extra=()):
         dest=Path(out).resolve()/name;dest.unlink(missing_ok=True)
         log=dest.with_suffix('.map');log.write_text('')
-        run([self.ld,'-bos9-6809','-gc-all','-P__modname','-M','-L'+str(self.target/'lib'),self.target/'lib/startup.o',self.rw,*objects,*extra,'-o',dest,'-lvc','-los9'],dest.parent,log)
-        info=module_info(dest)
-        data=dest.read_bytes();offset=int.from_bytes(data[4:6],'big')
-        encoded=name[:-1].encode()+bytes([ord(name[-1])|128])
-        if data[offset:offset+len(encoded)]!=encoded:raise ValueError('Wrong OS-9 module name: '+name)
-        blocks=(info['module_bytes']+8191)//8192+(info['data_bytes']+8191)//8192
-        if blocks>8:raise ValueError(name+' exceeds the OS-9 process address space')
-        info.update(compiler='vbcc',optimization='O=1023',runtime_tested=False,process_blocks=blocks,compiler_sha256=hashlib.sha256(self.cc.read_bytes()).hexdigest(),linker_sha256=hashlib.sha256(self.ld.read_bytes()).hexdigest())
-        (dest.with_suffix('.json')).write_text(json.dumps(info,indent=2)+'\n')
+        dest.with_suffix('.json').unlink(missing_ok=True)
+        try:
+            run([self.ld,'-bos9-6809','-gc-all','-P__modname','-M','-L'+str(self.target/'lib'),self.target/'lib/startup.o',self.rw,*objects,*extra,'-o',dest,'-lvc','-los9'],dest.parent,log)
+            info=module_info(dest)
+            data=dest.read_bytes();offset=int.from_bytes(data[4:6],'big')
+            encoded=name[:-1].encode()+bytes([ord(name[-1])|128])
+            if data[offset:offset+len(encoded)]!=encoded:raise ValueError('Wrong OS-9 module name: '+name)
+            blocks=(info['module_bytes']+8191)//8192+(info['data_bytes']+8191)//8192
+            if blocks>7:raise ValueError(name+' exceeds seven application blocks (slot 7 is reserved for the Level 2 kernel)')
+            info.update(compiler='vbcc',optimization='O=1023',runtime_tested=False,process_blocks=blocks,compiler_sha256=hashlib.sha256(self.cc.read_bytes()).hexdigest(),linker_sha256=hashlib.sha256(self.ld.read_bytes()).hexdigest())
+            (dest.with_suffix('.json')).write_text(json.dumps(info,indent=2)+'\n')
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            dest.unlink(missing_ok=True)
+            dest.with_suffix('.json').unlink(missing_ok=True)
+            raise
         print(name,info['module_bytes'],'bytes',flush=True)
         return dest
 
@@ -119,7 +125,7 @@ TARGETS={
 
 UUCP_TARGETS=json.loads((REPO/'uucpbb/build-llvm/targets.json').read_text())
 for _name,_sources in UUCP_TARGETS.items():
-    TARGETS[_name]=('uucpbb/src',_sources,['-D_VOID_','-Dm6809','-DOS9','-DSHELLPLUS','-DNEWCLIB','-DUSE_C_G_CHKSUM'])
+    TARGETS[_name]=('uucpbb/src',_sources,(['-rodata-pcrel'] if _name in ('uucico','mailx','readnews') else [])+['-D_VOID_','-Dm6809','-DOS9','-DSHELLPLUS','-DNEWCLIB','-DUSE_C_G_CHKSUM'])
 
 def prepare(tc):
     tree=tc.out/'source'

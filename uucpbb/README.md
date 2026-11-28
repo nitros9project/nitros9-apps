@@ -164,3 +164,11 @@ This package also supports `make vbcc` using the shared 6809 VBCC build
 configuration. See [VBCC setup, local toolchain fixes, validation limits and
 module sizes](../build-support/vbcc/README.md). Outputs are in
 `build/out/vbcc/Os/`.
+
+Local workflow checks live in `build-support/vbcc/tests/uucp_workflows.py`.
+The port bounds active/newsrc group parsing at the existing 50-group capacity,
+terminates mfgets output on EOF/length limits, handles missing configuration
+files safely, allocates peer arrays using pointer sizes, and strips native CR
+password-file endings. Mail display leaves stream ownership with its caller,
+avoiding a double fclose when quitting. External delivery and authentication
+are not covered by these isolated local fixtures.

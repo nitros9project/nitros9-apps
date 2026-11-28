@@ -123,7 +123,15 @@ int mode, showmsg;
                return (FALSE);
             }
 
+          if (ngroups >= MAXNEWSGROUPS)
+               break;
+
           /* Newsgroup name */
+          if (strlen (*words) >= sizeof (groups[0].newsgroup))
+            {
+               logerror ("readactive: group name too long");
+               return (FALSE);
+            }
           strcpy (groups[ngroups].newsgroup, *words);
 
           /* Lowest msg in group */
@@ -143,8 +151,7 @@ int mode, showmsg;
           /* previously end of loop wouldn't detect when you exceeded
              MAXNEWGROUPS, fixed!  --TK  */
 
-          if (ngroups++ == MAXNEWSGROUPS)
-               break;
+          ++ngroups;
        }
      /* Leave file, thus, activepath open for updactive() */
      return (TRUE);
@@ -210,6 +217,9 @@ int  makenew;
      if (curgroup == ngroups)
           if (makenew)
             {
+               if (ngroups >= MAXNEWSGROUPS ||
+                   strlen (group) >= sizeof (groups[0].newsgroup))
+                    return (-1);
                strcpy (groups[ngroups].newsgroup, group);
                groups[ngroups].index = groups[ngroups].seq = 0;
                ngroups++;

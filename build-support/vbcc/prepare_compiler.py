@@ -23,6 +23,7 @@ commands=[['patch','--batch','-p1','-i',str(Path(__file__).resolve().parent/'pat
 if a.stock:commands=commands[1:]
 else:
     commands.insert(1,['patch','--batch','-p1','-i',str(Path(__file__).resolve().parent/'patches/vbcc-acc-restore.patch')])
+    commands.insert(2,['patch','--batch','-p1','-i',str(Path(__file__).resolve().parent/'patches/vbcc-rodata-pcrel.patch')])
     frontend=hashlib.sha256((source/'type_expr.c').read_bytes()).hexdigest()
     if frontend=='3efdd0064263dfdb68a53edf6abf45ed546b272451c3107db2106ab304005b91':
         commands.insert(0,['patch','--batch','-p1','-i',str(Path(__file__).resolve().parent/'patches/vbcc-array-offset.patch')])
@@ -32,7 +33,7 @@ with (out/'build.log').open('wb') as log:
     for cmd in commands:
         subprocess.run(cmd,cwd=out,input=b'\n'*256,stdout=log,stderr=subprocess.STDOUT,check=True)
 compiler=out/'bin/vbcchc12'
-patches={} if a.stock else {n:hashlib.sha256((Path(__file__).resolve().parent/'patches'/n).read_bytes()).hexdigest() for n in ('vbcc-array-offset.patch','vbcc-pointer-subtract.patch','vbcc-acc-restore.patch')}
+patches={} if a.stock else {n:hashlib.sha256((Path(__file__).resolve().parent/'patches'/n).read_bytes()).hexdigest() for n in ('vbcc-array-offset.patch','vbcc-pointer-subtract.patch','vbcc-acc-restore.patch','vbcc-rodata-pcrel.patch')}
 (out/'PATCH.json').write_text(json.dumps({'source_backend_sha256':hashlib.sha256((source/'machines/hc12/machine.c').read_bytes()).hexdigest(),'source_frontend_sha256':hashlib.sha256((source/'type_expr.c').read_bytes()).hexdigest(),'compiler_sha256':hashlib.sha256(compiler.read_bytes()).hexdigest(),'patches':patches,'commands':commands},indent=2)+'\n')
 
 print(compiler)

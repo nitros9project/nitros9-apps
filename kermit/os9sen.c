@@ -137,7 +137,11 @@ char sfile()
       strcpy(filnam, "stdin");
     }
     else
-    { if ((fp = fopen(filnam, "r")) == NULL)
+    { if ((fp = fopen(filnam,
+#ifdef KERMIT_MODERN
+                      image ? "rb" :
+#endif
+                      "r")) == NULL)
       { error("Cannot open file %s", filnam);
         return ('A');                           /* bad file pointer, give up */
       }

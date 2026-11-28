@@ -62,6 +62,7 @@ char *argv[];
 {
      static char newsrcfile[100];
      char sub;
+     char rc_line[128], *separator, *range;
      register int i;
      int count, index, j, c, interrupt();
      FILE *file;
@@ -119,10 +120,25 @@ char *argv[];
 
      if ((file = fopen (newsrcfile, "r")) != NULL)
        {
-          while (fscanf (file, "%100[^:!]%c 1-%d ", newsgroup, &sub, &index)
-                    != EOF)
+          while (mfgets (rc_line, sizeof (rc_line), file) != NULL)
             {
+               separator = strpbrk (rc_line, ":!");
+               if (separator == NULL)
+                    continue;
+               sub = *separator;
+               *separator = '\0';
+               if (strlen (rc_line) >= sizeof (newsgroup))
+                    continue;
+               strcpy (newsgroup, rc_line);
+               range = separator + 1;
+               while (*range == ' ' || *range == '\t')
+                    ++range;
+               if (strncmp (range, "1-", 2) != 0)
+                    continue;
+               index = atoi (range + 2);
                i = findgroup (newsgroup, TRUE);
+               if (i < 0)
+                    continue;
                strcpy (newsrc[i].newsgroup, newsgroup);
                newsrc[i].index = max (index, newsrc[i].index);
                newsrc[i].sub = sub;
@@ -188,6 +204,7 @@ char *argv[];
      for (i = 0; i < ngroups; i++)
        {
           curgroup = i;
+          c = ' ';
 
           if (newsrc[i].sub == SUBSCRIBED)
                c = readgroup();
@@ -285,6 +302,7 @@ char *argv[];
                          newsrc[i].index);
      fclose (file);
      cls();
+     return 0;
 }
 
 
@@ -323,6 +341,7 @@ int readgroup()
                        NULL
                     };
 
+     seq = indx = 0;
      if (curgroup < ngroups)
        {
           seq = groups[curgroup].seq;
@@ -335,7 +354,7 @@ int readgroup()
        {
           char ch, *ngrp;
 
-          ngrp == NULL;
+          ngrp = NULL;
 
           if (curgroup == ngroups)
             {
