@@ -90,8 +90,9 @@ The intentionally faulty compiler controls must run on separate scratch
 boots: their stores through address zero can corrupt the running process.
 
 SLED's `tests/interactive.py` and ViewGIF's `tests/runtime.py` and
-`tests/graphics.py` accept the VBCC module paths directly. The local UUCPbb and serial suites below extend this coverage. Networking,
-authentication, external delivery and physical modem operation remain unverified.
+`tests/graphics.py` accept the VBCC module paths directly. The local UUCPbb
+and serial suites below extend this coverage. External providers, login
+authentication and physical modem operation remain unverified.
 
 `tests/uucp_workflows.py` accepts the same five native-test paths and tests
 startup/help, empty/count/read mailbox behavior, news persistence at the
@@ -103,6 +104,18 @@ It cross-connects two emulator consoles and compares binary/text payloads in
 both directions, exercises asymmetric eighth-bit quoting and checksum type 2,
 and checks retry exhaustion plus terminal restoration. No physical serial
 hardware is involved.
+
+The [UUCP serial suite](../../uucpbb/tests/README.md) additionally queues file
+copies in both directions and remote mail between two VBCC guests. It checks
+exact binary contents, mailbox delivery and spool cleanup. Its retry case
+requires rejection and retransmission after a deliberately damaged packet.
+This uses a one-packet serial window and does not establish provider/login,
+physical modem or Usenet delivery support.
+
+The private calendar wrapper formats nonnegative 32-bit Unix timestamps
+without the preview's failing calendar-formatting path; see the
+[compatibility report](issues/calendar-formatting/README.md) for the observed
+failure, the indexed-long comparison workaround and regression coverage.
 
 ## Module sizes
 
@@ -119,18 +132,18 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | dotilde | 18134 |
 | ed | 19119 |
 | expire | 21309 |
-| fileserv | 32456 |
+| fileserv | 29418 |
 | fixtext | 8730 |
 | kermit | 28691 |
 | lb | 10487 |
-| login | 23469 |
-| mailx | 48847 |
+| login | 19313 |
+| mailx | 45809 |
 | man | 12241 |
 | mroff | 18982 |
-| postnews | 33332 |
+| postnews | 30294 |
 | ppc | 8497 |
 | readnews | 36671 |
-| rmail | 34889 |
+| rmail | 31853 |
 | rnews | 30355 |
 | sled | 25152 |
 | sort | 19434 |
@@ -139,14 +152,14 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | umacsc | 23175 |
 | uniq | 9486 |
 | unsubscribe | 18240 |
-| uucico | 47664 |
-| uuclean | 29418 |
-| uucp | 21474 |
+| uucico | 47668 |
+| uuclean | 26380 |
+| uucp | 21476 |
 | uudecode | 8573 |
 | uuencode | 7748 |
 | uulog | 16501 |
 | uuname | 8192 |
-| uuxqt | 22146 |
+| uuxqt | 22148 |
 | viewgif | 24342 |
 | viewvef | 5553 |
 | whoami | 9196 |
@@ -161,19 +174,22 @@ remaining space in their allocated data blocks.
 
 | Command | Previous data bytes | Current data bytes | Application blocks |
 | --- | ---: | ---: | ---: |
-| uucico | 13317 | 5849 | 7 |
-| mailx | 12602 | 6373 | 7 |
-| readnews | 17050 | 12371 | 7 |
+| uucico | 47668 | 5878 | 7 |
+| mailx | 45809 | 6104 | 7 |
+| readnews | 36671 | 12371 | 7 |
 
 The module-name section is explicitly protected from section garbage collection. ViewGIF uses the existing decimal parser and opens GIF input in binary mode to avoid text translation.
 
 ## Recorded validation
 
-The final build passed 79 native CLI/compiler/linker checks, four GIF decoder
+The final build passed 80 native CLI/compiler/linker checks, four GIF decoder
 fixtures, exact 320 × 192 VEF comparisons in static and flicker modes, live
 flicker alternation and ViewVEF playback, and SLED editing/save/reopen tests.
 The color bars shift at rows 64 and 128. Ten local UUCPbb workflows and five
-VBCC/C3 serial cases pass. SLED also builds with C3, CMOC and LLVM after the prompt-flush fix. See [validation.json](validation.json)
+VBCC/C3 serial cases pass. Two UUCP integration cases also pass: bidirectional
+binary copies and mail delivery, with clean spools, both normally and after
+a rejected/retransmitted packet. All 24 UUCPbb commands build with C3, CMOC
+and LLVM. SLED also builds with C3, CMOC and LLVM after the prompt-flush fix. See [validation.json](validation.json)
 for module sizes, hashes and the limits of this coverage.
 
 SLED flushes stdout and stderr before each raw keyboard read, so replacement

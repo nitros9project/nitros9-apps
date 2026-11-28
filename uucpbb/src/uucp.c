@@ -114,7 +114,7 @@ char *system, *options, *fromfile, *tofile;
      /* figure out filenames */
      getfnames (system, cname, dname);
 
-     if ((file = fopen (fromfile, "r")) == NULL)
+     if ((file = fopen (fromfile, UUCP_RB)) == NULL)
        {
           sprintf (tmp, "can't open '%s'...error #%d", fromfile, errno);
           fatal (tmp);
@@ -137,7 +137,7 @@ char *system, *options, *fromfile, *tofile;
        {
           asetuid (0);
 
-          if ((qfile = fopen (dname, "w")) == NULL)
+          if ((qfile = fopen (dname, UUCP_WB)) == NULL)
             {
                sprintf (tmp, "can't create spooled data file '%s'", dname);
                fatal (tmp);

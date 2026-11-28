@@ -102,7 +102,41 @@ time_t uucpbb_time(time_t *value)
  if(cmoc_os_getime(&now)) return (time_t)-1;
  result=o2utime(&now);if(value) *value=result;return result;
 }
-char *uucpbb_ctime(const time_t *value) {struct tm *t=gmtime(value);return t ? asctime(t) : 0;}
+char *uucpbb_ctime(const time_t *value)
+{
+ static char text[26];
+ static const char names[]="SunMonTueWedThuFriSat";
+ static const char months[]="JanFebMarAprMayJunJulAugSepOctNovDec";
+ static const unsigned char lengths[]={31,28,31,30,31,30,31,31,30,31,30,31};
+ unsigned long stamp;
+ volatile time_t signed_value;
+ unsigned days, weekday, year=1970, month=0, span;
+ int sec, min, hour, leap;
+ if(!value) return 0;
+ /* Keep the preview backend from branching past an indexed-operand spill. */
+ signed_value=*value;
+ if(signed_value<0) return 0;
+ stamp=(unsigned long)signed_value;
+ sec=stamp%60UL;stamp/=60UL;
+ min=stamp%60UL;stamp/=60UL;
+ hour=stamp%24UL;days=stamp/24UL;
+ weekday=(days+4)%7;
+ for(;;) {
+  leap=(year%4==0 && (year%100!=0 || year%400==0));
+  span=leap ? 366 : 365;
+  if(days<span) break;
+  days-=span;++year;
+ }
+ for(;;) {
+  span=lengths[month]+(month==1 && leap);
+  if(days<span) break;
+  days-=span;++month;
+ }
+ /* Avoid the preview's failing gmtime/asctime/strftime formatting path. */
+ sprintf(text,"%.3s %.3s %2d %02d:%02d:%02d %04d\n",
+         names+3*weekday,months+3*month,days+1,hour,min,sec,year);
+ return text;
+}
 FILE *uucpbb_popen(const char *s,const char *mode) {return cmoc_popen(s,mode);}
 int uucpbb_pclose(FILE *f) {return cmoc_pclose(f);}
 int uucpbb_chown(const char *s,unsigned owner)

@@ -170,5 +170,21 @@ The port bounds active/newsrc group parsing at the existing 50-group capacity,
 terminates mfgets output on EOF/length limits, handles missing configuration
 files safely, allocates peer arrays using pointer sizes, and strips native CR
 password-file endings. Mail display leaves stream ownership with its caller,
-avoiding a double fclose when quitting. External delivery and authentication
+avoiding a double fclose when quitting. Provider delivery and authentication
 are not covered by these isolated local fixtures.
+
+## Two-system integration tests
+
+The [serial harness](tests/README.md) queues binary file copies in both
+directions, delivers remote mail through UUXQT/RMail, checks both spools for
+cleanup, and injects one corrupt packet to verify rejection and retransmission.
+It uses isolated emulated serial links with a one-packet window; physical
+modems, external providers, authentication and news delivery remain unverified.
+
+Binary queue/transfer streams explicitly preserve bytes on modern C libraries.
+Outgoing mail and execution files retain their intended Unix LF endings.
+Native C3 stream modes remain unchanged. UUCICO accepts device paths up to the
+native descriptor-name length (including `/term`), and UUXQT allocates its
+system list using pointer sizes. RFC-822 date formatting handles CR and LF.
+The VBCC calendar wrapper has a documented
+[compatibility workaround](../build-support/vbcc/issues/calendar-formatting/README.md).

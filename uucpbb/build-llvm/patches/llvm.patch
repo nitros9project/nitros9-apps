@@ -814,7 +814,7 @@
       char date[26];
 -     register char *words[WORDSIZE];
 +      char *words[WORDSIZE];
-      char *p, *adate;
+      char *adate;
 -     long t;
 +     time_t t;
  
@@ -826,14 +826,13 @@
  
       /* If the time different from when we were last called, update the ADATE
          string and save the time in case we are immediately called again.  If
-@@ -69,7 +69,7 @@
+@@ -69,6 +69,6 @@
            save_t = t;
  
            /* convert the seconds to date/time format */
 -          strcpy (date, ctime (&t));
 +          strcpy (date, uucpbb_ctime (&t));
-           p = strchr (date, '\n');
-           *p = '\0';
+           date[strcspn (date, "\r\n")] = '\0';
  
 @@ -78,7 +78,7 @@
  
@@ -1611,7 +1610,7 @@
 -          putc ('\n', log);
 +          putc ('\n', uucpbb_log);
  
-      if ((io_file = fopen (Dfilename, "w")) == NULL)      /* open file */
+      if ((io_file = fopen (Dfilename, UUCP_WB)) == NULL)      /* open file */
         {
 -          fputs (" REFUSED - can't create file\n", log);
 +          fputs (" REFUSED - can't create file\n", uucpbb_log);
@@ -1657,7 +1656,7 @@
 +          putc ('\n', uucpbb_log);
  
       /* if we can't open the file, deny the request */
-      if ((io_file = fopen (Dfilename, "r")) == NULL)
+      if ((io_file = fopen (Dfilename, UUCP_RB)) == NULL)
         {
 -          fputs ("DENIED - can't open file\n", log);
 +          fputs ("DENIED - can't open file\n", uucpbb_log);
