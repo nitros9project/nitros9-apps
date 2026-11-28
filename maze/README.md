@@ -44,10 +44,10 @@ RAM is separate):
 
 | Compiler | Module bytes | Initial data bytes |
 | --- | ---: | ---: |
-| C3 | 8,331 | 23,682 |
-| CMOC | 7,201 | 24,821 |
+| C3 | 8,308 | 23,682 |
+| CMOC | 7,186 | 24,821 |
 | LLVM | 10,596 | 20,336 |
-| VBCC | 8,607 | 20,393 |
+| VBCC | 8,602 | 20,393 |
 
 CMOC and LLVM retain the imported 5,518-byte stack reservation. C3 and VBCC
 use their installed runtime/linker reservations (the C3 host linker shim
@@ -75,6 +75,39 @@ module in `graphics/`. The imported MAME scenario and CMOC reference images
 are under `tests/mame`; its Lua script uses the original library repository's
 `gxtest` harness. The standalone Python runner above does not require that
 harness or assume identical layouts across C libraries.
+
+## Performance measurement
+
+[Measured results](PERFORMANCE.md) compare elapsed time on identical layouts.
+
+`tests/benchmark.py` makes private instrumented copies of the four builds.
+It uses MAME's emulated clock to time generation/drawing and solving separately,
+excluding startup and the three-second pause. It tests both the native library
+random layouts and a shared 16-bit generator with identical layouts. Three
+fresh emulator runs per case provide repeated measurements; completed-frame
+pixel hashes must match across the shared-layout builds.
+
+Build the regular profiles first so their compiler/link logs and the shared
+VBCC runtime are available. Supply the same boot/ROM/tool arguments as the
+graphics runner (without `--module`); `--repeats` defaults to 3. Set the compiler
+environment variables required by the normal builds. Outputs remain under
+ignored `build/out/benchmark/`; benchmark binaries are for MAME only and use
+an unmapped cartridge I/O address for phase markers. Production binaries
+remain unchanged.
+
+## Four-panel comparison video
+
+After running the benchmark, `tests/video.py` records the four same-layout
+builds in MAME and creates `build/out/video/maze-four-compilers.mp4`. C3 and
+CMOC occupy the top row; LLVM and VBCC occupy the bottom row. Runs start at
+the generation marker, play at real emulated speed and freeze on completion.
+Labels show normal application module sizes and measured phase times.
+
+Supply the same boot/ROM/tool arguments as the benchmark. The renderer requires
+Pillow and FFmpeg (`--ffmpeg`), or the `imageio-ffmpeg` Python package. Use
+`--font` to select a font outside macOS. Raw capture files are removed after
+successful encoding; `--keep-raw` retains them. The MP4 and QA frames remain
+local generated artifacts rather than repository binaries.
 
 ## Origin
 

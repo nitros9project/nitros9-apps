@@ -439,9 +439,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "maze": {
-      "module_bytes": 8607,
+      "module_bytes": 8602,
       "data_bytes": 20393,
-      "module_sha256": "65b80b7f039533a215e82f6d99ecadb1b9c2163c8cba777f15238b481027e66c",
+      "module_sha256": "5949c86602d05c4f2e87e392d7bebc69454a7c5a00ceb4561ca3fc80b69c4631",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",

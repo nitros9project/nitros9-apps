@@ -143,7 +143,7 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | login | 19313 |
 | mailx | 45809 |
 | man | 11916 |
-| maze | 8607 |
+| maze | 8602 |
 | mroff | 19227 |
 | postnews | 30294 |
 | ppc | 8497 |

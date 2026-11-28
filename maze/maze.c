@@ -432,6 +432,7 @@ void enter_square(unsigned int n) {
 /* solve it with graphical feedback */
 void solve_maze() {
      register unsigned int i;
+     struct maze_step *p;
      gfxcolor(outpath, PATHGROUND);
      /* plug up the surrounding wall */
      maze[start_x][start_y] = maze[start_x][start_y] | (WALL_TOP >> start_dir);
@@ -456,7 +457,8 @@ void solve_maze() {
                */
                gfxcolor(outpath, WRNGGROUND);
                i--;
-               square_draw_solid((int)(path[i].cell_x), (int)(path[i].cell_y), (int)(path[i].dir));
+               p = &path[i];
+               square_draw_solid(p->cell_x, p->cell_y, p->dir);
                gfxcolor(outpath, PATHGROUND);
           } else if (!((maze[path[i].cell_x][path[i].cell_y] & (WALL_TOP >> path[i].dir))) &&
                      ((i == 0) || ((path[i].dir != (path[i - 1].dir + 2) % 4)))) {

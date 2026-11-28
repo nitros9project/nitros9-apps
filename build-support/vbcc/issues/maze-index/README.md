@@ -38,8 +38,13 @@ preview write wrapper stored that error at `errno+1`, so the application first
 reported error 001 while reading an unchanged zero errno. The errno layout is
 an additional wrapper limitation, not the cause of the bad index.
 
-The shared maze source now computes a `struct maze_step *` once and reads both
-fields through it. The resulting assembly uses `leax d,x; ldd ,x++` and a
+A second occurrence affected the solver's backtracking drawing call: two
+`ldx b,x` instructions selected the wrong path-entry coordinates/direction.
+A controlled identical-maze benchmark caught this through unequal completed
+frame pixels even though the app produced a nonblank animated display.
+
+The shared maze source now computes a `struct maze_step *` once and reads the
+fields through it in both backtracking sites. The resulting assembly uses `leax d,x; ldd ,x++` and a
 subsequent field load. This avoids the narrowing without compiler-specific
 application code. The corrected VBCC module passes CoCo 3 MAME drawing,
 animation and SPACE-exit checks. The shared host algorithm checks also pass
