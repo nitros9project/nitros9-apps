@@ -1,8 +1,9 @@
 # sort
 
-A text sort for OS-9/6809 with no limit on the number of lines: input that
-does not fit in memory is sorted in memory-sized runs, written to temporary
-files, and merged.
+A text sort for OS-9/6809. Input that does not fit in memory is sorted in
+memory-sized runs, written to temporary files, and merged. The pending-run
+table holds up to 256 runs; exceeding it reports a memory error and removes
+the temporary files.
 
     sort [-rfnubv] [-t c] [-k f1[.c1][,f2[.c2]]]... [-o out] [-T dir]
          [-m size[k]] [file...]
@@ -63,17 +64,66 @@ there is no floating point and no limit on their length.
 
 ## Building
 
+The same C sources build with C3, CMOC, LLVM and VBCC. Python 3 and the
+selected compiler/assembler/linker are required.
+
 ```sh
-make NITROS9DIR=/path/to/nitros9  # Cross-build with C3
-make -f os9.mak                 # Native OS-9 build with cc1
+make COMPILER=c3       # default; C3 and LWTOOLS on PATH, C3BASE set
+make COMPILER=cmoc     # configure the CMOC source/runtime paths below
+make COMPILER=llvm     # configure the OS-9 LLVM environment below
+make vbcc             # shared VBCC build configuration
 ```
 
-C3 and LWTOOLS must be on `PATH`; set `C3BASE` to the C3 installation.
-`os9.mak` is installed as the makefile when sources are copied to a NitrOS-9 disk.
+For CMOC, set `CMOC_OS9_DIR` to a built `nitros9-c-libs` tree and
+`CMOC_SOURCE` to the matching CMOC source checkout. `CMOC_LIB_DIR` can name
+the installed library directory; it defaults to `share/cmoc/lib` beside
+the compiler's installation prefix. The build creates a private startup
+archive with 32 argument slots, using the shared
+`build-support/cmoc_runtime.py` helper. The stock eight-slot argument vector
+cannot represent the supported combinations of keys, options and files.
+The build logs and source/archive hashes are retained in `cmoc-runtime/`.
 
-## VBCC builds
+For LLVM, set `LLVM_CC` to OS-9 mc6809 clang, `LLVM_SYSROOT` to the picolibc
+installation, and `LLVM_OS9_COMPAT_ROOT` to `nitros9-c-libs/llvm`.
+`LLVM_OS9_COMPAT_LIB` can select a prebuilt archive. The build reserves a
+14 KB heap because this runtime's heap-growth hook does not expand it;
+this supports the tested 12 KB arena while fitting seven application blocks.
+See [VBCC setup](../build-support/vbcc/README.md) for that compiler's
+environment and local toolchain fixes.
 
-This package also supports `make vbcc` using the shared 6809 VBCC build
-configuration. See [VBCC setup, local toolchain fixes, validation limits and
-module sizes](../build-support/vbcc/README.md). Outputs are in
-`build/out/vbcc/Os/`.
+The command is copied to `sort`. Compiler-specific modules, metadata and
+logs are in `build/out/<compiler>/Os/`. `make clean` removes generated output.
+The native Microware recipe remains available with `make -f os9.mak`; it
+is not exercised by these cross-compiler tests.
+
+## Validation and portability
+
+The [runtime tests](tests/README.md) cover 46 cases per compiler, comparing
+stdout and named output files byte for byte, checking native exit statuses,
+and checking temporary-file cleanup after successes and errors. Python's
+stable byte sorting and Decimal comparisons provide independent oracles.
+Datasets force multiple merge stages, full 12-way fan-in, unique/stable keys,
+and in-place output. Live PTY tests verify SCF CR/LF output and interrupt a
+sort after it has created a temporary run, then check status, cleanup,
+unchanged input and stdout terminal settings.
+
+Shared fixes defer opening named output until intermediate merges finish,
+so a 12-way merge can use all 16 OS-9 paths. Small arena tails are usable,
+and a single temporary run can be copied out without requiring two merge
+buffers. Key-number and temporary-path bounds are checked. Flag parsing
+keeps loop control outside its switch, and unsigned-byte promotions are
+explicit, avoiding CMOC code-generation problems.
+
+Tests use emulation; physical storage and disk-full fault injection are not
+covered. The seven-block check covers initial code/data allocation; the
+available arena depends on each runtime's heap capacity.
+
+[Recorded validation](build/validation.json) includes module/output hashes,
+private CMOC startup provenance and coverage limits.
+
+| Compiler | Module bytes | Initial data bytes |
+| --- | ---: | ---: |
+| C3 | 17903 | 9141 |
+| CMOC | 16846 | 8748 |
+| LLVM | 26319 | 23147 |
+| VBCC | 19579 | 7116 |

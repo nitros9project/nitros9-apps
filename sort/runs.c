@@ -10,6 +10,7 @@
 
 #include "sort.h"
 
+#undef E_FULL
 #define E_FULL  248     /* E$Full: device full */
 #define OBUFSIZ 1024
 #define DEFTDIR "/r0"
@@ -29,12 +30,11 @@ static char obuf[OBUFSIZ];
 static unsigned on;
 long wbytes;            /* bytes written by the current writer */
 
-static int
+static void
 catcher(sig)
 int sig;
 {
         aborted = sig;
-        return 0;
 }
 
 int
@@ -221,7 +221,7 @@ char *name;
         on = 0;
         wbytes = 0;
         /* path option byte 0 is the device class: 0 for SCF */
-        wscf = getstat(0, fd, opt) != -1 && opt[0] == 0;
+        wscf = sort_getopt(fd, opt) == 0 && opt[0] == 0;
         return 0;
 }
 

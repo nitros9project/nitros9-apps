@@ -249,12 +249,13 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "sort": {
-      "module_bytes": 19434,
+      "module_bytes": 19579,
       "data_bytes": 7116,
-      "module_sha256": "520eed874e2b0ea3beb9126d1bf3b5343d88a632aaf44ba765db93f4ae02a9ba",
+      "module_sha256": "0aa8ce0390333e88f149c3f1905e1b493d6255fe9f3e5c9585d02e848fd100a0",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 4,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
@@ -655,6 +656,19 @@
       "byte_identical_scripted_output": true,
       "interactive_passed": true,
       "interrupt_recoveries_per_compiler": 2
+    },
+    "sort": {
+      "validation": "../../sort/build/validation.json",
+      "compilers": [
+        "c3",
+        "cmoc",
+        "llvm",
+        "vbcc"
+      ],
+      "cases_per_compiler": 46,
+      "byte_identical_sorted_output": true,
+      "full_fan_in_with_named_output": true,
+      "terminal_and_interrupt_cleanup_passed": true
     }
   },
   "limitations": [

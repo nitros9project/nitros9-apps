@@ -8,4 +8,4 @@ RFILES = sort.r compare.r msort.r input.r runs.r merge.r
 sort: $(RFILES)
         cc1 $(RFILES) -f=sort
 
-$(RFILES): sort.h
+$(RFILES): sort.h port.h
