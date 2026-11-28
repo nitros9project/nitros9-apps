@@ -8,14 +8,16 @@
 **  use it, or hack it to develop something better.
 */
 
-#include <stdio.h>
-#include <strings.h>
+#include "../mroff/port.h"
+
+int manmatch();
+int manfind();
+int manexec();
+int manline();
 
 #define TRUE 1
 #define FALSE 0
 
-extern int optind, opterr;
-extern char *optarg;
 
 #define CLS     putc('\x0c',stderr);
 
@@ -23,18 +25,25 @@ main(argc,argv)
 int argc;
 char *argv[];
 {
+     int status = 0, optind = 1;
+     char *optionp, *keyword;
      int result, found, option, 
      helponly = FALSE, 
      manonly = FALSE, 
      nofilter = FALSE,
      clibonly = FALSE,
      ndxfound = FALSE;
-     char pname[128], cmd[80], ndxbuff[80], *ndxptr;
+     char pname[128], cmd[256], ndxbuff[80], *ndxptr;
      
      FILE *ndxfile;
 
-     while((option = getopt(argc, argv, "mhcfk:?")) != EOF)
-          switch(tolower(option))
+     while (optind < argc) {
+          optionp = argv[optind];
+          if (optionp[0] != '-' || !optionp[1]) break;
+          ++optind;
+          if (strcmp(optionp, "--") == 0) break;
+          for (++optionp; *optionp; ++optionp) {
+          switch(tolower(*optionp))
           {
           case 'm':
                manonly = TRUE;
@@ -59,13 +68,18 @@ char *argv[];
                break;
 
           case 'k':
-               helpman(optarg);
-               exit(0);
+               if (optionp[1]) keyword = optionp + 1;
+               else if (optind < argc) keyword = argv[optind++];
+               else usage();
+               helpman(keyword);
+               return 0;
 
           case '?':
           default :
                usage();
           }
+          }
+     }
 
      if(optind == argc)
           usage();
@@ -73,6 +87,11 @@ char *argv[];
      for(; optind < argc; optind++)
      {
           found = FALSE;
+          if (strlen(argv[optind]) > sizeof(pname) - 32) {
+               fprintf(stderr, "man: subject too long\r");
+               status = 187;
+               goto nextsubject;
+          }
 
           strcat(strcpy(pname,"/dd/defs/"),argv[optind]);
 
@@ -83,8 +102,9 @@ char *argv[];
                found = TRUE;
                sprintf(cmd, "%s%s", nofilter ? "list " : "more ", pname);
                CLS
-               result = system(cmd);
-               exit(0);
+               result = manexec(cmd);
+               if (result) status = result;
+               goto nextsubject;
           }
 
           if(!(manonly || clibonly))
@@ -98,8 +118,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "%s%s", nofilter ? "list " : "more ", pname);
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
           }
 
@@ -118,8 +139,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "%s%s", nofilter ? "list " : "more ", pname);
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
 
           /*
@@ -132,8 +154,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "tsfmt %s%s", pname, nofilter ? "" : "! more");
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
 
           /*
@@ -146,8 +169,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "mroff %s%s", pname, nofilter ? "" : "! more");
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
 
           /*
@@ -160,8 +184,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "%s%s", nofilter ? "list " : "more ", pname);
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
 
           /*
@@ -174,8 +199,9 @@ char *argv[];
                     found = TRUE;
                     sprintf(cmd, "mroff %s%s", pname, nofilter ? "" : "! more");
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
           }
           if(!(manonly || helponly))
@@ -194,22 +220,25 @@ char *argv[];
                     chdir("/dd/text/clib/man");     /* to find header file */
 
                     CLS
-                    result = system(cmd);
-                    exit(0);
+                    result = manexec(cmd);
+                    if (result) status = result;
+                    goto nextsubject;
                }
 
               /* couldn't find it - check the man page index */
 
              ndxfound = FALSE;
 
-             if((ndxfile = fopen("/dd/text/clib/man/man.index", "r")) != NULL)
+             if((ndxfile = fopen("/dd/text/clib/man/man.index", MR_READ_MODE)) != NULL)
              {
-                 while(fgets(ndxbuff,80,ndxfile) != NULL)
+                 while(manline(ndxbuff,80,ndxfile))
                  {
-                     if(strnucmp(argv[optind], ndxbuff, strlen(argv[optind])) == 0)
+                     if(manmatch(argv[optind], ndxbuff))
                      {
-                         ndxptr = index(ndxbuff,' ') + 1;
-                         *rindex(ndxbuff,'\r') = '\0';
+                         ndxptr = index(ndxbuff, ' ');
+                         if (!ndxptr) continue;
+                         while (*ndxptr == ' ') ++ndxptr;
+                         ndxptr[strcspn(ndxptr, "\r\n")] = 0;
                          ndxfound = TRUE;
                          break;
                      }
@@ -225,27 +254,29 @@ char *argv[];
                          sprintf(cmd, "%s%s", nofilter ? "list " : "more ", pname);
 
                          CLS
-                         result = system(cmd);
-                         exit(0);
+                         result = manexec(cmd);
+                         if (result) status = result;
+                         goto nextsubject;
                      }
                 }
            }
        }
 
        if(!found)
-           printf("\nSorry - couldn't find any information on '%s'\n", argv[optind]);     
+           printf("\rSorry - couldn't find any information on '%s'\r", argv[optind]);
+nextsubject: ;
     }
-
+    return status;
 }
 
 usage()
 {
-     fprintf(stderr,"\nUsage: man -mhfk [keyword]  subject1 ... subjectN\n");
-     fprintf(stderr,"\n       -m  manual pages (for programs) only \n");
-     fprintf(stderr,"       -h  help files only\n");
-     fprintf(stderr,"       -c  C library manual pages only\n");
-     fprintf(stderr,"       -k  search for keyword 's'\n");
-     fprintf(stderr,"       -f  no output filtering [e.g. 'more']\n");
+     fprintf(stderr,"\rUsage: man -mhfk [keyword]  subject1 ... subjectN\r");
+     fprintf(stderr,"\r       -m  manual pages (for programs) only \r");
+     fprintf(stderr,"       -h  help files only\r");
+     fprintf(stderr,"       -c  C library manual pages only\r");
+     fprintf(stderr,"       -k  search for keyword 's'\r");
+     fprintf(stderr,"       -f  no output filtering [e.g. 'more']\r");
      exit(0);
 }
 /*
@@ -258,14 +289,69 @@ char *s;
      char line[256];
      FILE *fp;
 
-     printf("\nSearching for %s....\n\n", s);
+     printf("\rSearching for %s....\r\r", s);
 
-     if ((fp = fopen("/dd/text/clib/man/man.help", "r")) == NULL)
+     if ((fp = fopen("/dd/text/clib/man/man.help", MR_READ_MODE)) == NULL)
         exit(errno);
 
-     while (fgets(line, 256, fp) != NULL) {
-        if ((findstr(1, line, s) > 0))
-           printf("%s", line);
+     while (manline(line, 256, fp)) {
+        if ((manfind(line, s)))
+           printf("%s\r", line);
      }
      fclose(fp);
+}
+
+/* Match a complete, case-insensitive index key, never a prefix. */
+manmatch(name, line)
+char *name, *line;
+{
+     while (*name && *line && tolower(*name) == tolower(*line)) {
+          ++name; ++line;
+     }
+     return *name == 0 && *line == ' ';
+}
+
+manfind(line, word)
+char *line, *word;
+{
+     char *p, *q;
+     do {
+          p = line; q = word;
+          while (*q && *p && tolower(*p) == tolower(*q)) { ++p; ++q; }
+          if (!*q) return 1;
+     } while (*line++);
+     return 0;
+}
+
+/* Run through the shell so pipelines work with every library's fork API. */
+manexec(command)
+char *command;
+{
+     char params[260];
+     int pid, child, status;
+     strcpy(params, command);
+     strcat(params, "\r");
+     fflush(stdout);
+     fflush(stderr);
+     pid = os9fork("shell", strlen(params), params, 1, 1, 0);
+     if (pid < 0) return 1;
+     do { child = wait(&status); } while (child >= 0 && child != pid);
+     return child < 0 ? 1 : status;
+}
+
+/* Library fgets implementations disagree on the OS-9 line delimiter. */
+manline(line, size, fp)
+char *line;
+int size;
+FILE *fp;
+{
+     int c, next, used = 0;
+     while ((c = fgetc(fp)) != EOF && c != 13 && c != 10)
+          if (used < size - 1) line[used++] = c;
+     if (c == 13) {
+          next = fgetc(fp);
+          if (next != 10 && next != EOF) ungetc(next, fp);
+     }
+     line[used] = 0;
+     return c != EOF || used != 0;
 }

@@ -2,10 +2,7 @@
 **      Parameter file for NRO word processor
 **
 */
-#include <stdio.h>
-#include <ctype.h>
-#include <os9.h>
-#include <sgstat.h>
+#include "port.h"
 
 #define TRUE 1
 #define FALSE 0
@@ -101,7 +98,7 @@ QQ char  macname[MNLEN];
 QQ char  macdef[MXMLEN];
 QQ char  macbuf[MXMLEN];
 
-QQ char  *ppb;                     /* pointer into push back buffer */
+QQ int   pbcount;                     /* pointer into push back buffer */
 QQ char  pbb[MAXLINE];                          /* push back buffer */
 
 QQ FILE  *fpstack[NFILES];
@@ -161,6 +158,11 @@ QQ char  temp[MAXTTL];                        /* title work scratch */
 MACS  *getmac();
 char  *skipbl();
 char  *skipwd();
+char  *leadbl();
+char  *mrnum();
+#if !defined(MROFF_CMOC)
+char  *strend();
+#endif
 QQ int   debug; /* 1=comtyp,val,argtyp,getwrd;2=set;3=putwrd,getlin */
 
 QQ struct sgbuf newstat, oldstat;

@@ -7,7 +7,7 @@
 
 #define MAIN
 #include "nro.h"
-int   trap();
+void  trap();
 
 main(argc, argv)
 int   argc;
@@ -41,10 +41,11 @@ char  *argv[];
             }
          }
       }
-   if (lineno > 0)
+   if (lineno > 0 || outp > 0)
          space(HUGE);
    if (bsflg == 0)
          setcooked();
+   return 0;
    }
 
 /*page*/
@@ -86,7 +87,7 @@ init()
    ehl = ehc = ehr = ehead;
    ohl = ohc = ohr = ohead;
    outw = outwds = outp = 0;
-   ppb = NULL;
+   pbcount = 0;
    mhead = shead = NULL;
    getime(tbuf);
    nr['Y' - 'A'] = tbuf[0];
@@ -112,7 +113,7 @@ register char  *p;
             break;
 
          case 'p':
-            set(&poval[0], atoi(p), '1', 0, 0, HUGE);
+            set(&poval[0], atoi(p), '1', 0, 0, HUGE, YES);
             while (isdigit(*p++)); /* walk over digits - PWL */
             return(0); /* changed from break */
 
@@ -175,12 +176,13 @@ register char  *p;
          break;
 
       case BR: /* break */
-         brk();
+         dobreak();
          break;
 
       case BS: /* backspaces in output */
          set(&bsflg, val, argtyp, 1, 0, 1, NO);
-         setraw();                                 /* fix up the I/O */
+         if (bsflg == 0) setraw();
+         else setcooked();
          break;
 
       case CC: /* command character */
@@ -190,7 +192,7 @@ register char  *p;
          break;
 
       case CE: /* center */
-         brk();
+         dobreak();
          set(&ceval, val, argtyp, 1, 0, HUGE, NO);
          break;
 
@@ -199,7 +201,6 @@ register char  *p;
          ulval = boval = 0;
          break;
 
-      case DE:
       case DM: /* define macro */
          defmac(p, fpstack[flevel - 1]);
          break;
@@ -245,7 +246,7 @@ register char  *p;
          break;
 
       case FI: /* fill */
-         brk();
+         dobreak();
          fill = YES;
          break;
 
@@ -254,14 +255,13 @@ register char  *p;
          gettl(p, &ofl, &ofc, &ofr);
          break;
 
-      case TL:
       case HE: /* header */
          gettl(p, &ehl, &ehc, &ehr);
          gettl(p, &ohl, &ohc, &ohr);
          break;
 
       case IN: /* indenting */
-         brk();
+         dobreak();
          set(&inval[0], val, argtyp, 0, 0, rmval[0] - 1, YES);
          tival = inval[0];
          break;
@@ -306,7 +306,7 @@ register char  *p;
          break;
 
       case NF: /* no fill */
-         brk();
+         dobreak();
          fill = NO;
          break;
 
@@ -341,7 +341,6 @@ register char  *p;
          set(&pgchr, val, '0', '%', 33, 126, NO);
          break;
 
-      case BP:
       case PG: /* begin page */
          if (lineno > 0)
             space(HUGE);
@@ -380,7 +379,7 @@ register char  *p;
          break;
 
       case TI: /* temporary indent */
-         brk();
+         dobreak();
          set(&tival, val, argtyp, 0, 0, rmval[0], NO);
          break;
 
@@ -612,6 +611,8 @@ int   n;
      putc('>', stderr);
      }
    putc('\n', stderr);
-   if (n)
+   if (n) {
+         setcooked();
          exit(n);
+   }
    }

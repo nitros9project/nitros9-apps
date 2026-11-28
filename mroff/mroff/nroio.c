@@ -4,6 +4,7 @@
 */
 
 #include "nro.h"
+static int rawactive;
 
 /*
 **      retrieve one line of input text
@@ -15,16 +16,24 @@ FILE *ifp;
    int   c;
    register char  *q = p;
 
-   while ((*q++ = c = ngetc(ifp)) != EOF && c != '\n' && (q - p) < MAXLINE)
-      ;
-   *--q = '\0';
+   while ((c = ngetc(ifp)) != EOF && c != 13 && c != 10) {
+      if (q - p >= MAXLINE - 1)
+         error("mroff: input line too long", 0, -1);
+      *q++ = c;
+   }
+   *q = EOS;
+   if (c == 13) {
+      c = ngetc(ifp);
+      if (c != 10 && c != EOF) putbak(c);
+      c = 13;
+   }
 #ifdef DEBUG
    if (debug > 2)
       fprintf(stderr, "getline found: <%s>\n", p);
 #endif
    if (index(p, eschr))
       expesc(p, temp);
-   return (c != EOF);                          /* true except at eof */
+   return (c != EOF || q != p);
    }
 
 
@@ -36,8 +45,8 @@ FILE *ifp;
    {
    int   c;
 
-   if (ppb >= &pbb[0])
-      c = *ppb--;
+   if (pbcount > 0)
+      c = (pbb[--pbcount] & 255);
    else
       c = getc(ifp);
    return (c);
@@ -55,7 +64,7 @@ char  *name;
       error("mroff: .so files nested too deep", name, 0);
    else
       {
-      if ((fpstack[flevel++] = fopen(name, "r")) == NULL)
+      if ((fpstack[flevel++] = fopen(name, MR_READ_MODE)) == NULL)
          {
          error("mroff: pushfp can't open", name, 0);
          --flevel;
@@ -98,17 +107,9 @@ char  p[];
 putbak(c)
 char  c;
    {
-   if (ppb < &pbb[0])
-      {
-      ppb = &pbb[0];
-      *ppb = c;
-      }
-   else
-      {
-      if (ppb >= &pbb[MAXLINE - 1])
-         error("mroff: push back buffer overflow", 0, -1);
-      *++ppb = c;
-      }
+   if (pbcount >= MAXLINE)
+      error("mroff: push back buffer overflow", 0, -1);
+   pbb[pbcount++] = c;
    }
 
 
@@ -127,10 +128,13 @@ char  *p;
 ** putchar with test for printing
 */
 prchar(c)
-char  c;
+int c;
    {
-   if (prflg)
-      putchar(c & 0x7f);
+   char output;
+   if (prflg) {
+      output = c == '\n' ? 13 : c & 0x7f;
+      write(1, &output, 1);
+   }
    }
 
 /*page*/
@@ -147,7 +151,8 @@ int   pn;
    register char  *f, *t;
    int   n;
 
-   getstat(SS_OPT, pn, &oldstat);                  /* get port parms */
+   if (mrgetopt(pn, &oldstat) != 0 || oldstat.sg_class != 0)
+      return 0;                  /* get port parms */
 
    f = (char *)&oldstat;                  /* copy the port options */
    t = (char *)&newstat;
@@ -155,23 +160,25 @@ int   pn;
       *t++ = *f++;
    newstat.sg_backsp = 0;                     /* 0 = BSE, 1 = BSE-SP-BSE */
    newstat.sg_alf = 0;                       /* 0 = no auto line feed */
+   return 1;
    }
 
 
 setraw()
    {
-   fixpath(1);
-   setstat(SS_OPT, 1, &newstat);
+   if (rawactive) return 0;
+   rawactive = fixpath(1) && mrsetopt(1, &newstat) == 0;
    }
 
 
 setcooked()
    {
-   setstat(SS_OPT, 1, &oldstat);
+   if (rawactive) mrsetopt(1, &oldstat);
+   rawactive = 0;
    }
 
 
-trap(sig)
+void trap(sig)
 int   sig;
    {
    if (bsflg == 0)

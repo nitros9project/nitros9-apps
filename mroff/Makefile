@@ -1,25 +1,18 @@
 COMPILER ?= c3
+OPT ?= Os
 ifneq ($(filter vbcc,$(MAKECMDGOALS)),)
 COMPILER := vbcc
 endif
-ifeq ($(COMPILER),vbcc)
-.DEFAULT_GOAL := all
-.PHONY: all vbcc clean
-all:
-	python3 ../build-support/vbcc.py --package mroff --install
+
+.PHONY: all build vbcc clean
+all: build
+	cp build/out/$(COMPILER)/$(OPT)/mroff mroff/mroff
+	cp build/out/$(COMPILER)/$(OPT)/man man/man
+
+build:
+	python3 build/build.py --compiler $(COMPILER) --opt $(OPT)
+
 vbcc: all
-clean:
-	python3 -c 'import shutil; shutil.rmtree("../mroff/build/out/vbcc",ignore_errors=True)'
-else
-# Mark Griffith's mroff and man, cross-built with c3.
-dirs = mroff man
-
-.PHONY: all clean
-
-all:
-	$(foreach dir,$(dirs),$(MAKE) -C $(dir) &&) :
 
 clean:
-	$(foreach dir,$(dirs),$(MAKE) -C $(dir) clean &&) :
-
-endif
+	python3 -c 'from pathlib import Path; import shutil; shutil.rmtree("build/out", ignore_errors=True); [Path(n).unlink(missing_ok=True) for n in ("mroff/mroff", "man/man")]'
