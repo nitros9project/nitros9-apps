@@ -151,11 +151,6 @@ def prepare(tc):
         text=re.sub(r'\bNULL\b','0',text)
         text=re.sub(r'EXTERN int\s+errno;[^\n]*','',text)
         text=re.sub(r'^#define (E_FULL|isblank|SS_SIZE)\b',r'#undef \1\n#define \1',text,flags=re.M)
-        if folder=='mroff/mroff':
-            text=text.replace("worked = index(p, '\\b')","worked = (index(p, '\\b') != 0)")
-            text=text.replace('listp->mlink','(*listp)->mlink').replace('malloc(strlen(p + 1))','malloc(strlen(p) + 1)')
-            text=re.sub(r'^leadbl\(', 'char *leadbl(',text,flags=re.M)
-            if source.name=='nro.h':text+='\nchar *leadbl();\n'
         if folder=='viewgif/src':
             if source.name=='port.h':text=text.replace('#ifdef VIEWGIF_CMOC','#if defined(VIEWGIF_CMOC) || defined(VIEWGIF_VBCC)')
             text=text.replace('fopen(argv[1],"r")','fopen(argv[1],"rb")')

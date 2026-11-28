@@ -19,13 +19,13 @@ FILE  *ifp;
          error("mroff: illegal macro definition name", macname, -1);
    macname[2] = EOS;                   /* truncate to two characters */
    *(q = macdef) = '\0';
-   while (getlin(p, ifp) != EOF)
+   while (getlin(p, ifp) != 0)
       {
       if (p[0] == cmdchr && ((p[1] == cmdchr) ||
          (tolower(p[1]) == 'e' && tolower(p[2]) == 'n') ||
          (tolower(p[1]) == 'e' && tolower(p[2]) == 'm')))
             break;
-      if ((q - macdef + strlen(p)) > MXMLEN)
+      if ((q - macdef + strlen(p) + 2) > MXMLEN)
          error("mroff: macro definition too long", 0, -1);
       else
          {
@@ -128,10 +128,10 @@ MACS  **listp;
       if ((temp = malloc(sizeof(MACS))) == NULL)
             return (ERR);
       strcpy(temp->mname, name);
-      temp->mlink = listp->mlink;        /* copy head to new element */
+      temp->mlink = *listp;        /* copy head to new element */
       *listp = temp;                        /* make new element head */
       }
-   if ((temp->mdef = malloc(strlen(p + 1))) == NULL)
+   if ((temp->mdef = malloc(strlen(p) + 1)) == NULL)
       return (ERR);
    strcpy(temp->mdef, p);
    return (OK);

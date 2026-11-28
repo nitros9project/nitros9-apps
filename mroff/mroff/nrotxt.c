@@ -19,7 +19,7 @@ register int   n;
 /*
 **      end current filled line
 */
-brk()
+dobreak()
    {
    if (outp > 0)
       {
@@ -96,6 +96,7 @@ char  *p, *q;
                break;
 
             default  :
+               if (c == cmdchr && t == q) c |= 0x80;
                *t++ = c;                      /* assume it was eschr */
                break;
 
@@ -123,7 +124,7 @@ int   n;
       {
       strncpy(temp, *s, p - *s);                  /* copy first part */
       temp[p - *s] = EOS;
-      itoa(n, strend(temp));                      /* add page number */
+      mrnum(n, strend(temp));                      /* add page number */
       strcat(temp, ++p);                         /* then second part */
       *s = temp;                            /* and reset the pointer */
       }
@@ -158,7 +159,7 @@ char  **s, *t;
       {
       *s = p;
       nr[rgndx = c - 'A'] += incr;
-      return (strlen(itoa(nr[rgndx], t)));
+      return (strlen(mrnum(nr[rgndx], t)));
       }
    return (0);
    }
@@ -259,12 +260,12 @@ char  *f, *t;
 **      delete leading blanks, set tival
 **       only call text
 */
-leadbl(p)
+char *leadbl(p)
 char  *p;
    {
    register char *q;
 
-   brk();
+   dobreak();
    q = skipbl(p);
    if (*q != '\0')
       tival += (q - p);              /* tival only if not blank line */
@@ -401,7 +402,7 @@ char  *wrdbuf;
          if ((nextra > 0) && (outwds > 1))
             outp += (nextra - 1);
          }
-      brk();
+      dobreak();
       }
    p0 = wrdbuf;
    p1 = outbuf + outp;
@@ -419,7 +420,7 @@ scrlf()
    {
    prchar('\n');
    if (!bsflg)
-      prchar('\l');
+      {char lf = 10; if (prflg) write(1, &lf, 1);}
    }
 
 
@@ -442,7 +443,7 @@ int   n;
 space(n)
 int   n;
    {
-   brk();
+   dobreak();
    if (lineno <= bottom)
       {
       if (lineno == 0)
@@ -505,7 +506,7 @@ char  *p, *q;
    register char  *pp = p;
    int   worked;
 
-   if (worked = index(p, '\b'))
+   if (worked = (index(p, '\b') != 0))
       {
       while (*p)
          {
@@ -569,3 +570,20 @@ register char  *s;
       }
    return (w);
    }
+
+/* Decimal output independent of the libraries' incompatible itoa APIs. */
+char *mrnum(n, p)
+int n;
+char *p;
+{
+   char *start = p;
+   char digits[7];
+   int i = 0;
+   unsigned value;
+   if (n < 0) { *p++ = '-'; value = 0 - (unsigned)n; }
+   else value = n;
+   do { digits[i++] = '0' + value % 10; value /= 10; } while (value);
+   while (i) *p++ = digits[--i];
+   *p = 0;
+   return start;
+}

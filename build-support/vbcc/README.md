@@ -142,8 +142,8 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | lb | 10487 |
 | login | 19313 |
 | mailx | 45809 |
-| man | 12241 |
-| mroff | 18982 |
+| man | 11916 |
+| mroff | 19227 |
 | postnews | 30294 |
 | ppc | 8497 |
 | readnews | 36671 |
@@ -202,3 +202,9 @@ an unterminated final line, prompts and terminal restoration.
 
 SLED flushes stdout and stderr before each raw keyboard read, so replacement
 and save prompts are fully visible while waiting for an answer.
+
+`mroff` and `man` use shared corrected sources across C3, CMOC, LLVM and
+VBCC. Each compiler passes 131 formatter/lookup cases, including all 106
+KLibc pages with byte-identical output. Live PTY tests exercise native
+`more` paging, formatted pipelines, raw CR/LF and repeated mode toggles. See
+[recorded results](../../mroff/build/validation.json).

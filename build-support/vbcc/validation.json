@@ -158,23 +158,25 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "man": {
-      "module_bytes": 12241,
-      "data_bytes": 2286,
-      "module_sha256": "d0197a107002bf5c7c8a0f8871b436fa3c830b47786b5779e74740c22a7c67cb",
+      "module_bytes": 11916,
+      "data_bytes": 2227,
+      "module_sha256": "b7170480fa4ed927d700e3ef80e1976b06f5995fbddebdd18802844bce55d260",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 3,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "mroff": {
-      "module_bytes": 18982,
-      "data_bytes": 4585,
-      "module_sha256": "b188be6f773daafacebd48d8efde7c8b82e29167e4bd5e637741434fef56e7c1",
+      "module_bytes": 19227,
+      "data_bytes": 4588,
+      "module_sha256": "79d4077e1d215e21d09b03049a4626ca7e810ac019e02921afd30d7d23a1cadf",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 4,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
@@ -626,6 +628,19 @@
       "ansi_passed": true,
       "coco_passed": true,
       "terminal_restoration_passed": true
+    },
+    "mroff_man": {
+      "validation": "../../mroff/build/validation.json",
+      "compilers": [
+        "c3",
+        "cmoc",
+        "llvm",
+        "vbcc"
+      ],
+      "runtime_cases_per_compiler": 131,
+      "manual_pages": 106,
+      "byte_identical_output": true,
+      "interactive_pager_and_terminal_restore_passed": true
     }
   },
   "limitations": [
