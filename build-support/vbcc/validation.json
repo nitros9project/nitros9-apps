@@ -5,8 +5,8 @@
   "modules": {
     "adduser": {
       "module_bytes": 18690,
-      "data_bytes": 6939,
-      "module_sha256": "e44d606f99a03d2918ba0adf36dad2c7c4798dd680764e1d5e871bfe9fe74544",
+      "data_bytes": 6965,
+      "module_sha256": "d1f63e7da7190ccda5601d56d38f274febcb648da7f3cfd9be33eb4271498587",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -27,8 +27,8 @@
     },
     "chown": {
       "module_bytes": 11079,
-      "data_bytes": 2318,
-      "module_sha256": "596eb135622907bfcfbe92e0306e805341cc29141b603bcae38ec8befa0197f3",
+      "data_bytes": 2344,
+      "module_sha256": "73391d192d72558e805b0ce9ee910ec635304705f9cbd5e294400f3f39188eae",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -72,7 +72,7 @@
     "ed": {
       "module_bytes": 19119,
       "data_bytes": 3612,
-      "module_sha256": "79aadc29b1f6077258dd65db8fda2b325f51eee3c801ac8a2c730442ff64d701",
+      "module_sha256": "24246f7143ef90a422a0b9c168a897e914c6c2c7cad8b8798b3684837a0f95a7",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -83,7 +83,7 @@
     "expire": {
       "module_bytes": 21309,
       "data_bytes": 6539,
-      "module_sha256": "ae98e4f1da17278283207cadb6c40dda5e414ef2ef362379757196d47db5e080",
+      "module_sha256": "487df71c44ba69cee9d04d355387486e39c98fd572b914fe723d8cd733347fc2",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -92,9 +92,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "fileserv": {
-      "module_bytes": 32456,
-      "data_bytes": 7317,
-      "module_sha256": "0b1e524f23f163cac116c30a95cd828d19f52127d08d140378f07c20a0a9f119",
+      "module_bytes": 29418,
+      "data_bytes": 7083,
+      "module_sha256": "450437a76d63cc35d0a962b9501e1d3dd63606d379783749a6c2e4fb4ab3e45d",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -116,7 +116,7 @@
     "kermit": {
       "module_bytes": 28691,
       "data_bytes": 5627,
-      "module_sha256": "a7752d134e44d7096d631161452b845cc5ad19e645f57e55a69c0d42ffe63e78",
+      "module_sha256": "1893104d92374fbf5e53ff50c05c224546b14dfe10f50722a3dc14aa47c6ef68",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -136,9 +136,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "login": {
-      "module_bytes": 23469,
-      "data_bytes": 3481,
-      "module_sha256": "92e0126e78e938d4bdff72f8a1fda8655cd4e495ee29dc915d6dca30fc4d09c2",
+      "module_bytes": 19313,
+      "data_bytes": 3205,
+      "module_sha256": "baf8bcf8a7b8ce7896fe7969ebb67f60ca0223e41817890281f8a9c5c8e9e5be",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -147,9 +147,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "mailx": {
-      "module_bytes": 48847,
-      "data_bytes": 6373,
-      "module_sha256": "4796ccf11ac2d44518b6700d9a002965187f15f4bd539552d5e93f16e512cd61",
+      "module_bytes": 45809,
+      "data_bytes": 6104,
+      "module_sha256": "359d0ef67575bc1506333666f292b37c331a5102b21f8d5697ea96d5375fc1a1",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -171,7 +171,7 @@
     "mroff": {
       "module_bytes": 18982,
       "data_bytes": 4585,
-      "module_sha256": "f1a2516712fa307cf930f30f9411361b411579d265d3c7576d50519b6132099e",
+      "module_sha256": "b188be6f773daafacebd48d8efde7c8b82e29167e4bd5e637741434fef56e7c1",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -180,13 +180,13 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "postnews": {
-      "module_bytes": 33332,
-      "data_bytes": 9060,
-      "module_sha256": "4c2cb9a731f258e0c739f91ac606cf7a32bc4c8eb537d73fa0ccd317090498e7",
+      "module_bytes": 30294,
+      "data_bytes": 8826,
+      "module_sha256": "6be6bbf251529a7863ca0a88b2983452c78061b42eaaa5381cdc1d6b44b612e3",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
-      "process_blocks": 7,
+      "process_blocks": 6,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
@@ -204,7 +204,7 @@
     "readnews": {
       "module_bytes": 36671,
       "data_bytes": 12371,
-      "module_sha256": "c5579cbaa56007651a2bf1f258a336d0d79760a2bdda3d0206673a6a84162415",
+      "module_sha256": "a0027edbb87adfa2dfed362d386a3190364851cc74f6322a298908b5ac8e7cee",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -213,20 +213,20 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "rmail": {
-      "module_bytes": 34889,
-      "data_bytes": 8922,
-      "module_sha256": "05d4734d8f552a9481c164c881689e519e3886cb6f61476ffee8aabfde3b5811",
+      "module_bytes": 31853,
+      "data_bytes": 8690,
+      "module_sha256": "7e5615696d8d57ad05e8117e839f359c81b2c244b8231a35744840433d168a29",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
-      "process_blocks": 7,
+      "process_blocks": 6,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "rnews": {
       "module_bytes": 30355,
       "data_bytes": 7028,
-      "module_sha256": "54714f76d33ed39831c1b0cc49d8f04b9b119d95226e38bf455618db833fe387",
+      "module_sha256": "cddea8d699b0dca21040824eceac33f0fd43a92b68894df7e82f0a157ad0805b",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -237,7 +237,7 @@
     "sled": {
       "module_bytes": 25152,
       "data_bytes": 6359,
-      "module_sha256": "eb7abf695ebc834489492f52236c11428f9580147c14894a9e6362ecfaadf76e",
+      "module_sha256": "2516a3da1d23a9c0a026fbea3da5aeae6351f25d5dd9a39b6f28fdbe34e5d222",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -248,7 +248,7 @@
     "sort": {
       "module_bytes": 19434,
       "data_bytes": 7116,
-      "module_sha256": "82edcba2252bcc3bce3757c0bb2047f9486f016869ceeb6c88828d0ecb70818b",
+      "module_sha256": "520eed874e2b0ea3beb9126d1bf3b5343d88a632aaf44ba765db93f4ae02a9ba",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -259,7 +259,7 @@
     "subscribe": {
       "module_bytes": 18219,
       "data_bytes": 2893,
-      "module_sha256": "3616d1b75ccdfc7cef22e6bb80a5c381d380202c14e49cd04c670805e0e27b31",
+      "module_sha256": "c63d8e5c6bbb1d00260bd4a8b69f1a04172a59ef120db6442c44efa9ca0fb4e9",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -303,7 +303,7 @@
     "unsubscribe": {
       "module_bytes": 18240,
       "data_bytes": 2912,
-      "module_sha256": "ed54e2139595410c25848b986f4b3bc97ad87c76b206f3d614124585726d728f",
+      "module_sha256": "f6a76dca355ce7f144e8fecf1a9b336693f09ed392dcac3def36410b5c16f7d7",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -312,9 +312,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "uucico": {
-      "module_bytes": 47664,
-      "data_bytes": 5849,
-      "module_sha256": "1ff89257eee2719bf92ab6550a301953ece0373a661a6d5a5ec8cf7e38bda86e",
+      "module_bytes": 47668,
+      "data_bytes": 5878,
+      "module_sha256": "31c333d1c03806117a9e80374ff3ac2645ae85e9318920657b332b8f3c56fc87",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -323,9 +323,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "uuclean": {
-      "module_bytes": 29418,
-      "data_bytes": 7343,
-      "module_sha256": "bbac1e8f4654770caa084b661c4b449f1e1b90667ee8f1f127186b0b29a83191",
+      "module_bytes": 26380,
+      "data_bytes": 7077,
+      "module_sha256": "49d6f6a1745fb62d677a66bd9a2a2d75d66341d5e81427e6fb80218a95e07b49",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -334,9 +334,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "uucp": {
-      "module_bytes": 21474,
-      "data_bytes": 4801,
-      "module_sha256": "5c9eed393255bbf51f2571c0749b4e9ce5af47f2efb3ba203993ce3f58c8a131",
+      "module_bytes": 21476,
+      "data_bytes": 4803,
+      "module_sha256": "b487da38628e6f37310dc1fe98c10c28d014ec5d1e354a8f458be10d37c17455",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -368,8 +368,8 @@
     },
     "uulog": {
       "module_bytes": 16501,
-      "data_bytes": 2944,
-      "module_sha256": "454e53beb2411b5211ae7ca8e04e68e616e081a05bbef48ff36f314023a9462c",
+      "data_bytes": 2970,
+      "module_sha256": "717e0c64a58ef38ada4626de9c54fdb37682a5121ed174c9fe3f5d7a46c06cb2",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -389,9 +389,9 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "uuxqt": {
-      "module_bytes": 22146,
+      "module_bytes": 22148,
       "data_bytes": 4127,
-      "module_sha256": "8828781b0c8641bde3d0c20feec8cfd85949b4b85c689ee7a6dd57bd0f4f84c6",
+      "module_sha256": "a4654442230429655ad9503c46c67895418db5e1aa990e04b09070c5dc63495a",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -402,7 +402,7 @@
     "viewgif": {
       "module_bytes": 24342,
       "data_bytes": 24918,
-      "module_sha256": "a75941b9bfdf91f06d0d02a3794d43cd8336393295347194391417678eedf862",
+      "module_sha256": "3c0705efe7fac62cd583eb4bf27966c7e76c79b3154a2f9a6480f87f6f10ae4f",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
@@ -434,7 +434,7 @@
     }
   },
   "runtime": {
-    "cli_checks": 79,
+    "cli_checks": 80,
     "cli_passed": true,
     "gif_decoder_cases": 4,
     "gif_decoder_passed": true,
@@ -460,7 +460,7 @@
       "uucico-reject-peers": true
     },
     "kermit_serial": {
-      "module_sha256": "a7752d134e44d7096d631161452b845cc5ad19e645f57e55a69c0d42ffe63e78",
+      "module_sha256": "1893104d92374fbf5e53ff50c05c224546b14dfe10f50722a3dc14aa47c6ef68",
       "peer_sha256": "f360d04578c3802a0f20f7e043569ac97e8adb6957f413330891f4a84c3a8bcb",
       "boot_sha256": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a",
       "cases": [
@@ -541,18 +541,82 @@
         "c3",
         "cmoc",
         "llvm"
+      ],
+      "all_uucpbb_commands": [
+        "c3",
+        "cmoc",
+        "llvm"
       ]
     },
     "uucp_workflow_modules": {
-      "uucico": "1ff89257eee2719bf92ab6550a301953ece0373a661a6d5a5ec8cf7e38bda86e",
-      "mailx": "4796ccf11ac2d44518b6700d9a002965187f15f4bd539552d5e93f16e512cd61",
-      "readnews": "c5579cbaa56007651a2bf1f258a336d0d79760a2bdda3d0206673a6a84162415"
+      "uucico": "31c333d1c03806117a9e80374ff3ac2645ae85e9318920657b332b8f3c56fc87",
+      "mailx": "359d0ef67575bc1506333666f292b37c331a5102b21f8d5697ea96d5375fc1a1",
+      "readnews": "a0027edbb87adfa2dfed362d386a3190364851cc74f6322a298908b5ac8e7cee"
     },
-    "uucp_boot_sha256": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a"
+    "uucp_boot_sha256": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a",
+    "uucp_end_to_end": {
+      "delivery": {
+        "boot_sha256": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a",
+        "modules": {
+          "uucico": "31c333d1c03806117a9e80374ff3ac2645ae85e9318920657b332b8f3c56fc87",
+          "uucp": "b487da38628e6f37310dc1fe98c10c28d014ec5d1e354a8f458be10d37c17455",
+          "uuxqt": "a4654442230429655ad9503c46c67895418db5e1aa990e04b09070c5dc63495a",
+          "rmail": "7e5615696d8d57ad05e8117e839f359c81b2c244b8231a35744840433d168a29",
+          "uuexec": "e9e6ca0b34d3bd92ebb8425276be15adeb846ba282db514850dd290106511930"
+        },
+        "case": "delivery",
+        "corruption_injected": false,
+        "retransmission_observed": false,
+        "passed": true,
+        "errors": [],
+        "received_bytes": 1042,
+        "expected_bytes": 1042,
+        "completed": [
+          true,
+          true
+        ],
+        "spool_clean": [
+          true,
+          true
+        ],
+        "mail_delivered": true,
+        "reverse_binary_exact": true,
+        "execution_file_lf": true
+      },
+      "retry": {
+        "boot_sha256": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a",
+        "modules": {
+          "uucico": "31c333d1c03806117a9e80374ff3ac2645ae85e9318920657b332b8f3c56fc87",
+          "uucp": "b487da38628e6f37310dc1fe98c10c28d014ec5d1e354a8f458be10d37c17455",
+          "uuxqt": "a4654442230429655ad9503c46c67895418db5e1aa990e04b09070c5dc63495a",
+          "rmail": "7e5615696d8d57ad05e8117e839f359c81b2c244b8231a35744840433d168a29",
+          "uuexec": "e9e6ca0b34d3bd92ebb8425276be15adeb846ba282db514850dd290106511930"
+        },
+        "case": "retry",
+        "corruption_injected": true,
+        "retransmission_observed": true,
+        "passed": true,
+        "errors": [],
+        "received_bytes": 1042,
+        "expected_bytes": 1042,
+        "completed": [
+          true,
+          true
+        ],
+        "spool_clean": [
+          true,
+          true
+        ],
+        "mail_delivered": true,
+        "reverse_binary_exact": true,
+        "execution_file_lf": true
+      }
+    }
   },
   "limitations": [
-    "UUCP networking, authentication, external mail/news delivery and physical modem operation are not verified.",
+    "Physical serial/modem hardware, external UUCP providers, login/password authentication and Usenet article delivery are not verified.",
+    "End-to-end UUCP coverage uses VBCC peers and a one-packet serial window; larger windows need flow-control/timing validation.",
     "Seven application blocks are available; heap growth remains workload dependent.",
-    "Serial runtime coverage is VBCC against a C3 peer, not every compiler ABI."
+    "Kermit serial runtime coverage is VBCC against a C3 peer, not every compiler ABI."
   ]
 }

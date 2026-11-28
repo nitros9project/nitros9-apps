@@ -124,7 +124,7 @@ EXTERN QQ FILE *log;
 /* globals added/changed --REB */
 EXTERN char phone[25],                          /* remote's number */
             baud[7],                            /* computer to modem speed */
-            device[5],                          /* device name of port */
+            device[34],                          /* device name of port */
             sysname[9],                         /* remote's name */
             sender[15],                         /* who is doing the sending */
             modemreset[20],                     /* modem reset string */

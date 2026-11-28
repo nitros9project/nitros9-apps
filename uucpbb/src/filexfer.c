@@ -57,7 +57,7 @@ char *line;
           strcpy (Dfilename, *(words + 1));             /* source file */
 
      /* open the file for send */
-     if ((io_file = fopen (Dfilename, "r")) == NULL)
+     if ((io_file = fopen (Dfilename, UUCP_RB)) == NULL)
        {
           char tmp[75];
 
@@ -127,7 +127,7 @@ char *line;
           strcpy (Dfilename, *(words + 2));             /* destination file */
 
      /* open the file */
-     if ((io_file =fopen (Dfilename, "w")) == NULL)
+     if ((io_file =fopen (Dfilename, UUCP_WB)) == NULL)
        {
           char tmp[65];
 
@@ -191,7 +191,7 @@ char *cline;
      if (debuglvl >= 5)
           putc ('\n', log);
 
-     if ((io_file = fopen (Dfilename, "w")) == NULL)      /* open file */
+     if ((io_file = fopen (Dfilename, UUCP_WB)) == NULL)      /* open file */
        {
           fputs (" REFUSED - can't create file\n", log);
           wtmsg ("SN4");
@@ -238,7 +238,7 @@ char *cline;
           putc ('\n', log);
 
      /* if we can't open the file, deny the request */
-     if ((io_file = fopen (Dfilename, "r")) == NULL)
+     if ((io_file = fopen (Dfilename, UUCP_RB)) == NULL)
        {
           fputs ("DENIED - can't open file\n", log);
           wtmsg ("RN2");

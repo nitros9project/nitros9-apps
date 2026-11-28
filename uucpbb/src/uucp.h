@@ -27,6 +27,16 @@
 
 #include <stdio.h>                                          /* Added --REB */
 
+/* Native libraries already preserve bytes; modern stdio needs binary mode. */
+#if defined(__clang__) || defined(CMOC_KR_COMPAT) || defined(APPS_VBCC)
+#define UUCP_RB "rb"
+#define UUCP_WB "wb"
+#else
+#define UUCP_RB "r"
+#define UUCP_WB "w"
+#endif
+
+
  /**************************\
  * Compiler specific macros *
  \**************************/

@@ -9,12 +9,12 @@ spec=importlib.util.spec_from_file_location('apps_vbcc',base.parent/'vbcc.py')
 vbcc=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vbcc)
 tc=vbcc.Toolchain(base/'out')
-for name in ['wrap','ptrfix','accfix','nonlocal','kserial','kstate','readonly']+(['accbad'] if os.environ.get('VBCC_STOCK_CC') else []):
+for name in ['wrap','ptrfix','accfix','nonlocal','kserial','kstate','readonly','ctest']+(['accbad'] if os.environ.get('VBCC_STOCK_CC') else []):
     out=tc.out/name
     out.mkdir(exist_ok=True)
-    if name in ('nonlocal','kserial','kstate'):
+    if name in ('nonlocal','kserial','kstate','ctest'):
         runtime=tc.build_runtime()
-        source={'nonlocal':'nonlocal.c','kserial':'serial_launcher.c','kstate':'terminal_state.c'}[name]
+        source={'nonlocal':'nonlocal.c','kserial':'serial_launcher.c','kstate':'terminal_state.c','ctest':'ctime.c'}[name]
         obj=tc.compile(base/'tests'/source,out/(name+'.o'))
         tc.link([obj,tc.archive(runtime,'apps')],name,out)
     elif name=='readonly':

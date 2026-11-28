@@ -51,7 +51,7 @@ char *date822()
      static long save_t = 0L;
      char date[26];
      register char *words[WORDSIZE];
-     char *p, *adate;
+     char *adate;
      long t;
 
      adate = RFCbuf;
@@ -70,8 +70,7 @@ char *date822()
 
           /* convert the seconds to date/time format */
           strcpy (date, ctime (&t));
-          p = strchr (date, '\n');
-          *p = '\0';
+          date[strcspn (date, "\r\n")] = '\0';
 
           /* separate the various elements */
           getargs (words, date, WORDSIZE);

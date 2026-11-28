@@ -645,7 +645,7 @@ FILE *file;
 
      /* write mail to mail data file */
      asetuid (0);
-     if ((qfile = fopen (dname, "w")) == NULL)
+     if ((qfile = fopen (dname, UUCP_WB)) == NULL)
           fatal ("doremote: can't create data (D.<ournode>) file");
 
      /* make file secure and change ownership to sender */
@@ -665,7 +665,7 @@ FILE *file;
      fclose (qfile);
 
      /* write job file */
-     if ((qfile = fopen (jname, "w")) == NULL)
+     if ((qfile = fopen (jname, UUCP_WB)) == NULL)
        {
           unlink (dname);
           fatal ("doremote: can't create job (D.<remote>) file");
