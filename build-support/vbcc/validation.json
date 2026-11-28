@@ -437,6 +437,18 @@
       "process_blocks": 3,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+    },
+    "maze": {
+      "module_bytes": 8602,
+      "data_bytes": 20393,
+      "module_sha256": "5949c86602d05c4f2e87e392d7bebc69454a7c5a00ceb4561ca3fc80b69c4631",
+      "crc_valid": true,
+      "compiler": "vbcc",
+      "optimization": "O=1023",
+      "runtime_tested": true,
+      "process_blocks": 5,
+      "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+      "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     }
   },
   "runtime": {
@@ -669,6 +681,15 @@
       "byte_identical_sorted_output": true,
       "full_fan_in_with_named_output": true,
       "terminal_and_interrupt_cleanup_passed": true
+    },
+    "maze": {
+      "passed": true,
+      "graphics_checks": [
+        "two nonblank grayscale graphics snapshots",
+        "animation changes",
+        "SPACE returns to shell and runs marker command"
+      ],
+      "host_algorithm_seeds": 100
     }
   },
   "limitations": [

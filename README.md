@@ -7,6 +7,7 @@ This repository contains applications and application suites for NitrOS-9:
 - [ed](ed/README.md) — OS-9 Level One port of the Unix `ed` editor
 - [kermit](kermit/README.md) — OS-9 Kermit 21.5, public-domain file transfer over a serial line
 - [kreider](kreider/README.md) — Carl Kreider's public-domain C tools: `uniq`, `cb`, `ppc`, `dgrep` and `lb`
+- [maze](maze/README.md) — CoCo 3 graphical maze generator and solver
 - [mroff](mroff/README.md) — Mark Griffith's `mroff` text formatter and `man` reader, with the Kreider C library manual pages
 - [multivue](multivue/README.md) — Multi-Vue graphical environment and applications
 - [os9l2bbs](os9l2bbs/README.md) — OS-9 Level 2 BBS package
@@ -41,7 +42,7 @@ packages that provide them. Use `make clean` to remove generated commands and
 disk images. Most disk builds require the corresponding NitrOS-9 modules and
 commands to have been built first.
 
-All 39 C commands additionally support `make vbcc`; see the
+All 40 C commands additionally support `make vbcc`; see the
 [VBCC build guide](build-support/vbcc/README.md) for dependencies, required
 local toolchain fixes, validation coverage and module sizes.
 

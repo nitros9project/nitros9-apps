@@ -1,6 +1,6 @@
 # VBCC builds for NitrOS-9 C applications
 
-`make vbcc` at the repository root builds all 39 C commands with the 6809
+`make vbcc` at the repository root builds all 40 C commands with the 6809
 VBCC preview, vasm and vlink. Outputs are in each package's
 `build/out/vbcc/Os/`; source preparation, logs and intermediates are in
 `build-support/vbcc/out/`. Legacy C corrections are generally applied to disposable copies. MicroEMACS
@@ -143,6 +143,7 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | login | 19313 |
 | mailx | 45809 |
 | man | 11916 |
+| maze | 8602 |
 | mroff | 19227 |
 | postnews | 30294 |
 | ppc | 8497 |
@@ -218,3 +219,5 @@ See [recorded ed validation](../../ed/build/validation.json).
 46 output/status/cleanup cases and a PTY workflow covering SCF line output
 and interruption with active temporary runs. Full 12-way fan-in and named
 in-place output are checked. See [sort validation](../../sort/build/validation.json).
+
+`maze` is a shared C CoCo 3 graphics app; see its [build and MAME test instructions](../../maze/README.md).

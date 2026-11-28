@@ -22,7 +22,7 @@ export NITROS9_APPS_DIR
 
 include $(NITROS9DIR)/rules.mak
 
-dirs = cpm deskmate3 ed kermit kreider mroff multivue os9l2bbs sled sort uemacs uucpbb viewgif
+dirs = cpm deskmate3 ed kermit kreider maze mroff multivue os9l2bbs sled sort uemacs uucpbb viewgif
 
 .PHONY: all clean
 

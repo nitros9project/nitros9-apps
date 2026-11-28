@@ -1,0 +1,188 @@
+{
+  "profiles": {
+    "c3": {
+      "module": {
+        "module_bytes": 8308,
+        "data_bytes": 23682,
+        "module_sha256": "977fd341e43fa2e591336df63348b3c5e5fe9922c2b725835d464bf4e51101f1",
+        "crc_valid": true,
+        "compiler": "c3",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "graphics": {
+        "passed": true,
+        "module_sha256": "977fd341e43fa2e591336df63348b3c5e5fe9922c2b725835d464bf4e51101f1",
+        "checks": [
+          "two nonblank grayscale graphics snapshots",
+          "animation changes",
+          "SPACE returns to shell and runs marker command"
+        ],
+        "snapshots": [
+          {
+            "name": "first",
+            "sha256": "dfc6fdf594e02c97482ffa8797368fccf6281f19aa1cd6872d3a57f9ad8db97c",
+            "nonblack_pixels": 9054,
+            "black_pixels": 143906,
+            "grayscale_pixels": 152960
+          },
+          {
+            "name": "second",
+            "sha256": "447a5fe8610ba212d2d7b02f14616b47b71de0fd23a39c11953b497a662a5b5f",
+            "nonblack_pixels": 36784,
+            "black_pixels": 116176,
+            "grayscale_pixels": 152960
+          }
+        ]
+      },
+      "screenshots": {
+        "first.png": "dfc6fdf594e02c97482ffa8797368fccf6281f19aa1cd6872d3a57f9ad8db97c",
+        "second.png": "447a5fe8610ba212d2d7b02f14616b47b71de0fd23a39c11953b497a662a5b5f",
+        "exited.png": "903810be589f8390fb902fe4a8be60518dadf1d00bd5566ba595543c049624d7"
+      }
+    },
+    "cmoc": {
+      "module": {
+        "module_bytes": 7186,
+        "data_bytes": 24821,
+        "module_sha256": "05dff326c1165ed081982f83cad4a1f1da912f2ec341ed7d9b380086e3eb1b3c",
+        "crc_valid": true,
+        "compiler": "cmoc",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "graphics": {
+        "passed": true,
+        "module_sha256": "05dff326c1165ed081982f83cad4a1f1da912f2ec341ed7d9b380086e3eb1b3c",
+        "checks": [
+          "two nonblank grayscale graphics snapshots",
+          "animation changes",
+          "SPACE returns to shell and runs marker command"
+        ],
+        "snapshots": [
+          {
+            "name": "first",
+            "sha256": "88aae5c9381296ea1cadfd21732c85ada31d55c550b9792c64e3964036db71cb",
+            "nonblack_pixels": 26304,
+            "black_pixels": 126656,
+            "grayscale_pixels": 152960
+          },
+          {
+            "name": "second",
+            "sha256": "6cefbf4b618ce4b9f034874a42c610a9b6223dadc4c983648be79ba2f164f904",
+            "nonblack_pixels": 60178,
+            "black_pixels": 92782,
+            "grayscale_pixels": 152960
+          }
+        ]
+      },
+      "screenshots": {
+        "first.png": "88aae5c9381296ea1cadfd21732c85ada31d55c550b9792c64e3964036db71cb",
+        "second.png": "6cefbf4b618ce4b9f034874a42c610a9b6223dadc4c983648be79ba2f164f904",
+        "exited.png": "903810be589f8390fb902fe4a8be60518dadf1d00bd5566ba595543c049624d7"
+      }
+    },
+    "llvm": {
+      "module": {
+        "module_bytes": 10596,
+        "data_bytes": 20336,
+        "module_sha256": "fa606a2a04edc56f78c6f68c41e02d441a997b6deff5e259cfdfac2ec3ce5b3e",
+        "crc_valid": true,
+        "compiler": "llvm",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "graphics": {
+        "passed": true,
+        "module_sha256": "fa606a2a04edc56f78c6f68c41e02d441a997b6deff5e259cfdfac2ec3ce5b3e",
+        "checks": [
+          "two nonblank grayscale graphics snapshots",
+          "animation changes",
+          "SPACE returns to shell and runs marker command"
+        ],
+        "snapshots": [
+          {
+            "name": "first",
+            "sha256": "766abb064ca769b3c680ec6959c1d26123ed2366518f773fed7775f569efd0f8",
+            "nonblack_pixels": 23984,
+            "black_pixels": 128976,
+            "grayscale_pixels": 152960
+          },
+          {
+            "name": "second",
+            "sha256": "ffa9aa81f1222af80daa014d9c00da3a28669c50769aff5e437239359623a745",
+            "nonblack_pixels": 59568,
+            "black_pixels": 93392,
+            "grayscale_pixels": 152960
+          }
+        ]
+      },
+      "screenshots": {
+        "first.png": "766abb064ca769b3c680ec6959c1d26123ed2366518f773fed7775f569efd0f8",
+        "second.png": "ffa9aa81f1222af80daa014d9c00da3a28669c50769aff5e437239359623a745",
+        "exited.png": "903810be589f8390fb902fe4a8be60518dadf1d00bd5566ba595543c049624d7"
+      }
+    },
+    "vbcc": {
+      "module": {
+        "module_bytes": 8602,
+        "data_bytes": 20393,
+        "module_sha256": "5949c86602d05c4f2e87e392d7bebc69454a7c5a00ceb4561ca3fc80b69c4631",
+        "crc_valid": true,
+        "compiler": "vbcc",
+        "optimization": "O=1023",
+        "runtime_tested": true,
+        "process_blocks": 5,
+        "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+        "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+      },
+      "graphics": {
+        "passed": true,
+        "module_sha256": "5949c86602d05c4f2e87e392d7bebc69454a7c5a00ceb4561ca3fc80b69c4631",
+        "checks": [
+          "two nonblank grayscale graphics snapshots",
+          "animation changes",
+          "SPACE returns to shell and runs marker command"
+        ],
+        "snapshots": [
+          {
+            "name": "first",
+            "sha256": "ec2a16ae36b9caf876769de7cb2c7c6e200e6a9235d8dfd75bd36b693cc01d01",
+            "nonblack_pixels": 26824,
+            "black_pixels": 126136,
+            "grayscale_pixels": 152960
+          },
+          {
+            "name": "second",
+            "sha256": "2cba9ba159a456c6d112adb7234dda02a10454602b3f7a4f0cf20792a6a1b89b",
+            "nonblack_pixels": 77344,
+            "black_pixels": 75616,
+            "grayscale_pixels": 152960
+          }
+        ]
+      },
+      "screenshots": {
+        "first.png": "ec2a16ae36b9caf876769de7cb2c7c6e200e6a9235d8dfd75bd36b693cc01d01",
+        "second.png": "2cba9ba159a456c6d112adb7234dda02a10454602b3f7a4f0cf20792a6a1b89b",
+        "exited.png": "903810be589f8390fb902fe4a8be60518dadf1d00bd5566ba595543c049624d7"
+      }
+    }
+  },
+  "host_algorithm": {
+    "seeds": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "result": "100 connected, acyclic mazes with valid solver paths PASS"
+  },
+  "coverage_limits": [
+    "Emulation; physical CoCo hardware not tested",
+    "Random layouts differ by C library; cross-compiler pixel identity not assumed",
+    "Graphics checks use nonblank/grayscale and changed frames plus a shell marker after SPACE; screenshots inspected separately"
+  ],
+  "vbcc_index_issue": "../../build-support/vbcc/issues/maze-index/README.md"
+}

@@ -1,0 +1,8 @@
+{
+  "repository": "nitros9project/nitros9-c-libs",
+  "commit": "972a01ec962aed4a2f7b58199a4b745d9536533b",
+  "source_path": "graphictest/maze.c",
+  "source_sha256": "31e53e543fd12baf0305482e88fa4f0618456b1f0a81330f884b53d502ab569b",
+  "imported_scenario": "graphictest/scenarios/maze",
+  "retained_notices": true
+}

@@ -106,6 +106,7 @@ class Toolchain:
         return dest
 
 TARGETS={
+ 'maze':('maze',['maze.c','platform.c'],['-DMAZE_VBCC']),
  'sled':('sled/src', ['sled.c']+['sled%d.c'%i for i in range(1,7)]+['sled_port.c'],['-DSLED_VBCC']),
  'viewgif':('viewgif/src',['viewgif.c','gifwin.c','setmap.c','numbers.c'],['-DVIEWGIF_VBCC','-DVIEWGIF_TEST_NUMBERS']),
  'viewvef':('viewgif/src',['viewvef.c','numbers.c'],['-DVIEWGIF_VBCC','-DVIEWGIF_TEST_NUMBERS']),
