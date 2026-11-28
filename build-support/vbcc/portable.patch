@@ -91,32 +91,6 @@
              return (FALSE);
           break;
  
---- a/ed/tools.h
-+++ b/ed/tools.h
-@@ -0,0 +1,2 @@
-+#include <stdlib.h>
-+#include <string.h>
-@@ -98,0 +101,4 @@
-+
-+TOKEN *getpat(), *makepat(), *optpat();
-+BITMAP *makebitmap();
-+char *amatch(), *matchs(), *dodash(), *catsub(), *maksub();
---- a/ed/ed.h
-+++ b/ed/ed.h
-@@ -37,0 +38,3 @@
-+
-+LINE *getptr();
-+char *getfn(), *gettxt();
---- a/ed/ed.c
-+++ b/ed/ed.c
-@@ -35 +35 @@
--intr(sig)
-+void intr(sig)
-@@ -47,0 +48,2 @@
-+  /* C3 alone needs explicit initialization of its printf support. */
-+#ifdef BENCH_C3
-@@ -48,0 +51 @@
-+#endif
 --- a/kreider/cb/cb.c
 +++ b/kreider/cb/cb.c
 @@ -32 +32 @@

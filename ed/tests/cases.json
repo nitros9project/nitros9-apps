@@ -1,0 +1,546 @@
+[
+  {
+    "id": "append-print",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nalpha\nbeta\n.\n1,$p\nQ\n",
+    "output": "alpha\nbeta\n"
+  },
+  {
+    "id": "substitute",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nalpha alpha\nbeta\n.\n1s/alpha/ALPHA/g\n1,$p\nQ\n",
+    "output": "ALPHA ALPHA\nbeta\n"
+  },
+  {
+    "id": "delete",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n2d\n1,$p\nQ\n",
+    "output": "one\nthree\n"
+  },
+  {
+    "id": "insert",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\nthree\n.\n2i\ntwo\n.\n1,$p\nQ\n",
+    "output": "one\ntwo\nthree\n"
+  },
+  {
+    "id": "move",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1m3\n1,$p\nQ\n",
+    "output": "two\nthree\none\n"
+  },
+  {
+    "id": "global",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nred\nblue\nredder\n.\ng/red/p\nQ\n",
+    "output": "red\nredder\n"
+  },
+  {
+    "id": "save-reopen",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nalpha\nbeta\n.\n1s/alpha/ALPHA/\nw @RESULT@\nE @RESULT@\n1,$p\nq\n",
+    "output": "ALPHA\nbeta\n",
+    "output_files": {
+      "RESULT": "ALPHA\nbeta\n"
+    }
+  },
+  {
+    "id": "read-native",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\n1,$p\nQ\n",
+    "output": "alpha\nbeta\n",
+    "files": {
+      "SOURCE": "alpha\nbeta\n"
+    }
+  },
+  {
+    "id": "change",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n2c\nNEW\n.\n1,$p\nQ\n",
+    "output": "one\nNEW\nthree\n"
+  },
+  {
+    "id": "join",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1,2j\n1,$p\nQ\n",
+    "output": "onetwo\nthree\n"
+  },
+  {
+    "id": "transfer",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1,2t3\n1,$p\nQ\n",
+    "output": "one\ntwo\nthree\none\ntwo\n"
+  },
+  {
+    "id": "backward-search",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n?one?p\nQ\n",
+    "output": "one\n"
+  },
+  {
+    "id": "relative-address",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1+1p\nQ\n",
+    "output": "two\n"
+  },
+  {
+    "id": "marked-address",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n2ka\n'ap\nQ\n",
+    "output": "two\n"
+  },
+  {
+    "id": "numbered-output",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nset number\n1,2p\nQ\n",
+    "output": "      1 one\n      2 two\n"
+  },
+  {
+    "id": "list-controls",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\na\tb\u0001\u007f\n.\n1l\nQ\n",
+    "output": "a^Ib^A^?$\n"
+  },
+  {
+    "id": "inverse-global",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nred\nblue\nredder\n.\nv/red/p\nQ\n",
+    "output": "blue\n"
+  },
+  {
+    "id": "global-delete",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nred\nblue\nredder\n.\ng/red/d\n1,$p\nQ\n",
+    "output": "blue\n"
+  },
+  {
+    "id": "regex-anchors",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nred\nredder\n.\ng/^red$/p\nQ\n",
+    "output": "red\n"
+  },
+  {
+    "id": "regex-class",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\na2\nblue\n33\n.\ng/[0-9]/p\nQ\n",
+    "output": "a2\n33\n"
+  },
+  {
+    "id": "class-reuse",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\na3\nxx\n33\n.\ng/[a-z]/p\ng/[0-9]/p\nQ\n",
+    "output": "a3\nxx\na3\n33\n"
+  },
+  {
+    "id": "negated-class",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\n123\nabc\n.\ng/[~0-9]/p\nQ\n",
+    "output": "abc\n"
+  },
+  {
+    "id": "closure",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\naaab\n.\n1s/a*b/X/\n1p\nQ\n",
+    "output": "X\n"
+  },
+  {
+    "id": "captures",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nabcd\n.\n1s/\\(ab\\)\\(cd\\)/\\2-\\1/\n1p\nQ\n",
+    "output": "cd-ab\n"
+  },
+  {
+    "id": "matched-replacement",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nalpha\n.\n1s/alpha/<&>/\n1p\nQ\n",
+    "output": "<alpha>\n"
+  },
+  {
+    "id": "repeat-pattern",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nalpha\n.\n/alpha/p\n1s//A/\n1p\nQ\n",
+    "output": "alpha\nA\n"
+  },
+  {
+    "id": "blank-line-pattern",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\n\nx\n.\ng/^$/p\nQ\n",
+    "output": "\n"
+  },
+  {
+    "id": "append-file",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nw @RESULT@\n1W @RESULT@\nQ\n",
+    "output": "",
+    "output_files": {
+      "RESULT": "one\ntwo\nthree\none\n"
+    }
+  },
+  {
+    "id": "partial-write",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n2w @RESULT@\nQ\n",
+    "output": "",
+    "output_files": {
+      "RESULT": "two\n"
+    }
+  },
+  {
+    "id": "default-filename",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nf @RESULT@\nf\nw\nQ\n",
+    "output": "result\n",
+    "output_files": {
+      "RESULT": "one\ntwo\nthree\n"
+    }
+  },
+  {
+    "id": "empty-write",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "w @RESULT@\nq\n",
+    "output": "",
+    "output_files": {
+      "RESULT": ""
+    }
+  },
+  {
+    "id": "invalid-range",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n999p\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "invalid-command",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nZ\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "invalid-class",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1s/[abc/x/\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "invalid-global",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\ng/[abc/p\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "invalid-setting",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nset xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "write-error-keeps-dirty",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nw missing/file\nq\nQ\n",
+    "output": "file open error\n?\n?\n"
+  },
+  {
+    "id": "mixed-newlines",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\nw @RESULT@\nQ\n",
+    "output": "[Incomplete last line]\n",
+    "files": {
+      "SOURCE": {
+        "hex": "616c7068610d0a626574610a0d7461696c"
+      }
+    },
+    "output_files": {
+      "RESULT": "alpha\nbeta\n\ntail\n"
+    }
+  },
+  {
+    "id": "max-line",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\nw @RESULT@\nQ\n",
+    "output": "",
+    "files": {
+      "SOURCE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    },
+    "output_files": {
+      "RESULT": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+  },
+  {
+    "id": "truncated-file-line",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\nw @RESULT@\nQ\n",
+    "output": "truncating line\n",
+    "files": {
+      "SOURCE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nNEXT\n"
+    },
+    "output_files": {
+      "RESULT": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nNEXT\n"
+    }
+  },
+  {
+    "id": "long-command",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "long-append",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nQ\n",
+    "output": "?\n"
+  },
+  {
+    "id": "join-limit",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n.\n1,2j\nw @RESULT@\nQ\n",
+    "output": "",
+    "output_files": {
+      "RESULT": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+    }
+  },
+  {
+    "id": "join-overflow",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n.\n1,2j\nw @RESULT@\nQ\n",
+    "output": "line too long\n?\n",
+    "output_files": {
+      "RESULT": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+    }
+  },
+  {
+    "id": "substitution-overflow",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n.\n1s/x/123/g\nw @RESULT@\nQ\n",
+    "output": "?\n",
+    "output_files": {
+      "RESULT": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+  },
+  {
+    "id": "eight-bit-read",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\nw @RESULT@\nQ\n",
+    "output": "",
+    "files": {
+      "SOURCE": {
+        "hex": "41814200430d"
+      }
+    },
+    "output_files": {
+      "RESULT": {
+        "hex": "418142430d"
+      }
+    }
+  },
+  {
+    "id": "seven-bit-read",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "set noeightbit\nr @SOURCE@\nw @RESULT@\nQ\n",
+    "output": "",
+    "files": {
+      "SOURCE": {
+        "hex": "41814200430d"
+      }
+    },
+    "output_files": {
+      "RESULT": {
+        "hex": "410142430d"
+      }
+    }
+  },
+  {
+    "id": "global-stress",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "r @SOURCE@\ng/key/s/key/KEY/\nw @RESULT@\nQ\n",
+    "output": "",
+    "files": {
+      "SOURCE": "line001 key\nline002 key\nline003 key\nline004 key\nline005 key\nline006 key\nline007 key\nline008 key\nline009 key\nline010 key\nline011 key\nline012 key\nline013 key\nline014 key\nline015 key\nline016 key\nline017 key\nline018 key\nline019 key\nline020 key\nline021 key\nline022 key\nline023 key\nline024 key\nline025 key\nline026 key\nline027 key\nline028 key\nline029 key\nline030 key\nline031 key\nline032 key\nline033 key\nline034 key\nline035 key\nline036 key\nline037 key\nline038 key\nline039 key\nline040 key\nline041 key\nline042 key\nline043 key\nline044 key\nline045 key\nline046 key\nline047 key\nline048 key\nline049 key\nline050 key\nline051 key\nline052 key\nline053 key\nline054 key\nline055 key\nline056 key\nline057 key\nline058 key\nline059 key\nline060 key\nline061 key\nline062 key\nline063 key\nline064 key\nline065 key\nline066 key\nline067 key\nline068 key\nline069 key\nline070 key\nline071 key\nline072 key\nline073 key\nline074 key\nline075 key\nline076 key\nline077 key\nline078 key\nline079 key\nline080 key\nline081 key\nline082 key\nline083 key\nline084 key\nline085 key\nline086 key\nline087 key\nline088 key\nline089 key\nline090 key\nline091 key\nline092 key\nline093 key\nline094 key\nline095 key\nline096 key\nline097 key\nline098 key\nline099 key\nline100 key\nline101 key\nline102 key\nline103 key\nline104 key\nline105 key\nline106 key\nline107 key\nline108 key\nline109 key\nline110 key\nline111 key\nline112 key\nline113 key\nline114 key\nline115 key\nline116 key\nline117 key\nline118 key\nline119 key\nline120 key\nline121 key\nline122 key\nline123 key\nline124 key\nline125 key\nline126 key\nline127 key\nline128 key\nline129 key\nline130 key\nline131 key\nline132 key\nline133 key\nline134 key\nline135 key\nline136 key\nline137 key\nline138 key\nline139 key\nline140 key\nline141 key\nline142 key\nline143 key\nline144 key\nline145 key\nline146 key\nline147 key\nline148 key\nline149 key\nline150 key\nline151 key\nline152 key\nline153 key\nline154 key\nline155 key\nline156 key\nline157 key\nline158 key\nline159 key\nline160 key\nline161 key\nline162 key\nline163 key\nline164 key\nline165 key\nline166 key\nline167 key\nline168 key\nline169 key\nline170 key\nline171 key\nline172 key\nline173 key\nline174 key\nline175 key\nline176 key\nline177 key\nline178 key\nline179 key\nline180 key\nline181 key\nline182 key\nline183 key\nline184 key\nline185 key\nline186 key\nline187 key\nline188 key\nline189 key\nline190 key\nline191 key\nline192 key\nline193 key\nline194 key\nline195 key\nline196 key\nline197 key\nline198 key\nline199 key\nline200 key\n"
+    },
+    "output_files": {
+      "RESULT": "line001 KEY\nline002 KEY\nline003 KEY\nline004 KEY\nline005 KEY\nline006 KEY\nline007 KEY\nline008 KEY\nline009 KEY\nline010 KEY\nline011 KEY\nline012 KEY\nline013 KEY\nline014 KEY\nline015 KEY\nline016 KEY\nline017 KEY\nline018 KEY\nline019 KEY\nline020 KEY\nline021 KEY\nline022 KEY\nline023 KEY\nline024 KEY\nline025 KEY\nline026 KEY\nline027 KEY\nline028 KEY\nline029 KEY\nline030 KEY\nline031 KEY\nline032 KEY\nline033 KEY\nline034 KEY\nline035 KEY\nline036 KEY\nline037 KEY\nline038 KEY\nline039 KEY\nline040 KEY\nline041 KEY\nline042 KEY\nline043 KEY\nline044 KEY\nline045 KEY\nline046 KEY\nline047 KEY\nline048 KEY\nline049 KEY\nline050 KEY\nline051 KEY\nline052 KEY\nline053 KEY\nline054 KEY\nline055 KEY\nline056 KEY\nline057 KEY\nline058 KEY\nline059 KEY\nline060 KEY\nline061 KEY\nline062 KEY\nline063 KEY\nline064 KEY\nline065 KEY\nline066 KEY\nline067 KEY\nline068 KEY\nline069 KEY\nline070 KEY\nline071 KEY\nline072 KEY\nline073 KEY\nline074 KEY\nline075 KEY\nline076 KEY\nline077 KEY\nline078 KEY\nline079 KEY\nline080 KEY\nline081 KEY\nline082 KEY\nline083 KEY\nline084 KEY\nline085 KEY\nline086 KEY\nline087 KEY\nline088 KEY\nline089 KEY\nline090 KEY\nline091 KEY\nline092 KEY\nline093 KEY\nline094 KEY\nline095 KEY\nline096 KEY\nline097 KEY\nline098 KEY\nline099 KEY\nline100 KEY\nline101 KEY\nline102 KEY\nline103 KEY\nline104 KEY\nline105 KEY\nline106 KEY\nline107 KEY\nline108 KEY\nline109 KEY\nline110 KEY\nline111 KEY\nline112 KEY\nline113 KEY\nline114 KEY\nline115 KEY\nline116 KEY\nline117 KEY\nline118 KEY\nline119 KEY\nline120 KEY\nline121 KEY\nline122 KEY\nline123 KEY\nline124 KEY\nline125 KEY\nline126 KEY\nline127 KEY\nline128 KEY\nline129 KEY\nline130 KEY\nline131 KEY\nline132 KEY\nline133 KEY\nline134 KEY\nline135 KEY\nline136 KEY\nline137 KEY\nline138 KEY\nline139 KEY\nline140 KEY\nline141 KEY\nline142 KEY\nline143 KEY\nline144 KEY\nline145 KEY\nline146 KEY\nline147 KEY\nline148 KEY\nline149 KEY\nline150 KEY\nline151 KEY\nline152 KEY\nline153 KEY\nline154 KEY\nline155 KEY\nline156 KEY\nline157 KEY\nline158 KEY\nline159 KEY\nline160 KEY\nline161 KEY\nline162 KEY\nline163 KEY\nline164 KEY\nline165 KEY\nline166 KEY\nline167 KEY\nline168 KEY\nline169 KEY\nline170 KEY\nline171 KEY\nline172 KEY\nline173 KEY\nline174 KEY\nline175 KEY\nline176 KEY\nline177 KEY\nline178 KEY\nline179 KEY\nline180 KEY\nline181 KEY\nline182 KEY\nline183 KEY\nline184 KEY\nline185 KEY\nline186 KEY\nline187 KEY\nline188 KEY\nline189 KEY\nline190 KEY\nline191 KEY\nline192 KEY\nline193 KEY\nline194 KEY\nline195 KEY\nline196 KEY\nline197 KEY\nline198 KEY\nline199 KEY\nline200 KEY\n"
+    }
+  },
+  {
+    "id": "diagnostic-counts",
+    "app": "ed",
+    "args": [
+      "@SOURCE@"
+    ],
+    "input": "Q\n",
+    "output": "\"source\" 2 lines 9 bytes\n",
+    "files": {
+      "SOURCE": "one\ntwo2\n"
+    }
+  },
+  {
+    "id": "invalid-class-after-prefix",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1s/ab[abc/x/\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "invalid-double-closure",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\none\ntwo\nthree\n.\n1s/a**/x/\n1p\nQ\n",
+    "output": "?\none\n"
+  },
+  {
+    "id": "partial-append-keeps-dirty",
+    "app": "ed",
+    "args": [
+      "-"
+    ],
+    "input": "a\nsafe\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nq\nQ\n",
+    "output": "?\n?\n"
+  }
+]

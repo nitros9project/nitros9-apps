@@ -21,8 +21,8 @@ int apflg;
 
   lines = bytes = 0;
   if (diag) printf("\"%s\" ", fname);
-  if ((fp = fopen(fname, (apflg ? "a" : "w"))) == NULL) {
-        printf("file open error\n");
+  if ((fp = fopen(fname, (apflg ? ED_APPEND_MODE : ED_WRITE_MODE))) == NULL) {
+        printf("file open error\r");
         return(ERR);
   }
   lptr = getptr(from);
@@ -31,15 +31,15 @@ int apflg;
         lines++;
         bytes += strlen(str) + 1;
         if (fputs(str, fp) == EOF) {
-                printf("file write error\n");
-                err++;
+                printf("file write error\r");
+                err = ERR;
                 break;
         }
-        putc('\n', fp);
+        if (putc(NL, fp) == EOF) { err = ERR; break; }
         lptr = lptr->l_next;
   }
-  if (diag) printf("%d lines %ld bytes\n", lines, bytes);
-  fclose(fp);
+  if (diag) printf("%d lines %ld bytes\r", lines, bytes);
+  if (fclose(fp) != 0) err = ERR;
   return(err);
 }
 

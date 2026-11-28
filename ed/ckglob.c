@@ -21,6 +21,7 @@ int ckglob()
   if (delim <= ' ') return(ERR);
 
   glbpat = optpat();
+  if (!glbpat) return ERR;
 
   if (*inptr == delim) inptr++;
 
@@ -29,7 +30,7 @@ int ckglob()
         ptr->l_stat &= ~LGLOB;
         if (line1 <= num && num <= line2) {
                 strcpy(lin, ptr->l_buff);
-                strcat(lin, "\n");
+                strcat(lin, "\r");
                 if (matchs(lin, glbpat, 0)) {
                         if (c == 'g') ptr->l_stat |= LGLOB;
                 } else {

@@ -11,6 +11,8 @@ char *str;
 
   cp = buf;
   while (1) {
+        if (cp >= buf + MAXLINE - 2 && *str != NL && *str != EOS)
+                return ERR;
         if ((*cp = *str++) == NL) *cp = EOS;
         if (*cp) {
                 cp++;

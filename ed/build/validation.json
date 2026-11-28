@@ -1,0 +1,523 @@
+{
+  "profiles": {
+    "c3": {
+      "module": {
+        "module_bytes": 16425,
+        "data_bytes": 6410,
+        "module_sha256": "9b2c3b042a22773d873c66a01b6ac5ae019e4686f0e10e0da589ef0ccb437928",
+        "crc_valid": true,
+        "compiler": "c3",
+        "optimization": "Os",
+        "process_blocks": 4,
+        "runtime_tested": true
+      },
+      "scripted_cases_passed": 52,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "9b2c3b042a22773d873c66a01b6ac5ae019e4686f0e10e0da589ef0ccb437928",
+        "interrupts": 2,
+        "checks": [
+          "interactive append/print",
+          "invalid address recovery",
+          "save/reopen",
+          "dirty quit warning",
+          "forced quit",
+          "two SIGINT/longjmp recoveries",
+          "exact saved bytes",
+          "three terminal option restorations"
+        ]
+      }
+    },
+    "cmoc": {
+      "module": {
+        "module_bytes": 18947,
+        "data_bytes": 5957,
+        "module_sha256": "1f67631dc8870d6a0ec3dbf1ce8518c16f507376776e659cb47c27578cf02d87",
+        "crc_valid": true,
+        "compiler": "cmoc",
+        "optimization": "Os",
+        "process_blocks": 4,
+        "runtime_tested": true
+      },
+      "scripted_cases_passed": 52,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "1f67631dc8870d6a0ec3dbf1ce8518c16f507376776e659cb47c27578cf02d87",
+        "interrupts": 2,
+        "checks": [
+          "interactive append/print",
+          "invalid address recovery",
+          "save/reopen",
+          "dirty quit warning",
+          "forced quit",
+          "two SIGINT/longjmp recoveries",
+          "exact saved bytes",
+          "three terminal option restorations"
+        ]
+      }
+    },
+    "llvm": {
+      "module": {
+        "module_bytes": 27071,
+        "data_bytes": 8150,
+        "module_sha256": "b0a6ef1d3f5cc5afcaa2efd9924341dc4b49755a9ace4de5eedb5cade6e910a0",
+        "crc_valid": true,
+        "compiler": "llvm",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "scripted_cases_passed": 52,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "b0a6ef1d3f5cc5afcaa2efd9924341dc4b49755a9ace4de5eedb5cade6e910a0",
+        "interrupts": 2,
+        "checks": [
+          "interactive append/print",
+          "invalid address recovery",
+          "save/reopen",
+          "dirty quit warning",
+          "forced quit",
+          "two SIGINT/longjmp recoveries",
+          "exact saved bytes",
+          "three terminal option restorations"
+        ]
+      }
+    },
+    "vbcc": {
+      "module": {
+        "module_bytes": 20027,
+        "data_bytes": 3620,
+        "module_sha256": "cde3318345080153ebc9515140298b37dbad10620c234ece58ea4cf4420eae85",
+        "crc_valid": true,
+        "compiler": "vbcc",
+        "optimization": "O=1023",
+        "runtime_tested": true,
+        "process_blocks": 4,
+        "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+        "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+      },
+      "scripted_cases_passed": 52,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "cde3318345080153ebc9515140298b37dbad10620c234ece58ea4cf4420eae85",
+        "interrupts": 2,
+        "checks": [
+          "interactive append/print",
+          "invalid address recovery",
+          "save/reopen",
+          "dirty quit warning",
+          "forced quit",
+          "two SIGINT/longjmp recoveries",
+          "exact saved bytes",
+          "three terminal option restorations"
+        ]
+      }
+    }
+  },
+  "byte_identical_scripted_output_across_compilers": true,
+  "cases": [
+    {
+      "case": "ed/append-print",
+      "passed": true,
+      "output_sha256": "950cdc0693d32b0db1ff2de29014ec29058fd414d9d2e22c125f7a0b69a5e42e",
+      "saved_files": []
+    },
+    {
+      "case": "ed/substitute",
+      "passed": true,
+      "output_sha256": "94ff363089609c6ccf6fc41b7a4d4b7df0678cfdf32e1d2bddac31698e5aecdf",
+      "saved_files": []
+    },
+    {
+      "case": "ed/delete",
+      "passed": true,
+      "output_sha256": "1ae4b8b916ab5067c7955beecd1c1beb98772c24948cd7ef3ebc7ea8c5b2c033",
+      "saved_files": []
+    },
+    {
+      "case": "ed/insert",
+      "passed": true,
+      "output_sha256": "f396e36ff934c12f70378684037966915de058cff677c8f999813aff414497be",
+      "saved_files": []
+    },
+    {
+      "case": "ed/move",
+      "passed": true,
+      "output_sha256": "cfb64a54d9fd5a87bf372504255c6481ee5956055e133450c8eb8094ee57aef2",
+      "saved_files": []
+    },
+    {
+      "case": "ed/global",
+      "passed": true,
+      "output_sha256": "8f9d201114ba59cefe334df045a36d3455422aab7ee5f05d2cc8109522d5aec2",
+      "saved_files": []
+    },
+    {
+      "case": "ed/save-reopen",
+      "passed": true,
+      "output_sha256": "3da25f0f5d25d4fb22a4a3bf22d6d02a1d4df1a52c8c9c534ea1e74667b1a670",
+      "saved_files": [
+        {
+          "path": "EDTEST/case6/result",
+          "bytes": 11,
+          "sha256": "3da25f0f5d25d4fb22a4a3bf22d6d02a1d4df1a52c8c9c534ea1e74667b1a670"
+        }
+      ]
+    },
+    {
+      "case": "ed/read-native",
+      "passed": true,
+      "output_sha256": "950cdc0693d32b0db1ff2de29014ec29058fd414d9d2e22c125f7a0b69a5e42e",
+      "saved_files": []
+    },
+    {
+      "case": "ed/change",
+      "passed": true,
+      "output_sha256": "dc226ff1647435ed6865cb7bd752b0c1f3ed322096d613e6a9d5786e5c7d2384",
+      "saved_files": []
+    },
+    {
+      "case": "ed/join",
+      "passed": true,
+      "output_sha256": "bd383d829a2725148d5bdc4cda26ab0c243a9caa01859cee9bc9fe6d30e03aa4",
+      "saved_files": []
+    },
+    {
+      "case": "ed/transfer",
+      "passed": true,
+      "output_sha256": "10fcbae7f1261c6c2dafe86ec78e6bdfcd2968c3e5e07c6414a713f6d70d4dc7",
+      "saved_files": []
+    },
+    {
+      "case": "ed/backward-search",
+      "passed": true,
+      "output_sha256": "cf7c067349383ed7e92d9836835dbfca6e31811e6cf3e50de72c4f3af55623eb",
+      "saved_files": []
+    },
+    {
+      "case": "ed/relative-address",
+      "passed": true,
+      "output_sha256": "2281649c29222944b9cee13d2eaea087fda0bbfe45e8675b61618303eddc5c92",
+      "saved_files": []
+    },
+    {
+      "case": "ed/marked-address",
+      "passed": true,
+      "output_sha256": "2281649c29222944b9cee13d2eaea087fda0bbfe45e8675b61618303eddc5c92",
+      "saved_files": []
+    },
+    {
+      "case": "ed/numbered-output",
+      "passed": true,
+      "output_sha256": "7bbe8e9650cda5246adf14de790599c864af81941b4117d005e9f6f56c7d7e15",
+      "saved_files": []
+    },
+    {
+      "case": "ed/list-controls",
+      "passed": true,
+      "output_sha256": "64d45127df982e7a1814943d8a86ca59b1cad7bcc47150531ed5be2fe9973b52",
+      "saved_files": []
+    },
+    {
+      "case": "ed/inverse-global",
+      "passed": true,
+      "output_sha256": "5096800838de9e178dbe359284c494e57a3d903627b350aeaa23f9ce5f182cb5",
+      "saved_files": []
+    },
+    {
+      "case": "ed/global-delete",
+      "passed": true,
+      "output_sha256": "5096800838de9e178dbe359284c494e57a3d903627b350aeaa23f9ce5f182cb5",
+      "saved_files": []
+    },
+    {
+      "case": "ed/regex-anchors",
+      "passed": true,
+      "output_sha256": "056ba55abe78338272a3d351c9ad2a1d387c1131ab8d25f54142fb13a4e6adca",
+      "saved_files": []
+    },
+    {
+      "case": "ed/regex-class",
+      "passed": true,
+      "output_sha256": "f591211cb66d5195589c2bf2f0065e880f98a13707c735019b4654023c7babe1",
+      "saved_files": []
+    },
+    {
+      "case": "ed/class-reuse",
+      "passed": true,
+      "output_sha256": "5526d0c6460acb3b373123fdd889b254da2d41b9809f96354007422408e0bbef",
+      "saved_files": []
+    },
+    {
+      "case": "ed/negated-class",
+      "passed": true,
+      "output_sha256": "e2af64b38bbaf25b74d1e999d27370bde03f62b612f43a3f8f548287079ef77e",
+      "saved_files": []
+    },
+    {
+      "case": "ed/closure",
+      "passed": true,
+      "output_sha256": "4524300537682e2a80ab6491e6cb6c6a403f991448c516df9f28152ef58a65a1",
+      "saved_files": []
+    },
+    {
+      "case": "ed/captures",
+      "passed": true,
+      "output_sha256": "0da300447bf1406798136b6848203cdd39100a7c3107ab7bcdee9bd776d3739e",
+      "saved_files": []
+    },
+    {
+      "case": "ed/matched-replacement",
+      "passed": true,
+      "output_sha256": "8defe30b8bea973e236ab28bbf007067155d96ca1f5be23476de401017b1356b",
+      "saved_files": []
+    },
+    {
+      "case": "ed/repeat-pattern",
+      "passed": true,
+      "output_sha256": "94c3bf3a6611e67f8ef96836b12f4e8309492e698eb6538f996e6d72102deb18",
+      "saved_files": []
+    },
+    {
+      "case": "ed/blank-line-pattern",
+      "passed": true,
+      "output_sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4",
+      "saved_files": []
+    },
+    {
+      "case": "ed/append-file",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case27/result",
+          "bytes": 18,
+          "sha256": "70e53c79a7ce06672d2e9ee25db836e677c707f03d8d883545ed8e1d12b30fa6"
+        }
+      ]
+    },
+    {
+      "case": "ed/partial-write",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case28/result",
+          "bytes": 4,
+          "sha256": "2281649c29222944b9cee13d2eaea087fda0bbfe45e8675b61618303eddc5c92"
+        }
+      ]
+    },
+    {
+      "case": "ed/default-filename",
+      "passed": true,
+      "output_sha256": "6a588bfa4ab9c953f44b0c7d55550556159ac0b53c468eb2af8b28c51d14788c",
+      "saved_files": [
+        {
+          "path": "EDTEST/case29/result",
+          "bytes": 14,
+          "sha256": "f396e36ff934c12f70378684037966915de058cff677c8f999813aff414497be"
+        }
+      ]
+    },
+    {
+      "case": "ed/empty-write",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case30/result",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "case": "ed/invalid-range",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-command",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-class",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-global",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-setting",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/write-error-keeps-dirty",
+      "passed": true,
+      "output_sha256": "7574fa21c46fe62af8629ca25e7d5c7500d07d96feca4528eaa8ec3aeff0d71f",
+      "saved_files": []
+    },
+    {
+      "case": "ed/mixed-newlines",
+      "passed": true,
+      "output_sha256": "ecb30f4e3c5296f443a42177eb0f2d431de432eef22eb678b8d878563f0b3b21",
+      "saved_files": [
+        {
+          "path": "EDTEST/case37/result",
+          "bytes": 17,
+          "sha256": "aa071aa4cbbceef5b7686d462aeda7c1fff8cbd8dc0614b13f353a6263cbe616"
+        }
+      ]
+    },
+    {
+      "case": "ed/max-line",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case38/result",
+          "bytes": 255,
+          "sha256": "0fb30d1359a5993d6c268166b45fbd7a3071981e963a9d29b52556839c3507c6"
+        }
+      ]
+    },
+    {
+      "case": "ed/truncated-file-line",
+      "passed": true,
+      "output_sha256": "d2ede16d16341439ea9d2ac7682263459d4239c25c5dd414647ccbb908ee645d",
+      "saved_files": [
+        {
+          "path": "EDTEST/case39/result",
+          "bytes": 260,
+          "sha256": "2c924c7677b790f8452469850b082d1731d6c4f27195cd77b98de0bc97258f99"
+        }
+      ]
+    },
+    {
+      "case": "ed/long-command",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/long-append",
+      "passed": true,
+      "output_sha256": "db0ea83661c06cf54f3d996feda868d7843584e8b8807ebadebebe5074106105",
+      "saved_files": []
+    },
+    {
+      "case": "ed/join-limit",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case42/result",
+          "bytes": 255,
+          "sha256": "96801ea1c43674a842a8106c295343786f56fce162a38414beeaa1b983d5835d"
+        }
+      ]
+    },
+    {
+      "case": "ed/join-overflow",
+      "passed": true,
+      "output_sha256": "7624aea3f16a6b0083f874e28274897b815540fd87bc30b32024fb1a137d9075",
+      "saved_files": [
+        {
+          "path": "EDTEST/case43/result",
+          "bytes": 257,
+          "sha256": "6f7da69e03942d27f0cfef8c415b073c6b074855cb8f439a08fde7298c560367"
+        }
+      ]
+    },
+    {
+      "case": "ed/substitution-overflow",
+      "passed": true,
+      "output_sha256": "db0ea83661c06cf54f3d996feda868d7843584e8b8807ebadebebe5074106105",
+      "saved_files": [
+        {
+          "path": "EDTEST/case44/result",
+          "bytes": 201,
+          "sha256": "162eda16f3700b44419e4b2a8809a85db0ca5478108b35e4ec7357463372b713"
+        }
+      ]
+    },
+    {
+      "case": "ed/eight-bit-read",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case45/result",
+          "bytes": 5,
+          "sha256": "655804b8334300ea52b01333e0bf3abecdd033bd50e3a8cc637eda4697fe7247"
+        }
+      ]
+    },
+    {
+      "case": "ed/seven-bit-read",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case46/result",
+          "bytes": 5,
+          "sha256": "3946be7106f70cc3cb7add48d890e02d4cb7947af81d8bc19e435a12e1718583"
+        }
+      ]
+    },
+    {
+      "case": "ed/global-stress",
+      "passed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_files": [
+        {
+          "path": "EDTEST/case47/result",
+          "bytes": 2400,
+          "sha256": "ad466bea8559af2c3225758e8cd1d60dfda4f0dcfaac10379da42deccce20b88"
+        }
+      ]
+    },
+    {
+      "case": "ed/diagnostic-counts",
+      "passed": true,
+      "output_sha256": "43870cfab4f57c83c62994b1a8f2cb2164df9c291951dd1900bc6bc396b4e3bb",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-class-after-prefix",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/invalid-double-closure",
+      "passed": true,
+      "output_sha256": "c4f0b1b8702548b56ce69866e230910ed7cf14136026985ddcf39208a15a8aee",
+      "saved_files": []
+    },
+    {
+      "case": "ed/partial-append-keeps-dirty",
+      "passed": true,
+      "output_sha256": "79476c0a859f488374fa9dd465221aa75ddfe9a257776ff11323b20b42d9ef21",
+      "saved_files": []
+    }
+  ],
+  "limits": [
+    "Runtime coverage uses native emulation, not physical CoCo hardware.",
+    "Native Microware make/procedure recipes are updated but not executed by these tests.",
+    "Text payloads are limited to 254 bytes per line.",
+    "Disk-full and exhaustive out-of-memory fault injection are not covered."
+  ]
+}

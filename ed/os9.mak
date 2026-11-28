@@ -13,7 +13,7 @@ LIB1 = subst.r set.r move.r join.r gettxt.r getrhs.r maksub.r getfn.r
 LIB2 = dowrite.r doread.r egets.r doprnt.r doglob.r getlst.r getone.r
 LIB3 = getnum.r find.r del.r ckglob.r optpat.r getpat.r makepat.r unmkpat.r
 LIB4 = dodash.r esc.r matchs.r deflt.r catsub.r append.r ins.r getptr.r
-LIB5 = amatch.r omatch.r bitmap.r
+LIB5 = amatch.r omatch.r bitmap.r edinput.r
 RFILES = ed.r $(DIRECTR) $(LIB1) $(LIB2) $(LIB3) $(LIB4) $(LIB5)
 
 ed: $(RFILES)
@@ -27,4 +27,4 @@ ed: $(RFILES)
   del objs.1 objs.2 objs.3 objs.4 objs.5
   cc1 ed.r $(DIRECTR) -l=objs.l -f=ed
 
-$(RFILES): ed.h tools.h
+$(RFILES): ed.h tools.h port.h

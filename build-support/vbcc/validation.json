@@ -70,12 +70,13 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "ed": {
-      "module_bytes": 19119,
-      "data_bytes": 3612,
-      "module_sha256": "24246f7143ef90a422a0b9c168a897e914c6c2c7cad8b8798b3684837a0f95a7",
+      "module_bytes": 20027,
+      "data_bytes": 3620,
+      "module_sha256": "cde3318345080153ebc9515140298b37dbad10620c234ece58ea4cf4420eae85",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 4,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
@@ -641,6 +642,19 @@
       "manual_pages": 106,
       "byte_identical_output": true,
       "interactive_pager_and_terminal_restore_passed": true
+    },
+    "ed": {
+      "validation": "../../ed/build/validation.json",
+      "compilers": [
+        "c3",
+        "cmoc",
+        "llvm",
+        "vbcc"
+      ],
+      "scripted_cases_per_compiler": 52,
+      "byte_identical_scripted_output": true,
+      "interactive_passed": true,
+      "interrupt_recoveries_per_compiler": 2
     }
   },
   "limitations": [

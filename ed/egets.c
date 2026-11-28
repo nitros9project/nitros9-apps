@@ -1,51 +1,37 @@
-/*      egets.c */
+/* Read a file line into the editor's bounded, CR-terminated representation. */
 #include <stdio.h>
 #include "tools.h"
 #include "ed.h"
 
-int eightbit = 1;               /* save eight bit */
+int eightbit = 1;
 int nonascii, nullchar, truncated;
 int egets(str, size, stream)
 char *str;
 int size;
 FILE *stream;
 {
-  int c, count;
-  char *cp;
-
-  for (count = 0, cp = str; size > count;) {
-        c = getc(stream);
-        if (c == EOF) {
-                *cp++ = '\n';
-                *cp = EOS;
-                if (count) {
-                        printf("[Incomplete last line]\n");
-                }
-                return(count);
-        }
-        if (c == NL) {
-                *cp++ = c;
-                *cp = EOS;
-                return(++count);
-        }
+  int c, next, used = 0, overflow = 0;
+  while ((c = getc(stream)) != EOF && c != CR && c != LF) {
         if (c > 127) {
-                if (!eightbit)  /* if not saving eighth bit */
-                        c = c & 127;    /* strip eigth bit */
-                nonascii++;     /* count it */
+                if (!eightbit) c &= 127;
+                nonascii++;
         }
-        if (c) {
-                *cp++ = c;      /* not null, keep it */
-                count++;
-        } else
-                nullchar++;     /* count nulls */
+        if (c == 0) { nullchar++; continue; }
+        if (used < size - 2) str[used++] = c;
+        else overflow = 1;
   }
-  str[count - 1] = EOS;
-  if (c != NL) {
-        printf("truncating line\n");
+  if (c == EOF && ferror(stream)) return ERR;
+  if (c == EOF && used == 0 && !overflow) return 0;
+  if (c == CR) {
+        next = getc(stream);
+        if (next != LF && next != EOF) ungetc(next, stream);
+  }
+  if (overflow) {
+        printf("truncating line\r");
         truncated++;
-        while ((c = getc(stream)) != EOF)
-                if (c == NL) break;
   }
-  return(count);
+  if (c == EOF) printf("[Incomplete last line]\r");
+  str[used++] = NL;
+  str[used] = EOS;
+  return used;
 }
-

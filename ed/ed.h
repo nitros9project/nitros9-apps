@@ -35,3 +35,8 @@ extern int fchanged;            /* file changed */
 #define nextln(l)       ((l)+1 > lastln ? 0 : (l)+1)
 #define prevln(l)       ((l)-1 < 0 ? lastln : (l)-1)
 
+
+LINE *getptr();
+char *gettxt();
+char *getfn();
+int edline();

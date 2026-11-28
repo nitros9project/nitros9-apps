@@ -12,6 +12,7 @@ cc1 -r doprnt.c
 cc1 -r doread.c
 cc1 -r dowrite.c
 cc1 -r ed.c
+cc1 -r edinput.c
 cc1 -r egets.c
 cc1 -r esc.c
 cc1 -r find.c

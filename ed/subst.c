@@ -27,10 +27,12 @@ int gflg, pflag;
                 if (m != NULL && lastm != m) {
                         chngd++;
                         new = catsub(txtptr, m, sub, new,
-                                     buf + MAXLINE);
+                                     buf + MAXLINE - 1);
+                        if (new >= buf + MAXLINE - 1) return ERR;
                         lastm = m;
                 }
                 if (m == NULL || m == txtptr) {
+                        if (new >= buf + MAXLINE - 1) return ERR;
                         *new++ = *txtptr++;
                 } else {
                         txtptr = m;
