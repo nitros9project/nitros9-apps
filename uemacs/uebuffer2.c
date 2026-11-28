@@ -111,9 +111,9 @@ register char *bname;
                 bp->b_bufp  = bheadp;
                 bheadp = bp;
                 bp->b_dotp  = lp;
-                bp->b_doto  = 
-                bp->b_markp = 
-                bp->b_marko = 
+                bp->b_doto  = 0;
+                bp->b_markp = 0;
+                bp->b_marko = 0;
                 bp->b_nwnd  = 0;
                 bp->b_linep = lp;
                 bp->b_flag  = bflag;
@@ -149,8 +149,8 @@ register BUFFER *bp;
         while ((lp=lforw(bp->b_linep)) != bp->b_linep)
                 lfree(lp);
         bp->b_dotp  = bp->b_linep;              /* Fix "."              */
-        bp->b_doto  = 
-        bp->b_markp =                      /* Invalidate "mark"    */
+        bp->b_doto  = 0;
+        bp->b_markp = 0;                      /* Invalidate "mark"    */
         bp->b_marko = 0;
         return (TRUE);
 }

@@ -268,23 +268,25 @@
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "umacs": {
-      "module_bytes": 23905,
-      "data_bytes": 2700,
-      "module_sha256": "4ce40ecdf6a081c79515996c31dbe2f6e362fa674ff3436d688c073ebda60038",
+      "module_bytes": 23582,
+      "data_bytes": 2696,
+      "module_sha256": "385226d525d99228ef63a73ee820701d754c61e69920e40f146a8046fd516b92",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 4,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
     },
     "umacsc": {
-      "module_bytes": 23175,
-      "data_bytes": 2700,
-      "module_sha256": "b732bd4c2821ec6309af2577f7fb48168159781218289364aae6a8fa8b4224be",
+      "module_bytes": 22799,
+      "data_bytes": 2696,
+      "module_sha256": "869b3554d593d1dda076fb46d93d81358a0c468f80e8ec5df4aa0b4bc96a0fe1",
       "crc_valid": true,
       "compiler": "vbcc",
       "optimization": "O=1023",
+      "runtime_tested": true,
       "process_blocks": 4,
       "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
       "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
@@ -611,6 +613,19 @@
         "reverse_binary_exact": true,
         "execution_file_lf": true
       }
+    },
+    "microemacs_interactive": {
+      "validation": "../../uemacs/build/validation.json",
+      "compilers": [
+        "c3",
+        "cmoc",
+        "llvm",
+        "vbcc"
+      ],
+      "cli_cases_per_compiler": 18,
+      "ansi_passed": true,
+      "coco_passed": true,
+      "terminal_restoration_passed": true
     }
   },
   "limitations": [

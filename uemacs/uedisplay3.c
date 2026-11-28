@@ -25,6 +25,7 @@
  * on OSK despite the fact the first two arguments are passed in registers.
  * Set the "message line" flag TRUE.
  */
+#ifndef UEMACS_MODERN
 mlwrite(fmt, arg)
     char *fmt;
     {
@@ -77,6 +78,37 @@ mlwrite(fmt, arg)
     (*term.t_flush)();
     mpresf = TRUE;
     }
+
+#else
+int mlwrite(const char *fmt, ...)
+{
+    int c;
+    va_list ap;
+    va_start(ap, fmt);
+    movecursor(term.t_nrow, 0);
+    while ((c = *fmt++) != 0) {
+        if (c != '%') {
+            (*term.t_putchar)(c);
+            ++ttcol;
+        } else {
+            c = *fmt++;
+            switch (c) {
+            case 'd': mlputi(va_arg(ap, int), 10); break;
+            case 'o': mlputi(va_arg(ap, int), 8); break;
+            case 'x': mlputi(va_arg(ap, int), 16); break;
+            case 'D': mlputli(va_arg(ap, long), 10); break;
+            case 's': mlputs(va_arg(ap, char *)); break;
+            default: (*term.t_putchar)(c); ++ttcol;
+            }
+        }
+    }
+    va_end(ap);
+    (*term.t_eeol)();
+    (*term.t_flush)();
+    mpresf = TRUE;
+    return 0;
+}
+#endif
 
 /*
  * Write out a string. Update the physical cursor position. This assumes that

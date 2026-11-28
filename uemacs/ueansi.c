@@ -8,25 +8,36 @@
 #include        "ueed.h"
 
 #ifdef ANSI
-#ifdef OS9
-#include        <os9.h>
-#endif
+
 
 #define NROW    24                      /* Screen size if the terminal  */
 #define NCOL    80                      /* does not say.                */
 #define BEL     0x07                    /* BEL character.               */
 #define ESC     0x1B                    /* ESC character.               */
 
-extern  int     ttopen();               /* Forward references.          */
-extern  int     ttgetc();
-extern  int     ttputc();
-extern  int     ttflush();
-extern  int     ttclose();
-extern  int     ansimove();
-extern  int     ansieeol();
-extern  int     ansieeop();
-extern  int     ansibeep();
-extern  int     ansiopen();
+#ifdef UEMACS_MODERN
+extern int ttopen(void);
+extern int ttclose(void);
+extern int ttgetc(void);
+extern int ttputc(int);
+extern int ttflush(void);
+extern int ansimove(int, int);
+extern int ansieeol(void);
+extern int ansieeop(void);
+extern int ansibeep(void);
+extern int ansiopen(void);
+#else
+extern int ttopen();
+extern int ttclose();
+extern int ttgetc();
+extern int ttputc();
+extern int ttflush();
+extern int ansimove();
+extern int ansieeol();
+extern int ansieeop();
+extern int ansibeep();
+extern int ansiopen();
+#endif
 
 /*
  * Standard terminal interface dispatch table. Most of the fields point into
@@ -95,29 +106,15 @@ register int    n;
 #define WAITTKS 30                      /* Ticks to wait for a reply.   */
 
 /*
- * Ask about the terminal: an I$GetStt call on the standard input path.
- * Return 0 and the registers it answered with, or -1 if it failed.
- */
-ansistat(code, rp)
-int     code;
-struct registers *rp;
-{
-        rp->rg_a = 0;
-        rp->rg_b = code;
-        return (_os9(I_GETSTT, rp));
-}
-
-/*
  * Read one byte of the terminal's reply, or return -1 if none arrives within
  * WAITTKS ticks.
  */
 ansiwait()
 {
         register int    t;
-        struct registers r;
 
         for (t = 0; t < WAITTKS; ++t) {
-                if (ansistat(SS_READY, &r) == 0)
+                if (ttready() > 0)
                         return (ttgetc() & 0xFF);
                 tsleep(1);
         }
@@ -150,7 +147,6 @@ ansisize()
 {
         int     rows;
         int     cols;
-        struct registers r;
 
         ttputc(ESC);
         ttputc('7');
@@ -169,10 +165,8 @@ ansisize()
         ttflush();
         if (ansiwait() != ESC || ansiwait() != '['
         || ansinum(&rows) != ';' || ansinum(&cols) != 'R') {
-                if (ansistat(SS_SCSIZ, &r) != 0)
+                if (!ttsize(&rows, &cols))
                         return;
-                cols = r.rg_x;
-                rows = r.rg_y;
         }
         if (rows < 2 || cols < 2)
                 return;
@@ -201,7 +195,7 @@ ansiopen()
         ttopen();
 #ifdef ANSI
 #ifdef OS9
-        ansisize();
+        if (ttisconsole()) ansisize();
 #endif
 #endif
 }

@@ -6,6 +6,16 @@
 #include        <stdio.h>
 #include        "ueed.h"
 
+/* C3 and CMOC stdio already use raw OS-9 bytes and accept r/w modes.
+ * LLVM and VBCC need binary mode to preserve CR, LF and CRLF distinctly. */
+#if defined(OS9) && (defined(UEMACS_LLVM) || defined(APPS_VBCC))
+#define UE_READ_MODE "rb"
+#define UE_WRITE_MODE "wb"
+#else
+#define UE_READ_MODE "r"
+#define UE_WRITE_MODE "w"
+#endif
+
 FILE    *ffp;                           /* File pointer, all functions. */
 
 /*
@@ -14,7 +24,7 @@ FILE    *ffp;                           /* File pointer, all functions. */
 ffropen(fn)
 char    *fn;
 {
-        if ((ffp=fopen(fn, "r")) == NULL)
+        if ((ffp=fopen(fn, UE_READ_MODE)) == NULL)
                 return (FIOFNF);
         return (FIOSUC);
 }
@@ -32,7 +42,7 @@ char    *fn;
         if ((fd=creat(fn, 0666, "rfm=var", "rat=cr")) < 0
         || (ffp=fdopen(fd, "w")) == NULL) {
 #else
-        if ((ffp=fopen(fn, "w")) == NULL) {
+        if ((ffp=fopen(fn, UE_WRITE_MODE)) == NULL) {
 #endif
                 mlwrite("Cannot open file for writing");
                 return (FIOERR);
@@ -45,15 +55,11 @@ char    *fn;
  */
 ffclose()
 {
-#ifdef V7
         if (fclose(ffp) != FALSE) {
                 mlwrite("Error closing file");
                 return(FIOERR);
         }
         return(FIOSUC);
-#endif
-        fclose(ffp);
-        return (FIOSUC);
 }
 
 /*
@@ -68,7 +74,11 @@ char    buf[];
         for (i = 0; i < nbuf; ++i)
                 putc(buf[i]&0xFF, ffp);
 
+#ifdef OS9
+        putc(13, ffp);
+#else
         putc('\n', ffp);
+#endif
 
         if (ferror(ffp)) {
                 mlwrite("Write I/O error");
@@ -80,8 +90,8 @@ char    buf[];
 
 /*
  * Read a line from a file, and store the bytes in the supplied buffer. The
- * "nbuf" is the length of the buffer. Complain about long lines and lines
- * at the end of the file that don't have a newline present. Check for I/O
+ * "nbuf" is the length of the buffer. Complain about long lines and I/O
+ * errors. A final line without a newline is retained. Check for I/O
  * errors too. Return status.
  */
 ffgetline(buf, nbuf)
@@ -92,7 +102,7 @@ register char   buf[];
 
         i = 0;
 
-        while ((c = fgetc(ffp)) != EOF && c != '\n') {
+        while ((c = fgetc(ffp)) != EOF && c != 13 && c != 10) {
                 if (i >= nbuf-1) {
                         mlwrite("File has long line");
                         return (FIOERR);
@@ -107,12 +117,16 @@ register char   buf[];
                 }
 
                 if (i != 0) {
-                        mlwrite("File has funny line at EOF");
-                        return (FIOERR);
+                        buf[i] = 0;
+                        return (FIOSUC);
                 }
                 return (FIOEOF);
         }
 
+        if (c == 13) {
+                int next = fgetc(ffp);
+                if (next != 10 && next != EOF) ungetc(next, ffp);
+        }
         buf[i] = 0;
         return (FIOSUC);
 }

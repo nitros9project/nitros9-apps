@@ -56,7 +56,7 @@ struct  sgttyb  nstate;                 /* values for editor mode */
 #endif
 
 #ifdef OS9
-#include        <sgstat.h>               /* for stty/gtty functions */
+#include        "ueos9.h"
 /*
  * Offsets of SCF's XON and XOFF characters in the path options. Microware's
  * sgstat.h has no members for them (it calls those two bytes sg_stn).
@@ -65,6 +65,7 @@ struct  sgttyb  nstate;                 /* values for editor mode */
 #define SGXOFF  25
 struct  sgbuf  ostate;                 /* saved tty state */
 struct  sgbuf  nstate;                 /* values for editor mode */
+static int rawactive;
 #endif
 
 #ifdef OSK
@@ -135,8 +136,9 @@ ttopen()
         stty(1, &nstate);                       /* set mode */
 #endif
 #ifdef OS9
-        getstat(0, 0, &ostate);                       /* save old state */
-        getstat(0, 0, &nstate);                       /* get base of new state */
+        rawactive = uegetopts(&ostate) == 0 && ostate.sg_class == 0;
+        if (!rawactive) return 0;
+        memcpy(&nstate, &ostate, sizeof(nstate));
         nstate.sg_echo = 0;       /* no echo for now... */
         nstate.sg_bellch = 0;
         nstate.sg_bsech = 0;
@@ -154,12 +156,7 @@ ttopen()
         nstate.sg_backsp = 0;
         ((char *) &nstate)[SGXON] = 0;  /* C-Q and C-S are commands, */
         ((char *) &nstate)[SGXOFF] = 0; /* not flow control          */
-        setstat(0, 0, &nstate);                       /* set mode */
-        stdin->_flag &= ~_SCF;
-        stdin->_flag |= _RBF;
-        stdout->_flag &= ~_SCF;
-        stdout->_flag |= _RBF;
-        setbuf(stdout,0);
+        if (uesetopts(&nstate) != 0) {rawactive = 0; return 0;}
 #endif
 #ifdef OSK
         getstat(0, 0, &ostate);                       /* save old state */
@@ -222,7 +219,8 @@ ttclose()
         stty(1, &ostate);
 #endif
 #ifdef OS9
-        setstat(0, 0, &ostate);
+        if (rawactive) uesetopts(&ostate);
+        rawactive = 0;
 #endif
 #ifdef OSK
         setstat(0, 0, &ostate);
@@ -236,7 +234,7 @@ ttclose()
  * MS-DOS (use the very very raw console output routine).
  */
 ttputc(c)
-char c;
+int c;
 {
 #ifdef AMIGA
         Write(terminal, &c, LEN);
@@ -263,7 +261,7 @@ char c;
         fputc(c, stdout);
 #endif
 #ifdef OS9
-        putc(c, stdout);
+        {char output = c; write(1, &output, 1);}
 #endif
 #ifdef OSK
         putc(c, stdout);
@@ -377,8 +375,8 @@ ttgetc()
 #ifdef OS9
     char ch;
 
-        read(0, &ch, 1);
-        return((int)ch);
+        if (read(0, &ch, 1) != 1) return EOF;
+        return((int)(ch & 255));
 #endif
 #ifdef OSK
     char ch;
@@ -388,3 +386,12 @@ ttgetc()
 #endif
 }
 
+
+int ttisconsole()
+{
+#ifdef OS9
+        return rawactive;
+#else
+        return 1;
+#endif
+}

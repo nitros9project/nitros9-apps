@@ -1,0 +1,558 @@
+{
+  "profiles": {
+    "c3": {
+      "modules": {
+        "umacs": {
+          "module_bytes": 20413,
+          "data_bytes": 5394,
+          "module_sha256": "ad3f2a452ffd703990f8ec93f1ba5333a1efc05382528a823af7477fcc05e2f6",
+          "crc_valid": true,
+          "compiler": "c3",
+          "optimization": "Os",
+          "process_blocks": 4,
+          "runtime_tested": true
+        },
+        "umacsc": {
+          "module_bytes": 19707,
+          "data_bytes": 5394,
+          "module_sha256": "aa1bc5d4e6756468743c4dc8094e44f5d0c9e64b5668c71aa82522506680506a",
+          "crc_valid": true,
+          "compiler": "c3",
+          "optimization": "Os",
+          "process_blocks": 4,
+          "runtime_tested": true
+        }
+      },
+      "cli_cases": [
+        {
+          "case": "umacs/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacsc/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacs/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacsc/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacs/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacsc/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacs/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacsc/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacs/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacsc/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacs/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacsc/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacs/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacsc/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-wrap",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-wrap",
+          "passed": true
+        }
+      ],
+      "ansi": {
+        "passed": true,
+        "module_sha256": "ad3f2a452ffd703990f8ec93f1ba5333a1efc05382528a823af7477fcc05e2f6",
+        "cursor_report_replies": 3,
+        "terminal_restorations": 3,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "screen contents",
+          "screen dimensions",
+          "editing",
+          "search and replace text",
+          "kill/yank",
+          "save/reopen",
+          "discard",
+          "unnamed save",
+          "blank/long/tabbed lines",
+          "unterminated final line"
+        ]
+      },
+      "coco": {
+        "module_sha256": "aa1bc5d4e6756468743c4dc8094e44f5d0c9e64b5668c71aa82522506680506a",
+        "passed": true,
+        "terminal_options_restored": true,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "insert",
+          "delete",
+          "search and replace text",
+          "kill/yank",
+          "blank and long lines",
+          "tabs",
+          "unterminated final line",
+          "save/reopen",
+          "discard",
+          "save unnamed buffer"
+        ]
+      }
+    },
+    "cmoc": {
+      "modules": {
+        "umacs": {
+          "module_bytes": 24858,
+          "data_bytes": 4571,
+          "module_sha256": "e652d68eac768e80b49b6723ef3fd00a5d7850cb4bb3a1110d3b9f96dde94c2b",
+          "crc_valid": true,
+          "compiler": "cmoc",
+          "optimization": "Os",
+          "process_blocks": 5,
+          "runtime_tested": true
+        },
+        "umacsc": {
+          "module_bytes": 24065,
+          "data_bytes": 4571,
+          "module_sha256": "fc79150dbe203591399a9e4d9df3c25a71db8f20761a72ae57d1803b2ed5765b",
+          "crc_valid": true,
+          "compiler": "cmoc",
+          "optimization": "Os",
+          "process_blocks": 4,
+          "runtime_tested": true
+        }
+      },
+      "cli_cases": [
+        {
+          "case": "umacs/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacsc/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacs/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacsc/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacs/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacsc/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacs/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacsc/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacs/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacsc/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacs/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacsc/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacs/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacsc/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-wrap",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-wrap",
+          "passed": true
+        }
+      ],
+      "ansi": {
+        "passed": true,
+        "module_sha256": "e652d68eac768e80b49b6723ef3fd00a5d7850cb4bb3a1110d3b9f96dde94c2b",
+        "cursor_report_replies": 3,
+        "terminal_restorations": 3,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "screen contents",
+          "screen dimensions",
+          "editing",
+          "search and replace text",
+          "kill/yank",
+          "save/reopen",
+          "discard",
+          "unnamed save",
+          "blank/long/tabbed lines",
+          "unterminated final line"
+        ]
+      },
+      "coco": {
+        "module_sha256": "fc79150dbe203591399a9e4d9df3c25a71db8f20761a72ae57d1803b2ed5765b",
+        "passed": true,
+        "terminal_options_restored": true,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "insert",
+          "delete",
+          "search and replace text",
+          "kill/yank",
+          "blank and long lines",
+          "tabs",
+          "unterminated final line",
+          "save/reopen",
+          "discard",
+          "save unnamed buffer"
+        ]
+      }
+    },
+    "llvm": {
+      "modules": {
+        "umacs": {
+          "module_bytes": 30085,
+          "data_bytes": 6779,
+          "module_sha256": "b2ede81dfaf5dbdc5047bba43c56d3d4c1835c727eb040a3fe5b10854781b8ea",
+          "crc_valid": true,
+          "compiler": "llvm",
+          "optimization": "Os",
+          "process_blocks": 5,
+          "runtime_tested": true
+        },
+        "umacsc": {
+          "module_bytes": 29230,
+          "data_bytes": 6779,
+          "module_sha256": "1f481d6bffe0c20e4e223e8e6db92344e3c484f36181d2c1d77228b8683807d7",
+          "crc_valid": true,
+          "compiler": "llvm",
+          "optimization": "Os",
+          "process_blocks": 5,
+          "runtime_tested": true
+        }
+      },
+      "cli_cases": [
+        {
+          "case": "umacs/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacsc/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacs/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacsc/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacs/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacsc/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacs/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacsc/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacs/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacsc/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacs/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacsc/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacs/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacsc/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-wrap",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-wrap",
+          "passed": true
+        }
+      ],
+      "ansi": {
+        "passed": true,
+        "module_sha256": "b2ede81dfaf5dbdc5047bba43c56d3d4c1835c727eb040a3fe5b10854781b8ea",
+        "cursor_report_replies": 3,
+        "terminal_restorations": 3,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "screen contents",
+          "screen dimensions",
+          "editing",
+          "search and replace text",
+          "kill/yank",
+          "save/reopen",
+          "discard",
+          "unnamed save",
+          "blank/long/tabbed lines",
+          "unterminated final line"
+        ]
+      },
+      "coco": {
+        "module_sha256": "1f481d6bffe0c20e4e223e8e6db92344e3c484f36181d2c1d77228b8683807d7",
+        "passed": true,
+        "terminal_options_restored": true,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "insert",
+          "delete",
+          "search and replace text",
+          "kill/yank",
+          "blank and long lines",
+          "tabs",
+          "unterminated final line",
+          "save/reopen",
+          "discard",
+          "save unnamed buffer"
+        ]
+      }
+    },
+    "vbcc": {
+      "modules": {
+        "umacs": {
+          "module_bytes": 23582,
+          "data_bytes": 2696,
+          "module_sha256": "385226d525d99228ef63a73ee820701d754c61e69920e40f146a8046fd516b92",
+          "crc_valid": true,
+          "compiler": "vbcc",
+          "optimization": "O=1023",
+          "runtime_tested": true,
+          "process_blocks": 4,
+          "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+          "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+        },
+        "umacsc": {
+          "module_bytes": 22799,
+          "data_bytes": 2696,
+          "module_sha256": "869b3554d593d1dda076fb46d93d81358a0c468f80e8ec5df4aa0b4bc96a0fe1",
+          "crc_valid": true,
+          "compiler": "vbcc",
+          "optimization": "O=1023",
+          "runtime_tested": true,
+          "process_blocks": 4,
+          "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+          "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+        }
+      },
+      "cli_cases": [
+        {
+          "case": "umacs/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacsc/insert-save",
+          "passed": true
+        },
+        {
+          "case": "umacs/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacsc/read-edit",
+          "passed": true
+        },
+        {
+          "case": "umacs/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacsc/delete-join",
+          "passed": true
+        },
+        {
+          "case": "umacs/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacsc/kill-yank",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-case",
+          "passed": true
+        },
+        {
+          "case": "umacs/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacsc/search-insert",
+          "passed": true
+        },
+        {
+          "case": "umacs/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacsc/region-kill",
+          "passed": true
+        },
+        {
+          "case": "umacs/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacsc/keyboard-macro",
+          "passed": true
+        },
+        {
+          "case": "umacs/word-wrap",
+          "passed": true
+        },
+        {
+          "case": "umacsc/word-wrap",
+          "passed": true
+        }
+      ],
+      "ansi": {
+        "passed": true,
+        "module_sha256": "385226d525d99228ef63a73ee820701d754c61e69920e40f146a8046fd516b92",
+        "cursor_report_replies": 3,
+        "terminal_restorations": 3,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "screen contents",
+          "screen dimensions",
+          "editing",
+          "search and replace text",
+          "kill/yank",
+          "save/reopen",
+          "discard",
+          "unnamed save",
+          "blank/long/tabbed lines",
+          "unterminated final line"
+        ]
+      },
+      "coco": {
+        "module_sha256": "869b3554d593d1dda076fb46d93d81358a0c468f80e8ec5df4aa0b4bc96a0fe1",
+        "passed": true,
+        "terminal_options_restored": true,
+        "saved_file_hex": "686561640d616c7068612047414d4d410d7365636f6e64206c696e650d0d747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474747474740d74616209636f6c756d6e0d6c6173740d",
+        "checks": [
+          "insert",
+          "delete",
+          "search and replace text",
+          "kill/yank",
+          "blank and long lines",
+          "tabs",
+          "unterminated final line",
+          "save/reopen",
+          "discard",
+          "save unnamed buffer"
+        ]
+      }
+    }
+  },
+  "assets_sha256": {
+    "native_boot": "ab6e94efee13a1bb6a1089c710d47699372d49c64521dfd12ef06f52ec5b2d6a",
+    "firmware": "a815b582665c26282d5b0262faea1b1c1bad2b49da1e94871c64bbd282ae97e5",
+    "coco_boot": "47c04b8fa4c48260de0f591ec6e92d56ff65a152ac8b3d0a90e3f87655029bce"
+  },
+  "limits": [
+    "Runtime coverage uses emulators; physical CoCo and serial hardware were not tested.",
+    "Tested terminal dimensions are 80 columns by 24 rows.",
+    "Fixed-size line buffers reject overlong input lines."
+  ]
+}

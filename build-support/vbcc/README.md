@@ -3,8 +3,8 @@
 `make vbcc` at the repository root builds all 39 C commands with the 6809
 VBCC preview, vasm and vlink. Outputs are in each package's
 `build/out/vbcc/Os/`; source preparation, logs and intermediates are in
-`build-support/vbcc/out/`. Original application sources are retained; legacy
-C corrections are applied to disposable copies. Assembly-only packages are
+`build-support/vbcc/out/`. Legacy C corrections are generally applied to disposable copies. MicroEMACS
+uses shared corrected sources for all four compilers. Assembly-only packages are
 built by their existing make targets.
 
 ## Toolchain setup
@@ -89,6 +89,10 @@ regression sources are `tests/wrap.c`, `wrap.s` and the pointer issue folder.
 The intentionally faulty compiler controls must run on separate scratch
 boots: their stores through address zero can corrupt the running process.
 
+MicroEMACS has compiler-independent [CLI, ANSI PTY and visible CoCo
+interactive suites](../../uemacs/tests/README.md). Its fixes live in the
+shared sources; the VBCC preparer no longer applies package-specific fixes.
+
 SLED's `tests/interactive.py` and ViewGIF's `tests/runtime.py` and
 `tests/graphics.py` accept the VBCC module paths directly. The local UUCPbb
 and serial suites below extend this coverage. External providers, login
@@ -148,8 +152,8 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | sled | 25152 |
 | sort | 19434 |
 | subscribe | 18219 |
-| umacs | 23905 |
-| umacsc | 23175 |
+| umacs | 23582 |
+| umacsc | 22799 |
 | uniq | 9486 |
 | unsubscribe | 18240 |
 | uucico | 47668 |
@@ -191,6 +195,10 @@ binary copies and mail delivery, with clean spools, both normally and after
 a rejected/retransmitted packet. All 24 UUCPbb commands build with C3, CMOC
 and LLVM. SLED also builds with C3, CMOC and LLVM after the prompt-flush fix. See [validation.json](validation.json)
 for module sizes, hashes and the limits of this coverage.
+
+MicroEMACS passes 18 command fixtures and ANSI/CoCo interactive workflows
+under C3, CMOC, LLVM and VBCC. The tests check saved bytes, mixed line endings,
+an unterminated final line, prompts and terminal restoration.
 
 SLED flushes stdout and stderr before each raw keyboard read, so replacement
 and save prompts are fully visible while waiting for an answer.

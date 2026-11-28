@@ -31,6 +31,8 @@ vtinit()
     register VIDEO *vp;
 
     (*term.t_open)();
+    /* edinit ran before the terminal reported its dimensions. */
+    curwp->w_ntrows = term.t_nrow - 1;
     vscreen = (VIDEO **) malloc(term.t_nrow*sizeof(VIDEO *));
 
     if (vscreen == NULL)
@@ -48,12 +50,16 @@ vtinit()
         if (vp == NULL)
             exit(1);
 
+        vp->v_flag = 0;
+        memset(vp->v_text, ' ', term.t_ncol);
         vscreen[i] = vp;
         vp = (VIDEO *) malloc(sizeof(VIDEO)+term.t_ncol);
 
         if (vp == NULL)
             exit(1);
 
+        vp->v_flag = 0;
+        memset(vp->v_text, ' ', term.t_ncol);
         pscreen[i] = vp;
         }
 }
@@ -252,14 +258,12 @@ out:
             if ((wp->w_flag&WFMODE) != 0)
                 modeline(wp);
 
-            wp->w_flag  = 
-            wp->w_force = 0;
+            wp->w_flag = 0; wp->w_force = 0;
 #endif
             }           
 #ifdef WFDEBUG
         modeline(wp);
-        wp->w_flag =  
-        wp->w_force = 0;
+        wp->w_flag = 0; wp->w_force = 0;
 #endif
         wp = wp->w_wndp;
         }
@@ -387,7 +391,7 @@ updateline(row, vline, pline)
      * be hard operations that do a lot of update, so I don't really care.
      */
     if (cp1 == &vline[term.t_ncol])             /* All equal. */
-        return;
+        return 0;
 
     nbflag = FALSE;
     cp3 = &vline[term.t_ncol];          /* Compute right match. */

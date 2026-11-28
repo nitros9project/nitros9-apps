@@ -5,15 +5,49 @@ The original distribution message is preserved below.
 
 ## Building
 
-Cross-build from this directory with C3 and LWTOOLS on `PATH`:
+Both terminal variants build from the same C sources with C3, CMOC, LLVM,
+or VBCC. Python 3 and the selected compiler/assembler/linker must be installed.
 
 ```sh
-make NITROS9DIR=/path/to/nitros9
+make COMPILER=c3       # default; set C3BASE, put C3 and LWTOOLS on PATH
+make COMPILER=cmoc     # set CMOC_OS9_DIR to a built nitros9-c-libs tree
+make COMPILER=llvm     # see the LLVM environment below
+make vbcc             # shared VBCC configuration linked below
 ```
 
-Set `C3BASE` to the C3 installation. The build produces `umacs` for ANSI
-terminals and `umacsc` for CoCo terminal control codes. Run `make clean`
-to remove generated objects and commands.
+LLVM requires an OS-9 mc6809 compiler, picolibc sysroot, and OS-9 compatibility
+library:
+
+```sh
+export LLVM_CC=/path/to/llvm/bin/clang
+export LLVM_SYSROOT=/path/to/picolibc/stage/usr/local
+export LLVM_OS9_COMPAT_ROOT=/path/to/nitros9-c-libs/llvm
+# Optional: reuse an already-built compatibility library.
+export LLVM_OS9_COMPAT_LIB="$LLVM_OS9_COMPAT_ROOT/out/Os/libcmoc_os9_compat.a"
+make COMPILER=llvm
+```
+
+See [VBCC setup and local toolchain fixes](../build-support/vbcc/README.md)
+for the VBCC configuration. The build produces `umacs` for ANSI terminals
+and `umacsc` for CoCo terminal control codes, with compiler-specific modules,
+metadata and logs in `build/out/<compiler>/Os/`. `make clean` removes generated
+build output and commands. The historical on-target makefile remains
+`uemacs.mak`.
+
+## Runtime validation
+
+The [test harnesses](tests/README.md) exercise both terminal variants and
+verify saved bytes and terminal settings. The editor accepts CR, LF and CRLF
+input, retains a final line without a newline, and saves OS-9 CR line endings.
+Both variants query terminal dimensions; ANSI also supports cursor-report
+negotiation. All four compilers pass the 18 command fixtures and both
+interactive workflows; [recorded validation](build/validation.json) contains
+the tested module sizes, hashes and coverage limits.
+
+C3 and CMOC use their libraries' native `r`/`w` modes; LLVM and VBCC use binary
+modes to preserve incoming line endings. Syscall ABI differences are isolated
+in `ueos9.c`. Editing code is shared, including an explicit flag assignment
+that avoids a C3 code-generation error with compound member assignments.
 
 ## Original distribution message
 
@@ -47,10 +81,3 @@ the whole mess.
 
                                            Cheers! -- Jim Omura
 ```
-
-## VBCC builds
-
-This package also supports `make vbcc` using the shared 6809 VBCC build
-configuration. See [VBCC setup, local toolchain fixes, validation limits and
-module sizes](../build-support/vbcc/README.md). Outputs are in
-`build/out/vbcc/Os/`.
