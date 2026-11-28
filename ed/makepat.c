@@ -3,7 +3,7 @@
 #include "tools.h"
 
 /* Make a pattern template from the strinng pointed to by arg.  Stop
- * when delim or '\000' or '\n' is found in arg.  Return a pointer to
+ * when delim or '\000' or NL is found in arg.  Return a pointer to
  * the pattern template.
  *
  * The pattern template used here are somewhat different than those
@@ -24,18 +24,28 @@ char *arg;
 int delim;
 {
   TOKEN *head, *tail, *ntok;
-  int error;
+  int error, lastclosure = 0;
 
   /* Check for characters that aren't legal at the beginning of a template. */
 
-  if (*arg == '\0' || *arg == delim || *arg == '\n' || *arg == CLOSURE)
+  if (*arg == '\0' || *arg == delim || *arg == NL || *arg == CLOSURE)
         return(0);
 
   error = 0;
   tail = head = NULL;
 
-  while (*arg && *arg != delim && *arg != '\n' && !error) {
+  while (*arg && *arg != delim && *arg != NL && !error) {
+        if (*arg == CLOSURE && lastclosure) {
+                if (tail) tail->next = 0;
+                unmakepat(head);
+                return 0;
+        }
         ntok = (TOKEN *) malloc(TOKSIZE);
+        if (ntok == 0) {
+                if (tail) tail->next = 0;
+                unmakepat(head); return 0;
+        }
+        ntok->bitmap = 0;
         ntok->lchar = '\000';
         ntok->next = 0;
 
@@ -52,7 +62,7 @@ int delim;
 
             case EOL:
                 if (*(arg + 1) == delim || *(arg + 1) == '\000' ||
-                    *(arg + 1) == '\n') {
+                    *(arg + 1) == NL) {
                         ntok->tok = EOL;
                 } else {
                         ntok->tok = LITCHAR;
@@ -66,6 +76,9 @@ int delim;
                             case BOL:
                             case EOL:
                             case CLOSURE:
+                                free(ntok);
+                                if (tail) tail->next = 0;
+                                unmakepat(head);
                                 return(0);
 
                             default:
@@ -85,9 +98,12 @@ int delim;
                 }
 
                 if (ntok->bitmap = makebitmap(CLS_SIZE))
-                        arg = dodash(CCLEND, arg, ntok->bitmap);
+                        {
+                          arg = dodash(CCLEND, arg, ntok->bitmap);
+                          if (*arg != CCLEND) error = 1;
+                        }
                 else {
-                        fprintf(stderr, "Not enough memory for pat\n");
+                        fprintf(stderr, "Not enough memory for pat\r");
                         error = 1;
                 }
                 break;
@@ -106,6 +122,9 @@ int delim;
         }
 
         if (error || ntok == 0) {
+                if (ntok->bitmap) free(ntok->bitmap);
+                free(ntok);
+                if (tail) tail->next = 0;
                 unmakepat(head);
                 return(0);
         } else if (head == 0) {
@@ -133,6 +152,7 @@ int delim;
                 tail->next = ntok;
                 head = ntok;
         }
+        lastclosure = ntok->tok == CLOSURE;
         arg++;
   }
 

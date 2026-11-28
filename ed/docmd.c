@@ -20,7 +20,7 @@ int glob;
   char *fptr;
 
   pflag = FALSE;
-  while (*inptr == SP && *inptr == HT) inptr++;
+  while (*inptr == SP || *inptr == HT) inptr++;
 
   c = *inptr++;
 
@@ -33,7 +33,7 @@ int glob;
         return(1);
         break;
 
-      case '=': printf("%d\n", line2);  break;
+      case '=': printf("%d\r", line2);  break;
 
       case 'a':
         if (*inptr != NL || nlines > 1) return(ERR);
@@ -48,6 +48,7 @@ int glob;
         if (deflt(curln, curln) < 0) return(ERR);
 
         if (del(line1, line2) < 0) return(ERR);
+        fchanged = TRUE;
         if (append(curln, glob) < 0) return (ERR);
         fchanged = TRUE;
         break;
@@ -92,7 +93,7 @@ int glob;
         if ((fptr = getfn()) == NULL) return(ERR);
 
         if (nofname)
-                printf("%s\n", fname);
+                printf("%s\r", fname);
         else
                 strcpy(fname, fptr);
         break;
@@ -193,7 +194,8 @@ int glob;
 
         if ((fptr = getfn()) == NULL) return(ERR);
 
-        if (deflt(1, lastln) < 0) return(ERR);
+        if (lastln == 0 && nlines == 0) { line1 = 1; line2 = 0; }
+        else if (deflt(1, lastln) < 0) return(ERR);
         if (dowrite(line1, line2, fptr, apflg) < 0) return (ERR);
         fchanged = FALSE;
         break;
@@ -218,7 +220,7 @@ int glob;
                 break;
 
             case '+':
-            case '\n':
+            case NL:
                 if (doprnt(line1, line1 + 21) < 0) return(ERR);
                 break;
         }

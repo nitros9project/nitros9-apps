@@ -12,7 +12,7 @@ int num;
 
   lin = getptr(num);
   strcpy(txtbuf, lin->l_buff);
-  strcat(txtbuf, "\n");
+  strcat(txtbuf, "\r");
   return(txtbuf);
 }
 

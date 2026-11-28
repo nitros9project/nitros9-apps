@@ -32,10 +32,10 @@ extern char fname[];
 int version = 1;
 int diag = 1;
 
-intr(sig)
+void intr(sig)
 int sig;
 {
-  printf("?\n");
+  printf("?\r");
   longjmp(env, 1);
 }
 
@@ -45,7 +45,6 @@ char **argv;
 {
   int stat, i, doflush;
 
-  pflinit();
   set_buf();
   doflush = isatty(1);
 
@@ -65,13 +64,14 @@ char **argv;
   }
   while (1) {
         setjmp(env);
-        if (signal(SIGINT, SIG_IGN) != SIG_IGN) signal(SIGINT, intr);
+        if (signal(ED_SIGINT, SIG_IGN) != SIG_IGN) signal(ED_SIGINT, intr);
 
         if (doflush) fflush(stdout);
 
-        if (fgets(inlin, sizeof(inlin), stdin) == NULL) {
-                break;
-        }
+        stat = edline(inlin, sizeof(inlin));
+        if (stat == 0) break;
+        if (stat < 0) { printf("?\r"); continue; }
+        stat = ERR;
         inptr = inlin;
         if (getlst() >= 0)
                 if ((stat = ckglob()) != 0) {
@@ -89,10 +89,10 @@ char **argv;
                 exit(0);
         }
         if (stat == FATAL) {
-                fputs("FATAL ERROR\n", stderr);
+                fputs("FATAL ERROR\r", stderr);
                 exit(1);
         }
-        printf("?\n");
+        printf("?\r");
   }
   return(0);
 }

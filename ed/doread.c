@@ -19,16 +19,16 @@ char *fname;
   nonascii = nullchar = truncated = 0;
 
   if (diag) printf("\"%s\" ", fname);
-  if ((fp = fopen(fname, "r")) == NULL) {
-        printf("file open err\n");
+  if ((fp = fopen(fname, ED_READ_MODE)) == NULL) {
+        printf("file open err\r");
         return(ERR);
   }
   curln = lin;
   for (lines = 0, bytes = 0; (err = egets(str, MAXLINE, fp)) > 0;) {
         bytes += strlen(str);
         if (ins(str) < 0) {
-                printf("file insert error\n");
-                err++;
+                printf("file insert error\r");
+                err = ERR;
                 break;
         }
         lines++;
@@ -40,7 +40,7 @@ char *fname;
         if (nonascii) printf(" [%d non-ascii]", nonascii);
         if (nullchar) printf(" [%d nul]", nullchar);
         if (truncated) printf(" [%d lines truncated]", truncated);
-        printf("\n");
+        printf("\r");
   }
   return(err);
 }

@@ -25,13 +25,13 @@ char *getfn()
         *cp = '\0';
 
         if (strlen(file) == 0) {
-                printf("bad file name\n");
+                printf("bad file name\r");
                 return(NULL);
         }
   }
 
   if (strlen(file) == 0) {
-        printf("no file name\n");
+        printf("no file name\r");
         return(NULL);
   }
   return(file);

@@ -27,10 +27,13 @@ unsigned size;
   numbytes = (size >> 3) + ((size & 0x07) ? 1 : 0);
 
 #ifdef DEBUG
-  printf("Making a %d bit map (%d bytes required)\n", size, numbytes);
+  printf("Making a %d bit map (%d bytes required)\r", size, numbytes);
 #endif
 
-  if (map = (unsigned *) malloc(numbytes + sizeof(unsigned))) *map = size;
+  if (map = (unsigned *) malloc(numbytes + sizeof(unsigned))) {
+        *map = size;
+        memset(map + 1, 0, numbytes);
+  }
 
   return((BITMAP *) map);
 }

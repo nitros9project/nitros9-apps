@@ -21,7 +21,7 @@ int dir;
                 ptr = (dir ? ptr->l_next : ptr->l_prev);
         }
         strcpy(lin, ptr->l_buff);
-        strcat(lin, "\n");
+        strcat(lin, "\r");
         if (matchs(lin, pat, 0)) {
                 return(num);
         }

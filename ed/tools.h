@@ -1,3 +1,4 @@
+#include "port.h"
 /*      tools.h */
 /*
  *      #defines for non-printing ASCII characters
@@ -15,7 +16,7 @@
 #define BS      0x08            /* ^H */
 #define HT      0x09            /* ^I */
 #define LF      0x0a            /* ^J */
-#define NL      '\n'
+#define NL      13
 #define VT      0x0b            /* ^K */
 #define FF      0x0c            /* ^L */
 #define CR      0x0d            /* ^M */
@@ -94,5 +95,17 @@ typedef struct token {
 /* Macros */
 #define max(a,b)        ((a>b)?a:b)
 #define min(a,b)        ((a<b)?a:b)
+#undef toupper
 #define toupper(c)      (c>='a'&&c<='z'?c-32:c)
 
+
+/* Pointer-returning functions need declarations on modern compilers. */
+TOKEN *getpat();
+TOKEN *makepat();
+TOKEN *optpat();
+BITMAP *makebitmap();
+char *amatch();
+char *matchs();
+char *catsub();
+char *dodash();
+char *maksub();

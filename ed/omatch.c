@@ -30,11 +30,11 @@ char *boln;
                 break;
 
             case ANY:
-                if (**linp != '\n') advance = 1;
+                if (**linp != NL) advance = 1;
                 break;
 
             case EOL:
-                if (**linp == '\n') advance = 0;
+                if (**linp == NL) advance = 0;
                 break;
 
             case CCL:
@@ -42,7 +42,7 @@ char *boln;
                 break;
 
             case NCCL:
-                if (!testbit(**linp, pat->bitmap)) advance = 1;
+                if (**linp != NL && !testbit(**linp, pat->bitmap)) advance = 1;
                 break;
         }
   }

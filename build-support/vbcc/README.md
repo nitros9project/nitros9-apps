@@ -134,7 +134,7 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | cnvrtmail | 27992 |
 | dgrep | 12996 |
 | dotilde | 18134 |
-| ed | 19119 |
+| ed | 20027 |
 | expire | 21309 |
 | fileserv | 29418 |
 | fixtext | 8730 |
@@ -208,3 +208,8 @@ VBCC. Each compiler passes 131 formatter/lookup cases, including all 106
 KLibc pages with byte-identical output. Live PTY tests exercise native
 `more` paging, formatted pipelines, raw CR/LF and repeated mode toggles. See
 [recorded results](../../mroff/build/validation.json).
+
+`ed` also builds from shared sources with all four compilers. Each passes
+52 exact-output/file cases and an interactive PTY workflow with two SIGINT
+recoveries. The former VBCC-only patches are in the shared editor sources.
+See [recorded ed validation](../../ed/build/validation.json).

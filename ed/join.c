@@ -20,11 +20,12 @@ int first, last;
   for (num = first; num <= last; num++) {
         str = gettxt(num);
 
-        while (*str != NL && cp < buf + MAXLINE - 1) *cp++ = *str++;
-
-        if (cp == buf + MAXLINE - 1) {
-                printf("line too long\n");
-                return(ERR);
+        while (*str != NL) {
+                if (cp >= buf + MAXLINE - 2) {
+                        printf("line too long\r");
+                        return ERR;
+                }
+                *cp++ = *str++;
         }
   }
   *cp++ = NL;

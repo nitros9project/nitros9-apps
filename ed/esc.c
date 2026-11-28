@@ -20,7 +20,7 @@ char **s;
         switch (toupper(**s)) {
             case '\000':        rval = ESCAPE;  break;
             case 'S':   rval = ' ';     break;
-            case 'N':   rval = '\n';    break;
+            case 'N':   rval = NL;    break;
             case 'T':   rval = '\t';    break;
             case 'B':   rval = '\b';    break;
             case 'R':   rval = '\r';    break;

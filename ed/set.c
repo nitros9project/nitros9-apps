@@ -5,17 +5,17 @@
 
 struct tbl {
   char *t_str;
-  int *t_ptr;
+  int t_option;
   int t_val;
 } *t, tbl[] = {
 
-  "number", &nflg, TRUE,
-  "nonumber", &nflg, FALSE,
-  "list", &lflg, TRUE,
-  "nolist", &lflg, FALSE,
-  "eightbit", &eightbit, TRUE,
-  "noeightbit", &eightbit, FALSE,
-  0
+  { "number", 0, TRUE },
+  { "nonumber", 0, FALSE },
+  { "list", 1, TRUE },
+  { "nolist", 1, FALSE },
+  { "eightbit", 2, TRUE },
+  { "noeightbit", 2, FALSE },
+  { 0, 0, 0 }
 };
 
 int set()
@@ -34,11 +34,16 @@ int set()
   while (*inptr == SP || *inptr == HT) inptr++;
 
   for (i = 0; *inptr != SP && *inptr != HT && *inptr != NL;)
-        word[i++] = *inptr++;
+        if (i < sizeof(word) - 1) word[i++] = *inptr++;
+        else return ERR;
   word[i] = EOS;
   for (t = tbl; t->t_str; t++) {
         if (strcmp(word, t->t_str) == 0) {
-                *t->t_ptr = t->t_val;
+                switch (t->t_option) {
+                    case 0: nflg = t->t_val; break;
+                    case 1: lflg = t->t_val; break;
+                    case 2: eightbit = t->t_val; break;
+                }
                 return(0);
         }
   }
@@ -49,8 +54,8 @@ int show()
 {
   extern int version;
 
-  printf("ed version %d.%d\n", version / 100, version % 100);
-  printf("number %s, list %s\n", nflg ? "ON" : "OFF", lflg ? "ON" : "OFF");
+  printf("ed version %d.%d\r", version / 100, version % 100);
+  printf("number %s, list %s\r", nflg ? "ON" : "OFF", lflg ? "ON" : "OFF");
   return(0);
 }
 

@@ -52,7 +52,7 @@ int vflg, lin;
         str++;
   }
   if (vflg) putc('$', stdout);
-  putc('\n', stdout);
+  putc(NL, stdout);
 }
 
 putcntl(c, stream)
