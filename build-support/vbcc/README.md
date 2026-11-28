@@ -150,7 +150,7 @@ local fixes and `-O=1023`. They exclude separately allocated process data.
 | rmail | 31853 |
 | rnews | 30355 |
 | sled | 25152 |
-| sort | 19434 |
+| sort | 19579 |
 | subscribe | 18219 |
 | umacs | 23582 |
 | umacsc | 22799 |
@@ -213,3 +213,8 @@ KLibc pages with byte-identical output. Live PTY tests exercise native
 52 exact-output/file cases and an interactive PTY workflow with two SIGINT
 recoveries. The former VBCC-only patches are in the shared editor sources.
 See [recorded ed validation](../../ed/build/validation.json).
+
+`sort` builds from shared sources across all four compilers. Each passes
+46 output/status/cleanup cases and a PTY workflow covering SCF line output
+and interruption with active temporary runs. Full 12-way fan-in and named
+in-place output are checked. See [sort validation](../../sort/build/validation.json).

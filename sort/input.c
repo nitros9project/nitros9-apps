@@ -1,8 +1,9 @@
 /*
  * input.c - read lines into the arena.
  *
- * Input is read with read() straight into the arena, in blocks of whole
- * sectors, and split into lines in place, so each byte is copied once.
+ * Input is read with read() straight into the arena, in sector-sized
+ * blocks when space permits, and split into lines in place. Short reads
+ * use the remaining space at the arena boundary.
  * Line text grows up from abase; the records grow down from atop.  Each
  * line also needs two pointers when the arena is sorted, so a line fits
  * only if its record and pointers fit below the records already there.
@@ -133,11 +134,11 @@ readarena()
                 }
 
                 room = freebytes();
-                if (room < 256)
+                if (room == 0)
                         return 1;
                 if (room > BLOCK)
                         room = BLOCK;
-                else
+                else if (room >= 256)
                         room &= ~255;
                 cnt = read(curfd, tend, room);
                 checkabort();

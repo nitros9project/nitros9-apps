@@ -1,0 +1,516 @@
+{
+  "profiles": {
+    "c3": {
+      "module": {
+        "module_bytes": 17903,
+        "data_bytes": 9141,
+        "module_sha256": "b310d1bd6c5e50dc67e44931dc1e154be5467c45d36ba5a363f2c171806ee7fc",
+        "crc_valid": true,
+        "compiler": "c3",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "runtime_cases_passed": 46,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "b310d1bd6c5e50dc67e44931dc1e154be5467c45d36ba5a363f2c171806ee7fc",
+        "checks": [
+          "SCF CR/LF line output",
+          "interrupt after a completed temporary run",
+          "native exit status 3",
+          "all temporary files removed",
+          "input unchanged",
+          "two stdout option checks"
+        ]
+      }
+    },
+    "cmoc": {
+      "module": {
+        "module_bytes": 16846,
+        "data_bytes": 8748,
+        "module_sha256": "9c256022c436718a7bfa4cd61e8c84617cbde631b318289a48d425bb69d2bf73",
+        "crc_valid": true,
+        "compiler": "cmoc",
+        "optimization": "Os",
+        "process_blocks": 5,
+        "runtime_tested": true
+      },
+      "runtime_cases_passed": 46,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "9c256022c436718a7bfa4cd61e8c84617cbde631b318289a48d425bb69d2bf73",
+        "checks": [
+          "SCF CR/LF line output",
+          "interrupt after a completed temporary run",
+          "native exit status 3",
+          "all temporary files removed",
+          "input unchanged",
+          "two stdout option checks"
+        ]
+      }
+    },
+    "llvm": {
+      "module": {
+        "module_bytes": 26319,
+        "data_bytes": 23147,
+        "module_sha256": "db2042a60e559eba3a2c428da25f80243618da7c5f3117049f0c984a6c39c549",
+        "crc_valid": true,
+        "compiler": "llvm",
+        "optimization": "Os",
+        "process_blocks": 7,
+        "runtime_tested": true
+      },
+      "runtime_cases_passed": 46,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "db2042a60e559eba3a2c428da25f80243618da7c5f3117049f0c984a6c39c549",
+        "checks": [
+          "SCF CR/LF line output",
+          "interrupt after a completed temporary run",
+          "native exit status 3",
+          "all temporary files removed",
+          "input unchanged",
+          "two stdout option checks"
+        ]
+      }
+    },
+    "vbcc": {
+      "module": {
+        "module_bytes": 19579,
+        "data_bytes": 7116,
+        "module_sha256": "0aa8ce0390333e88f149c3f1905e1b493d6255fe9f3e5c9585d02e848fd100a0",
+        "crc_valid": true,
+        "compiler": "vbcc",
+        "optimization": "O=1023",
+        "runtime_tested": true,
+        "process_blocks": 4,
+        "compiler_sha256": "5788e480edea2fbfca958f9e46ede36b25c034c3aeca775840e3446704b47f18",
+        "linker_sha256": "a8080482f60449f3355e663c6ddab38d0eecf70d0fcfc898f1566174189d9af1"
+      },
+      "runtime_cases_passed": 46,
+      "terminal": {
+        "passed": true,
+        "module_sha256": "0aa8ce0390333e88f149c3f1905e1b493d6255fe9f3e5c9585d02e848fd100a0",
+        "checks": [
+          "SCF CR/LF line output",
+          "interrupt after a completed temporary run",
+          "native exit status 3",
+          "all temporary files removed",
+          "input unchanged",
+          "two stdout option checks"
+        ]
+      }
+    }
+  },
+  "byte_identical_sorted_output_across_compilers": true,
+  "cases": [
+    {
+      "case": "lexical",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "7475a178a9d273edf0b33d4406b7fbc4c7663da3d0398ccfea2c55849b007184",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "reverse",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "a917f383c3c90aee30032acf21982ff34ef2508435ef58cb49fce80a9fbbcc89",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "unique",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "9c9bb2fae1f9bc7e67085a68b18ac55a27e25da93486f41d52cd5a349c87b65f",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "fold-stable",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "56fdc7bdc86865a5da3bbb17d9b6f213668d2d973ea4bb16b7cc0285701d6752",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "fold-unique",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "05f6c1b7b84f7321f9a901e82c906c3db78d25d12f258a659c30d53638d18daa",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "numeric",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "a0f7943a64376c871217be2013283899a0363d72695fc710d18037845abb2cca",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "numeric-reverse",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "9e6f296a84bd626c8465b9f943e0587e4381e73272cb8b9a3fb7fe0fb34c8233",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "numeric-zero-stability",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "ad40d1bb632826d5ae0d1a3898bdf0aaee46d9062228c51d0230b69625e1ea5c",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "empty",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "unterminated",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "950cdc0693d32b0db1ff2de29014ec29058fd414d9d2e22c125f7a0b69a5e42e",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "binary-bytes",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "d1562cca4572105c7402187fd149b5a6af04f4d7ccbb4f28d27fafc57ab15823",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "fold-high-bits",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "c60167b89fef98835d8ab413c2854e08a1eae9070613fb16794725de0dd23f38",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "blank-ignore",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "68bea506ae5e1472ae056b53ed0e02bbc6103781cc610d37d6da61b5582714ee",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "field-stability",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "baff1a5512999746e20818ec7ad21539c49d24c43aa472453dd3cbf25581a48c",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "multiple-keys",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "f068e52da9fea16341d9142866cde89feeac6ff5732c80d3b8e2a692e5ae95cc",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "character-key",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e5d63d877d8c444df9efcd1f3c09aa524452b5ee29b374758ba73146209c528a",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "blank-fields",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "2c1d49a92025368941446c123b7168b2fe51c05c79925a8fff47af25be64aacf",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "empty-fields",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "b57f5c2fa99130ac9b6a91160f22cbfd57b2d6317e00a3f5537cd6adeb9c362e",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "unique-key-keeps-first",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "94bababc373742a530895b50e5fe956f671dd5438dd50badf8dee4fa384fd853",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "multiple-inputs",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "5b83fbe0bc6f25b43a1141df1d23ba052f525519701b971034310d778f27d13c",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "named-output",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [
+        {
+          "name": "saved",
+          "sha256": "95214dcabd7c592744f2ed461262a22b05fc1b2fd6f332bc83d0acf23193f15b"
+        }
+      ],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "in-place-output",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [
+        {
+          "name": "source",
+          "sha256": "95214dcabd7c592744f2ed461262a22b05fc1b2fd6f332bc83d0acf23193f15b"
+        }
+      ],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "empty-output",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [
+        {
+          "name": "saved",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "multi-stage-stable",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "c2e1999f65f00545da64e4d941601361cee943920e7d5fe003fe48c7fa8f5218",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "multi-stage-unique",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "f6c71285e394288a8b9cbd9628c7a80982a2e92e3e56b3b6cb039cb6d917939f",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "full-fan-in",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "0148f4d0e77595926227002b1026349967daf28b581f82191055d927d31636b9",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "full-fan-in-place",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [
+        {
+          "name": "source",
+          "sha256": "0148f4d0e77595926227002b1026349967daf28b581f82191055d927d31636b9"
+        }
+      ],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "in-place-external",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [
+        {
+          "name": "source",
+          "sha256": "c2e1999f65f00545da64e4d941601361cee943920e7d5fe003fe48c7fa8f5218"
+        }
+      ],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "temporary-fallback",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "f1f22c50a934f6b87ca5f005d65e8555b604b0e86977def188213faf93d1ee8f",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "arena-boundary",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "0692b94305ad0fb7a7a43ccc79808d043cb2e00ebda2911d0dc6612c72889b3a",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "unique-arena-boundary",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "0692b94305ad0fb7a7a43ccc79808d043cb2e00ebda2911d0dc6612c72889b3a",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "single-run-boundary",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "62043fb5b03978f8fe1e0bdffbd64f058183edf8c4c176392d4d2487f6773488",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "unique-single-run",
+      "passed": true,
+      "status": 0,
+      "stdout_sha256": "62043fb5b03978f8fe1e0bdffbd64f058183edf8c4c176392d4d2487f6773488",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "line-too-long",
+      "passed": true,
+      "status": 207,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "merge-too-small",
+      "passed": true,
+      "status": 207,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "bad-option",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "missing-option-value",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "bad-key",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "bad-end-field",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "bad-end-character",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "huge-key",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "too-many-keys",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "long-temporary-path",
+      "passed": true,
+      "status": 187,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "missing-input",
+      "passed": true,
+      "status": 216,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "missing-output",
+      "passed": true,
+      "status": 216,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    },
+    {
+      "case": "missing-temporary-directory",
+      "passed": true,
+      "status": 216,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved": [],
+      "temporary_files_removed": true
+    }
+  ],
+  "cmoc_private_startup": {
+    "max_arguments": 32,
+    "source_crt_sha256": "cf94634b692a95a8ce3d340a2f8a6583c3788f9392f803effb9709f1e5fb53fc",
+    "source_include_sha256": "9f834bf82f5933c959498f3dd85dd19338968d5d046b36c9b26a09dfad220b98",
+    "installed_archive_sha256": "1f2f11ef5cb7de6818f4d9310b6af362b0317776245a06555f4029441fb7f563",
+    "private_archive_sha256": "4e83aee3aa6ed29845c4b8b466cf4fb1b2c0513e3b100a97d87e02581ac8ef43"
+  },
+  "limits": [
+    "Native emulation is tested; physical CoCo storage is not.",
+    "Disk-full and exhaustive I/O-fault injection are not covered.",
+    "The pending-run table holds 256 runs.",
+    "LLVM reserves a 14 KB heap and its tested startup does not grow the heap.",
+    "The native Microware recipe is updated but not executed by this suite."
+  ]
+}

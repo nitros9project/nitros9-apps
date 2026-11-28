@@ -41,6 +41,22 @@ usage()
         return 0;
 }
 
+/* Keep loop control outside the option switch for CMOC's code generator. */
+static int
+flagarg(c)
+int c;
+{
+        switch (c) {
+        case 'r': rflag = 1; return 1;
+        case 'f': fflag = 1; return 1;
+        case 'n': nflag = 1; return 1;
+        case 'b': bflag = 1; return 1;
+        case 'u': uflag = 1; return 1;
+        case 'v': vflag = 1; return 1;
+        }
+        return 0;
+}
+
 /* read a decimal number at *pp, advancing *pp past it */
 static int
 number(pp)
@@ -53,8 +69,10 @@ char **pp;
         if (*p < '0' || *p > '9')
                 usage();
         v = 0;
-        while (*p >= '0' && *p <= '9')
+        while (*p >= '0' && *p <= '9') {
+                if (v > 3276 || (v == 3276 && *p > '7')) usage();
                 v = v * 10 + *p++ - '0';
+        }
         *pp = p;
         return v;
 }
@@ -81,9 +99,11 @@ char *s;
         if (*s == ',') {
                 s++;
                 kp->f2 = number(&s);
+                if (kp->f2 < 1) usage();
                 if (*s == '.') {
                         s++;
                         kp->c2 = number(&s);
+                        if (kp->c2 < 1) usage();
                 }
         }
         if (*s != '\0' || kp->f1 < 1 || kp->c1 < 1 ||
@@ -158,7 +178,7 @@ unsigned n;
         return msort(p, p + n, n);
 }
 
-static int
+int
 openout()
 {
         int fd;
@@ -196,13 +216,8 @@ char **argv;
                         break;
                 }
                 for (a++; *a; a++) {
+                        if (flagarg(*a)) continue;
                         switch (*a) {
-                        case 'r': rflag = 1; continue;
-                        case 'f': fflag = 1; continue;
-                        case 'n': nflag = 1; continue;
-                        case 'b': bflag = 1; continue;
-                        case 'u': uflag = 1; continue;
-                        case 'v': vflag = 1; continue;
                         case 't': case 'k': case 'o': case 'T': case 'm':
                                 break;
                         default:
@@ -222,7 +237,7 @@ char **argv;
                                 }
                                 switch (opt) {
                                 case 't':
-                                        tchar = val[0] & 0xff;
+                                        tchar = (unsigned)val[0] & (unsigned)255;
                                         break;
                                 case 'k':
                                         keyarg(val);
@@ -243,6 +258,7 @@ char **argv;
                 }
         }
 
+        if (tdir && strlen(tdir) > TNAMSIZ - 20) usage();
         getarena(want, exact);
         initcmp();
         initruns();
@@ -300,10 +316,8 @@ char **argv;
                 close(fd);
         }
         if (nruns > 0) {
-                fd = openout();
-                mergeall(fd, outname ? outname : "standard output");
-                if (fd > 2)
-                        close(fd);
+                /* Intermediate merges must not reserve a final-output path. */
+                mergeall(-1, outname ? outname : "standard output");
         }
         if (vflag)
                 fprintf(stderr, "sort: %ld lines, %ld bytes\n",

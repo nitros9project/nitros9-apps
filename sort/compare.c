@@ -10,7 +10,9 @@
 
 int fold[256];          /* byte value, folded to upper case with -f */
 
+#undef isblank
 #define isblank(c) ((c) == ' ' || (c) == '\t')
+#define UBYTE(c) ((unsigned)(c) & (unsigned)255)
 #define isdig(c) ((c) >= '0' && (c) <= '9')
 
 int
@@ -36,7 +38,7 @@ int n;
         i = 0;
         if (tchar >= 0) {
                 while (--n > 0) {
-                        while (i < l && (t[i] & 0xff) != tchar)
+                        while (i < l && UBYTE(t[i]) != tchar)
                                 i++;
                         if (i >= l)
                                 return l;
@@ -61,7 +63,7 @@ unsigned l;
 register unsigned i;
 {
         if (tchar >= 0) {
-                while (i < l && (t[i] & 0xff) != tchar)
+                while (i < l && UBYTE(t[i]) != tchar)
                         i++;
                 return i;
         }
@@ -129,20 +131,21 @@ register char *a, *b;
 unsigned al, bl;
 {
         register unsigned n;
-        int c;
+        int c, ca, cb;
 
         n = al < bl ? al : bl;
         if (fflag) {
                 while (n--) {
-                        c = fold[*a++ & 0xff] - fold[*b++ & 0xff];
+                        c = fold[UBYTE(*a++)] - fold[UBYTE(*b++)];
                         if (c)
                                 return c;
                 }
         } else {
                 while (n--) {
-                        c = (*a++ & 0xff) - (*b++ & 0xff);
-                        if (c)
-                                return c;
+                        ca = UBYTE(*a++);
+                        cb = UBYTE(*b++);
+                        if (ca < cb) return -1;
+                        if (ca > cb) return 1;
                 }
         }
         if (al < bl)

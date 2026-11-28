@@ -1,34 +1,19 @@
 COMPILER ?= c3
+OPT ?= Os
 ifneq ($(filter vbcc,$(MAKECMDGOALS)),)
 COMPILER := vbcc
 endif
-ifeq ($(COMPILER),vbcc)
-.DEFAULT_GOAL := all
-.PHONY: all vbcc clean
-all:
-	python3 ../build-support/vbcc.py --package sort --install
-vbcc: all
-clean:
-	python3 -c 'import shutil; shutil.rmtree("../sort/build/out/vbcc",ignore_errors=True)'
-else
-include $(NITROS9DIR)/rules.mak
 
-CFLAGS += -y -q
-
-RFILES = sort.r compare.r msort.r input.r runs.r merge.r
-
-# c3 -r compiles x.c to x.r
-%.r: %.c
-	$(CC) $(CFLAGS) $< -r
-
+.PHONY: all build vbcc clean
 all: sort
 
-sort: $(RFILES)
-	$(CC) $(RFILES) -f=$@
+build:
+	python3 build/build.py --compiler $(COMPILER) --opt $(OPT)
 
-$(RFILES): sort.h
+sort: build
+	cp build/out/$(COMPILER)/$(OPT)/$@ $@
+
+vbcc: all
 
 clean:
-	$(RM) $(RFILES) sort
-
-endif
+	python3 -c 'from pathlib import Path; import shutil; shutil.rmtree("build/out", ignore_errors=True); [Path(n).unlink(missing_ok=True) for n in ("sort",)]'

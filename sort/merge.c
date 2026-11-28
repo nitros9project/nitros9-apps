@@ -266,6 +266,8 @@ char *outname;
                 bsize = 1024;
         p = abase;
         avail = asize;
+        /* A single run was already deduplicated when it was written. */
+        if (nruns == 1) uflag = 0;
         if (uflag) {
                 prevbuf = p;
                 p += maxlen + 1;
@@ -274,7 +276,7 @@ char *outname;
         k = avail / bsize;
         if (k > MAXFAN)
                 k = MAXFAN;
-        if (k < 2) {
+        if (k < 1 || (k < 2 && nruns > 1)) {
                 fprintf(stderr,
                         "sort: lines too long to merge; use a larger -m\n");
                 fail(EX_MEM);
@@ -305,6 +307,7 @@ char *outname;
                 }
                 merge(best, m, -1, (char *)NULL);
         }
+        if (outfd < 0) outfd = openout();
         merge(0, nruns, outfd, outname);
         return 0;
 }

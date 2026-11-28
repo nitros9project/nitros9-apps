@@ -7,11 +7,11 @@
  * runs are then merged.  Input that fits in one arena never touches a
  * temporary file.
  *
- * K&R C, for both c3 and the Microware cc1: no prototypes, no void, no
- * struct assignment, no unsigned char.
+ * K&R function definitions, shared by the legacy and modern compilers.
+ * Unsigned-byte conversions use unsigned int for C3 compatibility.
  */
 
-#include <stdio.h>
+#include "port.h"
 
 #define CR      13
 #define MAXKEYS 8       /* -k options */
@@ -55,7 +55,9 @@ extern int nkeys;
 extern char *outname;           /* -o, or NULL for stdout */
 extern char *tdir;              /* -T, or NULL for the default */
 extern int aborted;             /* signal received, or 0 */
+#if !defined(SORT_CMOC) && !defined(SORT_LLVM) && !defined(APPS_VBCC)
 extern int errno;
+#endif
 
 /* the arena */
 extern char *abase, *atop;
@@ -100,5 +102,8 @@ extern long wbytes;
 
 /* merge.c */
 int mergeall();
+int openout();
 
+#if !defined(SORT_CMOC) && !defined(SORT_LLVM)
 char *sbrk();
+#endif
