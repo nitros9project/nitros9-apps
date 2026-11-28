@@ -4,3 +4,5 @@ uucpbb/build/patches/*.patch -whitespace
 # Preserve whitespace in upstream patch context and removed lines.
 build-support/vbcc/*.patch -whitespace
 build-support/vbcc/**/*.patch -whitespace
+
+uucpbb/build-llvm/patches/*.patch -whitespace

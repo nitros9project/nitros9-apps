@@ -30,7 +30,7 @@ for d in ('VBTEST','VBTEST/CMDS','SYS/UUCP'):
 cases=json.loads((Path(__file__).parent/'cli-cases.json').read_text())
 cases += [dict(app='sort',id='sort-normal',args=[],input='beta\nalpha\nalpha\n',output='alpha\nalpha\nbeta\n'),
           dict(app='sort',id='sort-numeric',args=['-n'],input='20\n3\n100\n-2\n',output='-2\n3\n20\n100\n')]
-modules={c['app'] for c in cases}|{'kermit','uuencode','uudecode','fixtext','uuname','man','mroff','ppc','wrap','ptrfix','accfix'}
+modules={c['app'] for c in cases}|{'kermit','uuencode','uudecode','fixtext','uuname','man','mroff','ppc','wrap','ptrfix','accfix','nonlocal','readonly'}
 for name in sorted(modules):
     tool('copy','-r',root/name/name,str(disk)+',VBTEST/CMDS/'+name)
     tool('attr','-q','-e','-pe','-pr',str(disk)+',VBTEST/CMDS/'+name)
@@ -67,8 +67,8 @@ put('SYS/UUCP/Parameters',b'nodename = vbtest\r')
 put('SYS/UUCP/Systems',b'alpha Any ACU\rbeta Any ACU\r')
 commands += ['kermit >kermit-help','uuencode decoded payload >encoded','uudecode encoded','uudecode known',
              'fixtext text >fixed','uuname -l >local','uuname >systems','man -? >man-help',
-             'wrap >wrap.log','ptrfix >ptrfix.log','accfix >accfix.log']
-checks += [dict(id='compiler/pointer-subtraction',file='ptrfix.log',expected='POINTER SUBTRACTION PASS\n'),dict(id='compiler/accumulator-restore',file='accfix.log',expected='ACCUMULATOR RESTORE PASS\n'),dict(id='linker/wrap',file='wrap.log',expected='PCREL WRAP PASS\n'),dict(id='kermit/usage',file='kermit-help',contains='OS-9 Kermit'),
+             'wrap >wrap.log','ptrfix >ptrfix.log','accfix >accfix.log','nonlocal >nonlocal.log','readonly >readonly.log']
+checks += [dict(id='compiler/readonly-placement',file='readonly.log',expected='READONLY PASS\n'),dict(id='runtime/nonlocal-jump',file='nonlocal.log',expected='NONLOCAL JUMP PASS\n'),dict(id='compiler/pointer-subtraction',file='ptrfix.log',expected='POINTER SUBTRACTION PASS\n'),dict(id='compiler/accumulator-restore',file='accfix.log',expected='ACCUMULATOR RESTORE PASS\n'),dict(id='linker/wrap',file='wrap.log',expected='PCREL WRAP PASS\n'),dict(id='kermit/usage',file='kermit-help',contains='OS-9 Kermit'),
            dict(id='uuencode/roundtrip',file='decoded',binary=payload),
            dict(id='uudecode/independent',file='independent',binary=payload),
            dict(id='fixtext/tab',file='fixed',expected='A        B\n'),

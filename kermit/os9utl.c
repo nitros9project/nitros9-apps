@@ -299,7 +299,9 @@ int xgetc()
   }
 
   if ((result = getc(fp)) == '\n')
-    sawcr = TRUE;
+  { sawcr = TRUE;
+    return CR;
+  }
   return result;
 }
 
@@ -380,7 +382,7 @@ int len;                                                          /* Length */
     else
       count = 1;
 
-    if (bit8flag && t == MY8QUOTE)
+    if (bit8flag && t == quote8)
     { t = *buffer++;
       bit8 = '\200';
     }
@@ -478,9 +480,13 @@ char data[];
     bit8flag = FALSE;
   }
   else if ((quote8 = data[6]) == 'Y')
-     bit8status = WILLING;
+  { bit8status = WILLING;
+    quote8 = MY8QUOTE;
+  }
   else if ((quote8 > 32 && quote8 < 63) || (quote8 > 95 && quote8 < 127))
-     bit8status = REQUESTED;
+  { bit8status = REQUESTED;
+    bit8flag = TRUE;
+  }
   else
   { bit8status = REFUSED;
      bit8flag = FALSE;

@@ -151,7 +151,11 @@ char rfile()
       if (kflg)
         fp = stdout;
       else
-      { if ((fp = fopen(filnam1, "w")) == NULL)
+      { if ((fp = fopen(filnam1,
+#ifdef KERMIT_MODERN
+                        image ? "wb" :
+#endif
+                        "w")) == NULL)
         { error("Cannot create %s", filnam1);
           return ('A');                                          /* Give up */
         }

@@ -52,8 +52,12 @@ make clean  # Remove generated commands, objects, logs and metadata
 ```
 
 Successful compilation and module validation do not establish runtime
-correctness. Serial transfers, terminal restoration, shell spawning and
-signal-driven timeout recovery still need execution on OS-9 with each ABI.
+correctness. The VBCC build passes emulator serial transfers against a C3 peer in both
+directions, using all byte values in binary mode and native CR text lines.
+The suite also checks eighth-bit quoting, two-character checksums, timeout
+retries and exact terminal-option restoration. Other compiler ABIs, shell
+spawning and physical serial hardware require further runtime testing.
+Run `tests/serial.py --help` for the two-emulator harness.
 
 ## Native OS-9 builds
 
@@ -93,3 +97,9 @@ This package also supports `make vbcc` using the shared 6809 VBCC build
 configuration. See [VBCC setup, local toolchain fixes, validation limits and
 module sizes](../build-support/vbcc/README.md). Outputs are in
 `build/out/vbcc/Os/`.
+
+Modern binary transfers open files in binary mode. Text transmission emits
+protocol CR/LF for each native newline. Eighth-bit quote negotiation uses the
+agreed prefix and honors a peer's request even when only one side requests it.
+VBCC builds use the local OS-9 setjmp/longjmp runtime replacement documented
+in [the runtime report](../build-support/vbcc/issues/nonlocal-jump/README.md).

@@ -747,7 +747,7 @@ char status;
 showit:   puts (p);
           i += (strlen (p) / columns) + 1;
        }
-     fclose (file);
+     /* openenvelop owns and closes this stream. */
 
      if (c == 'n')                             /* flush keyboard input */
           if ((i = _gs_rdy (0)) > 0)

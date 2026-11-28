@@ -1982,13 +1982,14 @@
  }
 --- a/mfgets.c
 +++ b/mfgets.c
-@@ -30,7 +30,7 @@
+@@ -32,8 +32,8 @@
                 break;
              }
            else
 -               *cs++ = c;
 +               *cs++ = (char) c;
  
+      *cs = '\0';
 -     return ((c == EOF && cs == s) ? NULL : s);
 +     return ((c == EOF && cs == s) ? (char *)0 : s);
  }
@@ -2768,19 +2769,20 @@
  
  #define ON           1
  #define OFF          0
-@@ -61,9 +61,9 @@
+@@ -61,10 +61,10 @@
  char *argv[];
  {
       static char newsrcfile[100];
 -     char sub;
 +     char sub, *p;
+      char rc_line[128], *separator, *range;
       register int i;
 -     int count, index, j, c, interrupt();
 +     int count, index, j, c;
       FILE *file;
  
       homedir = NULL;
-@@ -72,7 +72,7 @@
+@@ -73,7 +73,7 @@
       if (argc > 1)
            usage();
  
@@ -2789,43 +2791,7 @@
  
       if (getparam() == FALSE)
            exit (0);
-@@ -119,13 +119,29 @@
- 
-      if ((file = fopen (newsrcfile, "r")) != NULL)
-        {
--          while (fscanf (file, "%100[^:!]%c 1-%d ", newsgroup, &sub, &index)
--                    != EOF)
-+          while (fgets (line, sizeof (line), file) != NULL)
-             {
--               i = findgroup (newsgroup, TRUE);
--               strcpy (newsrc[i].newsgroup, newsgroup);
--               newsrc[i].index = max (index, newsrc[i].index);
--               newsrc[i].sub = sub;
-+               p = line;
-+               i = 0;
-+               while (*p != '\0' && *p != ':' && *p != '!' && i < 100)
-+                    newsgroup[i++] = *p++;
-+               newsgroup[i] = '\0';
-+
-+               if ((*p == ':') || (*p == '!'))
-+                 {
-+                    sub = *p++;
-+                    while (*p == ' ')
-+                         ++p;
-+                    if ((*p == '1') && (*(p + 1) == '-'))
-+                      {
-+                         p += 2;
-+                         index = atoi (p);
-+                         i = findgroup (newsgroup, TRUE);
-+                         strcpy (newsrc[i].newsgroup, newsgroup);
-+                         newsrc[i].index = max (index, newsrc[i].index);
-+                         newsrc[i].sub = sub;
-+                      }
-+                 }
-             }
-           fclose (file);
-        }
-@@ -133,9 +149,9 @@
+@@ -149,9 +149,9 @@
         {
            /* Silently subscribe to newsgroups if new newsrc */
            for (i = 0; i < ngroups; i++)
@@ -2837,15 +2803,7 @@
                      newsrc[i].sub = UNSUBSCRIBED;
                 else
                      newsrc[i].sub = SUBSCRIBED;
-@@ -285,6 +301,7 @@
-                          newsrc[i].index);
-      fclose (file);
-      cls();
-+     return 0;
- }
- 
- 
-@@ -353,7 +370,7 @@
+@@ -369,7 +370,7 @@
  
            fflush (stdout);
            c = getresponse();
@@ -2854,7 +2812,7 @@
  
            /* Done? */
            if (curgroup == ngroups)
-@@ -460,7 +477,7 @@
+@@ -476,7 +477,7 @@
                           else
                                i = curgroup;
  
@@ -2863,7 +2821,7 @@
                      else if ((i = findgroup (groupname, FALSE)) == -1)
                        {
                           printf ("\nGroup %s not found\n", groupname);
-@@ -611,7 +628,6 @@
+@@ -627,7 +628,6 @@
  {
       register int i = index + 1;            /* Next unread article */
       char c = '\0';                         /* Need a prompt in newscmd() */
@@ -2871,7 +2829,7 @@
  
       /* If we got here by 'G'oto, and the group is fully read: */
       if (i == seq + 1)
-@@ -636,6 +652,7 @@
+@@ -652,6 +652,7 @@
            if (i == 0)
                 break;
         }
@@ -2879,7 +2837,7 @@
  }
  
  
-@@ -837,7 +854,7 @@
+@@ -853,7 +854,7 @@
  
                 /* sense rot13 article */ 
                 if (strncmp (lp, "Keywords: ", 10) == 0)
@@ -2888,7 +2846,7 @@
                           rot13 = TRUE;
  
                 if (printline)
-@@ -1001,7 +1018,7 @@
+@@ -1017,7 +1018,7 @@
                                     if (cflag)
                                          asetuid (myuid);
  
@@ -2897,7 +2855,7 @@
                                  }
                             }
  
-@@ -1102,7 +1119,7 @@
+@@ -1118,7 +1119,7 @@
                                         reference, subject,
                                         newsgroup, article);
  
@@ -2906,7 +2864,7 @@
  
                           if (docmd_na (cmd) != 0)
                                badpost ("can't post followup");
-@@ -1222,6 +1239,7 @@
+@@ -1238,6 +1239,7 @@
                      break;
              }
            c = '\0';       /* We want a prompt for the next command */
@@ -2914,7 +2872,7 @@
         }
  }
  
-@@ -1238,19 +1256,20 @@
+@@ -1254,19 +1256,20 @@
       rows = nrows;
  #else
  #  ifndef _OSK
@@ -2941,7 +2899,7 @@
  }
  
  
-@@ -1272,6 +1291,7 @@
+@@ -1288,6 +1291,7 @@
  
       while ((p = strchr (p, '"')) != NULL)
            *p = '\x27';                                        /* ' */
@@ -2949,7 +2907,7 @@
  }
  
  
-@@ -1304,6 +1324,7 @@
+@@ -1320,6 +1324,7 @@
            putchar ('=');
  
       fflush (stdout);
@@ -2957,7 +2915,7 @@
  }
  
  
-@@ -1345,8 +1366,9 @@
+@@ -1361,8 +1366,9 @@
       struct sgbuf stdinpath;
  
       _gs_opt (1, &stdinpath);
@@ -2968,7 +2926,7 @@
  }
  
  
-@@ -1362,18 +1384,19 @@
+@@ -1378,18 +1384,19 @@
            fputs ("\b \b", stdout);
  
       fflush (stdout);
@@ -2994,7 +2952,7 @@
         }
  #endif
       echo (ON);
-@@ -1391,7 +1414,8 @@
+@@ -1407,7 +1414,8 @@
            fprintf (stderr, "...error %d", errno);
  
       putc ('\n', stderr);
@@ -3004,7 +2962,7 @@
  }
  
  
-@@ -1411,23 +1435,24 @@
+@@ -1427,23 +1435,24 @@
       outstr[0] = outstr[9]  = 0x1b;
       outstr[1] = outstr[10] = 0x22;
       outstr[2] = outstr[11] = 1;
@@ -3035,7 +2993,7 @@
  }
  
  
-@@ -1438,6 +1463,7 @@
+@@ -1454,6 +1463,7 @@
       write (1, "\x1b\x23\x1b\x23", 4);
       winopen = FALSE;
       resetline();
@@ -3043,7 +3001,7 @@
  }
  #endif
  
-@@ -1447,6 +1473,7 @@
+@@ -1463,6 +1473,7 @@
       puts ("\b  ");
       CurUp();
       CurOn();
@@ -3051,7 +3009,7 @@
  }
  
  
-@@ -1461,6 +1488,7 @@
+@@ -1477,6 +1488,7 @@
  #else
       tsleep (180);
  #endif
@@ -3059,7 +3017,7 @@
  }
  
  
-@@ -1501,6 +1529,7 @@
+@@ -1517,6 +1529,7 @@
  {
       if (ptr != NULL)
            free (ptr);
@@ -3067,7 +3025,7 @@
  }
  
  
-@@ -1514,4 +1543,5 @@
+@@ -1530,4 +1543,5 @@
       fputs ("License.  Please send suggestions/bug reports to:  bob@kc2wz.bubble.org\n", stderr);
  
       exit (0);

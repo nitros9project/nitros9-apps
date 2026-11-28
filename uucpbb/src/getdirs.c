@@ -42,7 +42,7 @@ char *directory;
      char line[100];
      register char *p;
      FILE *fp;
-     char *p2, *words[WORDSIZE];
+     char *p2 = NULL, *words[WORDSIZE];
      int n, linecount, dirlen = strlen (directory);
 
      p = line;

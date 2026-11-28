@@ -1,0 +1,122 @@
+--- a/machines/hc12/machine.c
++++ b/machines/hc12/machine.c
+@@ -34,7 +34,7 @@
+ char *g_flags_name[MAXGF]={"cpu","fpu","no-delayed-popping","const-in-data",
+                            "merge-constants","no-peephole","mem-cse","acc-glob",
+ 			   "pcrel","drel","no-char-addi2p","nodx",
+-			   "nou","double64","linedbg"};
++			   "nou","double64","linedbg","rodata-pcrel"};
+ union ppi g_flags_val[MAXGF];
+ 
+ /* Typenames (needed because of HAVE_EXT_TYPES). */
+@@ -650,6 +650,19 @@
+   return 0;
+ }
+ 
++static int code_object(struct Var *v)
++{
++  struct Typ *ct=v->vtyp;
++  int bt;
++  while((ct->flags&NQ)==ARRAY) ct=ct->next;
++  bt=ct->flags&NQ;
++  return ISFUNC(v->vtyp->flags) ||
++    (CPU==6809 && (g_flags[15]&USEDFLAG) && !(g_flags[3]&USEDFLAG) &&
++     v->storage_class==STATIC && !(v->tattr&DPAGE) && !v->vattr &&
++     v->clist && is_const(v->vtyp) &&
++     (bt==CHAR || bt==SHORT || bt==INT || bt==LONG));
++}
++
+ static int special_section(FILE *f,struct Var *v)
+ {
+   char *sec;
+@@ -792,9 +805,9 @@
+       }else{
+ 	emit(f,"(%s%s)",idprefix,p->v->identifier);
+       }
+-      if(pcrel&&!(p->flags&VARADR)&&ISFUNC(p->v->vtyp->flags))
++      if(pcrel&&!(p->flags&VARADR)&&code_object(p->v))
+ 	emit(f,",pc");
+-      if(drel&&!(p->flags&VARADR)&&!ISFUNC(p->v->vtyp->flags)){
++      if(drel&&!(p->flags&VARADR)&&!code_object(p->v)){
+ 	if(CPU==6812) ierror(0);
+ 	emit(f,",%s",regnames[iu]);
+       }
+@@ -1490,9 +1503,9 @@
+   }
+   if(o->flags&VARADR){
+     char *base=0;
+-    if(pcrel&&ISFUNC(o->v->vtyp->flags))
++    if(pcrel&&code_object(o->v))
+       base="pc";
+-    if(drel&&!ISFUNC(o->v->vtyp->flags))
++    if(drel&&!code_object(o->v))
+       base=regnames[iu];
+     if(base&&!skip_rel){
+       if(ISACC(r))
+@@ -1704,7 +1717,7 @@
+     pcrel=1;
+     jsrinst="lbsr";
+     jmpinst="lbra";
+-    rodataname="\t.data\n";
++    rodataname=(CPU==6809 && (g_flags[15]&USEDFLAG)) ? "\t.section .rodata,\"acrx\"\n" : "\t.data\n";
+   }
+ 
+   if(CPU==6809)
+@@ -2076,7 +2089,10 @@
+ /*  linkage etc.                                        */
+ {
+   int constflag;
+-  if(v->clist) constflag=is_const(v->vtyp);
++  if(v->clist) {
++    constflag=is_const(v->vtyp);
++    if(CPU==6809 && (g_flags[15]&USEDFLAG) && !code_object(v)) constflag=0;
++  }
+   if(v->storage_class==STATIC){
+     if(ISFUNC(v->vtyp->flags)) return;
+     if(v->tattr&DPAGE)
+@@ -2397,6 +2413,19 @@
+       continue;
+     }
+ 
++    if(CPU==6809 && (g_flags[15]&USEDFLAG) && c==ADDI2P &&
++       (p->q1.flags&VARADR) && code_object(p->q1.v)){
++      int cr=get_idx(f,p),qt=p->typf;
++      load_reg(f,cr,&p->q1,INT);
++      if(!ISRACC(z) && !ISRACC(q2) && regs[acc] && !scratchreg(acc,p)) get_acc(f,p);
++      load_reg(f,acc,&p->q2,qt);
++      if((qt&NQ)==CHAR){
++        if(qt&UNSIGNED) emit(f,"\tclra\n"); else emit(f,SEX);
++      }
++      emit(f,"\tlea%s\td,%s\n",regnames[cr],regnames[cr]);
++      store_reg(f,cr,&p->z,ztyp(p));
++      continue;
++    }
+     preload(f,p);
+ 
+     if(c==ADDI2P||c==SUBIFP){
+@@ -2748,10 +2777,10 @@
+  
+     if(c==COMPARE){
+       int vadr;
+-      if(drel&&(p->q1.flags&VARADR)&&!ISFUNC(p->q1.v->vtyp->flags)) vadr=1;
+-      else if(drel&&(p->q2.flags&VARADR)&&!ISFUNC(p->q2.v->vtyp->flags)) vadr=2;
+-      else if(pcrel&&(p->q1.flags&VARADR)&&ISFUNC(p->q1.v->vtyp->flags)) vadr=1;
+-      else if(pcrel&&(p->q2.flags&VARADR)&&ISFUNC(p->q2.v->vtyp->flags)) vadr=2;
++      if(drel&&(p->q1.flags&VARADR)&&!code_object(p->q1.v)) vadr=1;
++      else if(drel&&(p->q2.flags&VARADR)&&!code_object(p->q2.v)) vadr=2;
++      else if(pcrel&&(p->q1.flags&VARADR)&&code_object(p->q1.v)) vadr=1;
++      else if(pcrel&&(p->q2.flags&VARADR)&&code_object(p->q2.v)) vadr=2;
+       else vadr=0;
+       if((vadr!=1&&(vadr==2||isconst(q1)||ISRACC(q2)))
+ 	 ||(vadr==0&&isreg(q2)&&!isreg(q1))){
+@@ -2766,8 +2795,8 @@
+ 	else if(p2->code==BGE) p2->code=BLE;
+       }
+       /* case with two relative addresses */
+-      if(drel&&(p->q2.flags&VARADR)&&!ISFUNC(p->q2.v->vtyp->flags)) skip_rel=1;
+-      if(pcrel&&(p->q2.flags&VARADR)&&ISFUNC(p->q2.v->vtyp->flags)) skip_rel=1;
++      if(drel&&(p->q2.flags&VARADR)&&!code_object(p->q2.v)) skip_rel=1;
++      if(pcrel&&(p->q2.flags&VARADR)&&code_object(p->q2.v)) skip_rel=1;
+     }
+ #if 0
+     /* TODO: fix cc */

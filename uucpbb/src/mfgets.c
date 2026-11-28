@@ -18,9 +18,11 @@ char *s;
 int n;
 FILE *iop;
 {
-     register int c;
+     register int c = 0;
      char *cs;
 
+     if (n <= 0)
+          return NULL;
      cs = s;
 
      while (--n > 0 && (c = getc (iop)) != EOF)
@@ -32,5 +34,6 @@ FILE *iop;
           else
                *cs++ = c;
 
+     *cs = '\0';
      return ((c == EOF && cs == s) ? NULL : s);
 }

@@ -117,7 +117,7 @@ PWENT *pwp;
      pwp->udat = ++p;
      *(p = strchr (p, _pwdelim)) = '\0';
      pwp->ujob = ++p;
-     *(strchr (p, '\n')) = '\0';
+     p[strcspn (p, "\r\n")] = '\0';
      return (pwp);
 }
 

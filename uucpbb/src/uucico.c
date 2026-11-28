@@ -105,7 +105,7 @@ char *argv[];
      if ((pubdir = getdirs ("pubdir")) == NULL)
           fatal ("pubdir not in Parameters");
 
-     syslist = sysptr = (char **) malloc (argc * sizeof (char));
+     syslist = sysptr = (char **) malloc (argc * sizeof (*syslist));
 
      if (syslist == NULL)
           fatal ("can't malloc() syslist");

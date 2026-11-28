@@ -733,7 +733,6 @@ int numltrs;
           rebuildmail (numltrs);
           return;
        }
-     fclose (mptr);
      fixupdate ("updatemail_list", mtptr);
 }
 

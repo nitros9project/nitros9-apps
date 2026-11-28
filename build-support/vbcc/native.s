@@ -67,3 +67,29 @@ snapcopy:
  leay 12,s
  sty 10,x
  puls cc,d,dp,x,y,u,pc
+
+; The preview stores only S/Y/U. Its saved return slot is overwritten by
+; later calls. Preserve the return PC in the fourth jmp_buf word as well.
+ .global setjmp
+setjmp:
+ tfr d,x
+ sts ,x++
+ sty ,x++
+ stu ,x++
+ ldd ,s
+ std ,x
+ clra
+ clrb
+ rts
+ .global longjmp
+longjmp:
+ tfr d,x
+ ldd 2,s
+ bne jump_value
+ ldd #1
+jump_value:
+ lds ,x++
+ leas 2,s
+ ldy ,x++
+ ldu ,x++
+ jmp [,x]
