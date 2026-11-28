@@ -21,16 +21,29 @@
 #define CEOL    0x04  /* 1.01 Supplement      */
 #define CEOS    0x0B  /* 1.01 Supplement      */
 
-extern  int     ttopen();               /* Forward references.          */
-extern  int     ttgetc();
-extern  int     ttputc();
-extern  int     ttflush();
-extern  int     ttclose();
-extern  int     cocomove();
-extern  int     cocoeeol();
-extern  int     cocoeeop();
-extern  int     cocobeep();
-extern  int     cocoopen();
+#ifdef UEMACS_MODERN
+extern int ttopen(void);
+extern int ttclose(void);
+extern int ttgetc(void);
+extern int ttputc(int);
+extern int ttflush(void);
+extern int cocomove(int, int);
+extern int cocoeeol(void);
+extern int cocoeeop(void);
+extern int cocobeep(void);
+extern int cocoopen(void);
+#else
+extern int ttopen();
+extern int ttclose();
+extern int ttgetc();
+extern int ttputc();
+extern int ttflush();
+extern int cocomove();
+extern int cocoeeol();
+extern int cocoeeop();
+extern int cocobeep();
+extern int cocoopen();
+#endif
 
 /*
  * Standard terminal interface dispatch table. Most of the fields point into
@@ -101,6 +114,11 @@ register int    n;
  */
 cocoopen()
 {
+        int rows, cols;
         ttopen();
+        if (ttisconsole() && ttsize(&rows, &cols) && rows >= 2 && cols >= 2) {
+                term.t_nrow = (rows > 127 ? 127 : rows) - 1;
+                term.t_ncol = cols > 223 ? 223 : cols;
+        }
 }
 

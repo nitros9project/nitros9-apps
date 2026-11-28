@@ -50,11 +50,11 @@ char    bname[];
         bp->b_nwnd  = 1;                        /* Displayed.           */
         wp->w_linep = bp->b_linep;
         wp->w_dotp  = bp->b_linep;
-        wp->w_wndp  =                      /* Initialize window    */
-        wp->w_doto  = 
-        wp->w_markp = 
-        wp->w_marko = 
-        wp->w_toprow = 
+        wp->w_wndp  = 0;                      /* Initialize window    */
+        wp->w_doto  = 0;
+        wp->w_markp = 0;
+        wp->w_marko = 0;
+        wp->w_toprow = 0;
         wp->w_force = 0;
         wp->w_ntrows = term.t_nrow-1;           /* "-1" for mode line.  */
         wp->w_flag  = WFMODE|WFHARD;            /* Full.                */

@@ -109,8 +109,10 @@ register int    flag;
         }
         wp = wheadp;
         while (wp != NULL) {
+                /* Keep the window base intact on C3; its compound-member
+                 * assignment code can leave X pointing at w_flag. */
                 if (wp->w_bufp == curbp)
-                        wp->w_flag |= flag;
+                        wp->w_flag = wp->w_flag | flag;
                 wp = wp->w_wndp;
         }
 }

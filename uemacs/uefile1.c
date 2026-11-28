@@ -173,8 +173,8 @@ out:
                 if (wp->w_bufp == curbp) {
                         wp->w_linep = lforw(curbp->b_linep);
                         wp->w_dotp  = lforw(curbp->b_linep);
-                        wp->w_doto  = 
-                        wp->w_markp = 
+                        wp->w_doto  = 0;
+                        wp->w_markp = 0;
                         wp->w_marko = 0;
                         wp->w_flag |= WFMODE|WFHARD;
                 }

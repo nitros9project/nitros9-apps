@@ -19,7 +19,8 @@
 wrapword(n)
 int n;
 {
-        register int cnt, oldp;
+        register int cnt;
+        LINE *oldp;
         oldp = curwp->w_dotp;
         cnt = -1;
         do {                            
@@ -30,7 +31,7 @@ int n;
         while (! inword());
         if (! backword(NULL, 1))
                 return(FALSE);
-        if (oldp == (int) (curwp->w_dotp && curwp->w_doto)) {
+        if (oldp == curwp->w_dotp && curwp->w_doto) {
                 if (! backdel(NULL, 1))
                         return(FALSE);
                 if (! newline(NULL, 1))

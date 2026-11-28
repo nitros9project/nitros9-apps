@@ -22,6 +22,14 @@
 /* #define RAINBOW 0                       /* Use Rainbow fast video.      */
 /* #define TERMCAP 0                       /* Use TERMCAP                  */
 
+#if defined(APPS_VBCC) || defined(UEMACS_CMOC) || defined(UEMACS_LLVM)
+#define UEMACS_MODERN 1
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+int mlwrite(const char *, ...);
+#endif
+
 #define CVMVAS  1                       /* C-V, M-V arg. in screens.    */
 
 #define NFILEN  80                      /* # of bytes, file name        */
@@ -152,6 +160,17 @@ typedef struct  LINE {
 typedef struct  {
         short   t_nrow;                 /* Number of rows.              */
         short   t_ncol;                 /* Number of columns.           */
+#ifdef UEMACS_MODERN
+        int     (*t_open)(void);            /* Open terminal at the start.  */
+        int     (*t_close)(void);           /* Close terminal at end.       */
+        int     (*t_getchar)(void);         /* Get character from keyboard. */
+        int     (*t_putchar)(int);         /* Put character to display.    */
+        int     (*t_flush)(void);           /* Flush output buffers.        */
+        int     (*t_move)(int, int);            /* Move the cursor, origin 0.   */
+        int     (*t_eeol)(void);            /* Erase to end of line.        */
+        int     (*t_eeop)(void);            /* Erase to end of page.        */
+        int     (*t_beep)(void);            /* Beep.                        */
+#else
         int     (*t_open)();            /* Open terminal at the start.  */
         int     (*t_close)();           /* Close terminal at end.       */
         int     (*t_getchar)();         /* Get character from keyboard. */
@@ -161,6 +180,7 @@ typedef struct  {
         int     (*t_eeol)();            /* Erase to end of line.        */
         int     (*t_eeop)();            /* Erase to end of page.        */
         int     (*t_beep)();            /* Beep.                        */
+#endif
 }       TERM;
 
 extern  int     fillcol;                /* Fill column                  */
@@ -187,3 +207,15 @@ extern  WINDOW  *wpopup();              /* Pop up window creation       */
 extern  LINE    *lalloc();              /* Allocate a line              */
 
 
+
+int ttisconsole();
+int ttready();
+int ttsize();
+
+#ifdef UEMACS_MODERN
+int ttopen(void);
+int ttclose(void);
+int ttgetc(void);
+int ttputc(int);
+int ttflush(void);
+#endif

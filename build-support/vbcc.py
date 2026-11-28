@@ -156,14 +156,6 @@ def prepare(tc):
             text=text.replace('listp->mlink','(*listp)->mlink').replace('malloc(strlen(p + 1))','malloc(strlen(p) + 1)')
             text=re.sub(r'^leadbl\(', 'char *leadbl(',text,flags=re.M)
             if source.name=='nro.h':text+='\nchar *leadbl();\n'
-        if folder=='uemacs':
-            text=re.sub(r'((?:\b\w+->\w+\s*=\s*(?:/\*.*?\*/\s*)?){2,})0;',lambda m:' '.join(n+' = 0;' for n in re.findall(r'(\w+->\w+)\s*=',m[1])),text,flags=re.S)
-            text=text.replace('kbdmip == kbdm[NKBDM-6]','kbdmip >= &kbdm[NKBDM-6]')
-            text=text.replace('#define BENCH_STREAM 1','')
-            if source.name=='ueansi.c':text=text.replace('        ansisize();','        if(__isatty(0)) ansisize();')
-            if source.name=='uetermio.c':
-                text=text.replace('ttopen()\n{','ttopen()\n{\n        if(!__isatty(0)) return 0;').replace('ttclose()\n{','ttclose()\n{\n        if(!__isatty(0)) return 0;')
-            text=re.sub(r'(stdin|stdout)->_flag [^;]+;',lambda m:m[1]+'->flags &= ~(_CLE|_LINEBUF);',text)
         if folder=='viewgif/src':
             if source.name=='port.h':text=text.replace('#ifdef VIEWGIF_CMOC','#if defined(VIEWGIF_CMOC) || defined(VIEWGIF_VBCC)')
             text=text.replace('fopen(argv[1],"r")','fopen(argv[1],"rb")')
