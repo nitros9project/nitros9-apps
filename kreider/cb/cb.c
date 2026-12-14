@@ -241,10 +241,10 @@ char *argv[];
          string[j++] = c;
          paren++;
          if (lookup(wfor) == 1){
-            while ((c = gets()) != ';');
+            while ((c = getstr()) != ';');
             ct=0;
 cont:
-            while ((c = gets()) != ')'){
+            while ((c = getstr()) != ')'){
                if (c == '(')
                      ct++;
             }
@@ -327,7 +327,7 @@ char *tab[];
    }
    return(0);
 }
-gets(){
+getstr(){
    char ch;
 beg:
    if ((ch = string[j++] = getchr()) == '\\'){
